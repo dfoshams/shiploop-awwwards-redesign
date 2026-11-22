@@ -5,7 +5,7 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
-  base: '/shiploop/',
+  base: '/shiploop-v2/',
   plugins: [react(), tailwindcss()],
     resolve: {
       alias: {

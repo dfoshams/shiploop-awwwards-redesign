@@ -1,4 +1,11 @@
 import React, { useEffect, useState } from 'react';
+import { QRCodeSVG } from 'qrcode.react';
+
+// The QR code always points at wherever this site is being served from,
+// so it stays correct on any domain or repository path.
+const SITE_URL = typeof window !== 'undefined'
+  ? new URL(import.meta.env.BASE_URL, window.location.origin).href
+  : 'https://dfoshams.github.io/shiploop-v2/';
 
 export const FinalQRPage: React.FC = () => {
   const [isReady, setIsReady] = useState(false);
@@ -102,17 +109,22 @@ export const FinalQRPage: React.FC = () => {
             <div className="tech-corner-accent absolute inset-0 pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-60" />
             
             <a 
-              href="https://dfoshams.github.io/shiploop/" 
+              href={SITE_URL} 
               target="_blank" 
               rel="noopener noreferrer" 
               className="block relative cursor-pointer" 
               aria-label="QR code to open the SHIPLOOP website."
             >
               <div className="bg-white p-4 rounded-md transition-transform duration-500 w-[280px] h-[280px] md:w-[340px] md:h-[340px] flex items-center justify-center">
-                <img 
-                 src={`${import.meta.env.BASE_URL}https_dfoshams_github_io_shiploop_.png`} 
-                  alt="SHIPLOOP QR Code" 
-                  className="w-full h-full object-contain" 
+                <QRCodeSVG
+                  value={SITE_URL}
+                  level="M"
+                  marginSize={0}
+                  bgColor="#FFFFFF"
+                  fgColor="#020617"
+                  className="w-full h-full"
+                  role="img"
+                  aria-label={`QR code linking to ${SITE_URL}`}
                 />
               </div>
               
