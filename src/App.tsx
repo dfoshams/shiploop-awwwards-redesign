@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Navbar } from './components/Navbar';
 import { CinematicIntro } from './components/CinematicIntro';
 import { TheProblem } from './components/TheProblem';
@@ -20,275 +20,215 @@ import { DEMO_DATA } from './data/demoData';
 import { SimulationParams } from './types';
 import { calculateSimulation } from './logic/financialModel';
 import { EvidenceProvider, useEvidence } from './context/EvidenceContext';
+import { StoryProvider, useStory } from './context/StoryContext';
 import { VerticalScrubber } from './components/VerticalScrubber';
+import { CHAPTERS } from './data/storyGuide';
+import { ChapterIntro } from './components/ux/ChapterIntro';
+import { Reveal } from './components/ux/Reveal';
+import { HowItWorks } from './components/ux/HowItWorks';
+import { OceanBackdrop } from './components/ux/OceanBackdrop';
+import { ScrollProgress } from './components/ux/ScrollProgress';
+import { ChapterDock } from './components/ux/ChapterDock';
+import { GlossaryDrawer } from './components/ux/GlossaryDrawer';
 
-const SECTION_IDS = [
-  'intro',
-  'problem',
-  'insight',
-  'engine',
-  'simulator',
-  'waterfall',
-  'charter',
-  'verification',
-  'feet',
-  'risk',
-  'india',
-  'ecosystem',
-  'scale',
-  'aha-cta',
-  'scan-qr',
-];
+const SECTION_IDS = CHAPTERS.map(c => c.id);
+const TOTAL = Number(CHAPTERS[CHAPTERS.length - 1].num); // last chapter number (00 = welcome)
+
+/** Chapter opener + animated section, in one call. */
+const Chapter: React.FC<{ id: string; children: React.ReactNode }> = ({ id, children }) => (
+  <>
+    <ChapterIntro id={id} total={TOTAL} index={SECTION_IDS.indexOf(id)} />
+    <Reveal>{children}</Reveal>
+  </>
+);
 
 function MainAppContent() {
   const [params, setParams] = useState<SimulationParams>(DEMO_DATA.defaultSimulationParams);
   const [activeSection, setActiveSection] = useState<string>('intro');
   const [isPresentationMode, setIsPresentationMode] = useState<boolean>(false);
   const { openSource } = useEvidence();
+  const { openGlossary } = useStory();
 
   // Live real-time financial simulation calculations
   const result = calculateSimulation(params);
-  
-  // Track manual scrolling to disable IntersectionObserver updates during auto-scroll
+
   const isAutoScrolling = useRef(false);
-  const scrollTimeout = useRef<NodeJS.Timeout | null>(null);
+  const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  // Smooth scroll helper
-  const scrollToSection = (sectionId: string) => {
-    const el = document.getElementById(sectionId);
-    if (el) {
-      isAutoScrolling.current = true;
-      if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-      
-      setActiveSection(sectionId);
-      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      
-      // Re-enable observer updates after scrolling finishes
-      scrollTimeout.current = setTimeout(() => {
-        isAutoScrolling.current = false;
-      }, 1000);
-    }
-  };
+  // Smooth scroll to a chapter — lands on its plain-English opener when there is one
+  const scrollToSection = useCallback((sectionId: string) => {
+    const el = document.getElementById(`guide-${sectionId}`) ?? document.getElementById(sectionId);
+    if (!el) return;
+    isAutoScrolling.current = true;
+    if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
+    setActiveSection(sectionId);
+    const top = el.getBoundingClientRect().top + window.scrollY - (sectionId === 'intro' ? 0 : 8);
+    window.scrollTo({ top, behavior: 'smooth' });
+    scrollTimeout.current = setTimeout(() => {
+      isAutoScrolling.current = false;
+      window.dispatchEvent(new Event('scroll')); // re-sync once the jump settles
+    }, 1100);
+  }, []);
 
-  // Keyboard shortcut listener
+  // Presentation mode also goes full-screen
+  const setPresentation = useCallback((on: boolean) => {
+    setIsPresentationMode(on);
+    try {
+      if (on && !document.fullscreenElement) document.documentElement.requestFullscreen?.().catch(() => {});
+      if (!on && document.fullscreenElement) document.exitFullscreen?.().catch(() => {});
+    } catch { /* fullscreen not available — presentation still works */ }
+  }, []);
+
+  useEffect(() => {
+    const onFs = () => { if (!document.fullscreenElement) setIsPresentationMode(false); };
+    document.addEventListener('fullscreenchange', onFs);
+    return () => document.removeEventListener('fullscreenchange', onFs);
+  }, []);
+
+  // Keyboard: P = present, Esc = exit, ↑/↓ or PgUp/PgDn = previous / next chapter
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) {
-        return;
-      }
-      if (e.key === 'p' || e.key === 'P') {
-        setIsPresentationMode(prev => !prev);
-        return;
-      }
-      if (e.key === 'Escape' && isPresentationMode) {
-        setIsPresentationMode(false);
-        return;
-      }
-
-      const currentIndex = SECTION_IDS.indexOf(activeSection);
-      if (e.key === 'ArrowDown' || e.key === 'PageDown') {
-        if (currentIndex < SECTION_IDS.length - 1) {
-          e.preventDefault();
-          scrollToSection(SECTION_IDS[currentIndex + 1]);
-        }
-      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
-        if (currentIndex > 0) {
-          e.preventDefault();
-          scrollToSection(SECTION_IDS[currentIndex - 1]);
-        }
+      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (e.key === 'p' || e.key === 'P') { setPresentation(!isPresentationMode); return; }
+      if (e.key === 'Escape' && isPresentationMode) { setPresentation(false); return; }
+      const i = SECTION_IDS.indexOf(activeSection);
+      if ((e.key === 'ArrowDown' || e.key === 'PageDown') && i < SECTION_IDS.length - 1) {
+        e.preventDefault();
+        scrollToSection(SECTION_IDS[i + 1]);
+      } else if ((e.key === 'ArrowUp' || e.key === 'PageUp') && i > 0) {
+        e.preventDefault();
+        scrollToSection(SECTION_IDS[i - 1]);
       }
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [activeSection, isPresentationMode]);
+  }, [activeSection, isPresentationMode, scrollToSection, setPresentation]);
 
-  // Track active section via IntersectionObserver
+  // Track the active chapter: the last chapter whose opener (or section) has passed 40% of the screen.
+  // A rAF-throttled scroll check is deterministic, even after long smooth-scroll jumps.
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (isAutoScrolling.current) return;
-        
-        // Find the most visible section
-        let mostVisible = entries[0];
-        for (const entry of entries) {
-          if (entry.intersectionRatio > mostVisible.intersectionRatio) {
-            mostVisible = entry;
-          }
-        }
-        
-        if (mostVisible && mostVisible.isIntersecting) {
-          setActiveSection(mostVisible.target.id);
-        }
-      },
-      {
-        root: null,
-        rootMargin: '-10% 0px -40% 0px',
-        threshold: [0, 0.25, 0.5, 0.75, 1],
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      if (isAutoScrolling.current) return;
+      const line = window.innerHeight * 0.4;
+      let current = SECTION_IDS[0];
+      for (const id of SECTION_IDS) {
+        const el = document.getElementById(`guide-${id}`) ?? document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= line) current = id;
       }
-    );
-
-    SECTION_IDS.forEach((id) => {
-      const el = document.getElementById(id);
-      if (el) observer.observe(el);
-    });
-
-    return () => observer.disconnect();
+      setActiveSection(prev => (prev === current ? prev : current));
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, []);
 
   return (
     <div className={`min-h-screen bg-[#020617] text-[#E2E8F0] selection:bg-[#00F2FF]/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
-      {/* Ambient Technical Data Grid Matrix Background */}
-      <div className="fixed inset-0 tech-grid-bg opacity-30 pointer-events-none z-0" />
-      
-      {/* Left Navigation Scrubber */}
-      <VerticalScrubber 
+      <OceanBackdrop />
+      <div className="fixed inset-0 tech-grid-bg opacity-20 pointer-events-none z-0" />
+      <ScrollProgress />
+
+      <VerticalScrubber
         activeSection={activeSection}
         onNavigate={scrollToSection}
         isPresentationMode={isPresentationMode}
-        onExitPresentationMode={() => setIsPresentationMode(false)}
+        onExitPresentationMode={() => setPresentation(false)}
       />
-      
-      {/* Top Floating Navigation */}
+
       {!isPresentationMode && (
         <Navbar
           activeSection={activeSection}
           onNavigate={scrollToSection}
           isPresentationMode={isPresentationMode}
-          onTogglePresentationMode={() => setIsPresentationMode(true)}
+          onTogglePresentationMode={() => setPresentation(true)}
           onOpenSources={() => openSource()}
+          onOpenGlossary={() => openGlossary()}
         />
       )}
 
-      {/* Main Experience Flow */}
-      <main className="relative z-10 transition-all duration-300 ml-12">
-        
-        {/* Section 00: Cinematic Intro */}
+      <main className="relative z-10 transition-all duration-300 md:ml-12">
+        {/* 00 · Welcome + animated film */}
         <div id="intro">
           <CinematicIntro
-            onExplore={() => scrollToSection('problem')}
+            onExplore={() => scrollToSection('how-it-works')}
             onGoToSimulator={() => scrollToSection('simulator')}
           />
         </div>
 
-        {/* Section 01: The Problem */}
-        <TheProblem />
+        {/* ★ · The whole idea in 60 seconds (scroll-driven) */}
+        <HowItWorks />
 
-        {/* Section 02: The Insight */}
-        <TheInsight />
+        <Chapter id="problem"><TheProblem /></Chapter>
+        <Chapter id="insight"><TheInsight /></Chapter>
+        <Chapter id="engine"><LoopEngine /></Chapter>
+        <Chapter id="simulator">
+          <VesselSimulator params={params} onParamsChange={setParams} result={result} />
+        </Chapter>
+        <Chapter id="waterfall">
+          <FinancialWaterfall params={params} onParamsChange={setParams} result={result} />
+        </Chapter>
+        <Chapter id="charter">
+          <CharterSimulator params={params} onParamsChange={setParams} result={result} />
+        </Chapter>
+        <Chapter id="verification">
+          <VerificationLayer params={params} result={result} />
+        </Chapter>
+        <Chapter id="feet"><FeetBenchmark /></Chapter>
+        <Chapter id="risk"><RiskLab params={params} /></Chapter>
+        <Chapter id="india"><GlobalAndIndia /></Chapter>
+        <Chapter id="ecosystem"><EcosystemAndBusiness /></Chapter>
+        <Chapter id="scale">
+          <ScaleSimulator baseParams={params} baseResult={result} />
+        </Chapter>
+        <Chapter id="aha-cta">
+          <AhaAndFinalCTA
+            onGoToSimulator={() => scrollToSection('simulator')}
+            onGoToEngine={() => scrollToSection('engine')}
+            onRestart={() => scrollToSection('intro')}
+            onOpenSources={() => openSource()}
+          />
+        </Chapter>
 
-        {/* Section 03: The Signature SHIPLOOP Engine */}
-        <LoopEngine />
-
-        {/* Section 04: Live Vessel Simulator */}
-        <VesselSimulator
-          params={params}
-          onParamsChange={setParams}
-          result={result}
-        />
-
-        {/* Section 05: Financial Waterfall */}
-        <FinancialWaterfall
-          params={params}
-          onParamsChange={setParams}
-          result={result}
-        />
-
-        {/* Section 06: Charter Mode (Split Incentive) */}
-        <CharterSimulator
-          params={params}
-          onParamsChange={setParams}
-          result={result}
-        />
-
-        {/* Section 07: Verification Layer & Oracle */}
-        <VerificationLayer
-          params={params}
-          result={result}
-        />
-
-        {/* Section 08: Chapter 08 - FEET Benchmark (Real-World Benchmark) */}
-        <FeetBenchmark />
-
-        {/* Section 09: Risk Lab (Stress-Testing Terminal) */}
-        <RiskLab params={params} />
-
-        {/* Section 09: Global Proof & Indian Maritime Opportunity */}
-        <GlobalAndIndia />
-
-        {/* Section 10: Multi-Stakeholder Ecosystem & Business Model */}
-        <EcosystemAndBusiness />
-
-        {/* Section 11: Fleet Scale Simulator */}
-        <ScaleSimulator
-          baseParams={params}
-          baseResult={result}
-        />
-
-        {/* Section 12: The "Aha" Screen & Final CTA */}
-        <AhaAndFinalCTA
-          onGoToSimulator={() => scrollToSection('simulator')}
-          onGoToEngine={() => scrollToSection('engine')}
-          onRestart={() => scrollToSection('intro')}
-          onOpenSources={() => openSource()}
-        />
-
-        {/* Section 13: Final QR & Call to Action */}
         <div id="scan-qr">
           <FinalQRPage />
         </div>
       </main>
 
-      {/* Slide-out Research Sources Drawer */}
       <SourceDrawer />
+      <GlossaryDrawer />
+      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'scan-qr' || activeSection === 'how-it-works'} />
 
-      {/* Technical Data Grid Telemetry Footer */}
       {activeSection !== 'scan-qr' && (
-        <footer className="relative z-10 border-t border-white/10 bg-[#020617]/95 backdrop-blur-md py-6 px-4 sm:px-8 text-[11px] font-mono tracking-wider text-white/50 transition-all duration-300 ml-12">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-4">
-            <div className="flex flex-wrap items-center gap-6">
+        <footer className="relative z-10 border-t border-white/10 bg-[#020617]/95 backdrop-blur-md py-8 px-4 sm:px-8 text-[13px] font-sans text-white/55 md:ml-12">
+          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div className="space-y-1.5">
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 border border-[#00F2FF] rotate-45 flex items-center justify-center">
-                  <div className="w-1 h-1 bg-[#00F2FF]"></div>
+                  <div className="w-1 h-1 bg-[#00F2FF]" />
                 </div>
-                <span className="text-white font-bold tracking-tight">SHIPLOOP</span>
-                <span className="text-[#00F2FF] text-[10px]">STAGE_v2.0_LIVE</span>
+                <span className="text-white font-bold font-mono tracking-tight">SHIPLOOP</span>
+                <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-400/10 text-amber-300 border border-amber-400/30">Prototype</span>
               </div>
-              <div className="hidden lg:flex items-center gap-2 border-l border-white/10 pl-6">
-                <span className="text-white/40">INDIA_MARITIME_OPS:</span>
-                <span className="text-white/80 font-bold">JNPT_MUMBAI / CSL_COCHIN</span>
-              </div>
-              <div className="flex items-center gap-2 border-l border-white/10 pl-4 sm:pl-6">
-                <span className="text-white/40">FEED_STATUS:</span>
-                <span className="text-emerald-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-                  LIVE_SENSORS
-                </span>
-              </div>
+              <p className="max-w-xl text-[12.5px] leading-relaxed text-white/45">
+                An interactive concept. Figures are modelled from public research and illustrative assumptions — not live vessel data
+                or a financial offer. Tap the eye icon beside any claim, or open Sources, to see where it comes from.
+              </p>
             </div>
-
-            <div className="flex items-center gap-6">
-              <div className="hidden sm:flex items-center gap-3">
-                <span className="text-[#FFB347] text-[10px] tracking-widest">GLOBAL_SIGNAL: FEET_RESEARCH</span>
-                <div className="w-20 h-2 bg-white/10 border border-white/20 overflow-hidden">
-                  <div className="h-full bg-[#00F2FF] w-3/4"></div>
-                </div>
-              </div>
-
-              <div className="flex items-center gap-4 text-white/60">
-                <button 
-                  onClick={() => openSource()}
-                  className="hover:text-[#00F2FF] transition-colors uppercase tracking-widest text-[10px] cursor-pointer"
-                >
-                  [SOURCES]
-                </button>
-                <button 
-                  onClick={() => setIsPresentationMode(prev => !prev)}
-                  className="hover:text-[#00F2FF] text-[#00F2FF] font-bold transition-colors uppercase tracking-widest text-[10px] cursor-pointer"
-                >
-                  [{isPresentationMode ? 'EXIT_PRESENTATION' : 'PRESENTATION_MODE'}]
-                </button>
-              </div>
+            <div className="flex flex-wrap items-center gap-2">
+              <button onClick={() => openGlossary()} className="px-3 py-1.5 rounded-lg border border-white/15 hover:border-[#00F2FF]/60 hover:text-white transition-colors">Glossary <kbd className="kbd ml-1">G</kbd></button>
+              <button onClick={() => openSource()} className="px-3 py-1.5 rounded-lg border border-white/15 hover:border-[#00F2FF]/60 hover:text-white transition-colors">Sources</button>
+              <button onClick={() => setPresentation(!isPresentationMode)} className="px-3 py-1.5 rounded-lg bg-[#00F2FF]/15 text-[#00F2FF] border border-[#00F2FF]/40 hover:bg-[#00F2FF]/25 transition-colors">
+                {isPresentationMode ? 'Exit presentation' : 'Present'} <kbd className="kbd ml-1">P</kbd>
+              </button>
             </div>
           </div>
         </footer>
@@ -300,7 +240,9 @@ function MainAppContent() {
 export default function App() {
   return (
     <EvidenceProvider>
-      <MainAppContent />
+      <StoryProvider>
+        <MainAppContent />
+      </StoryProvider>
     </EvidenceProvider>
   );
 }

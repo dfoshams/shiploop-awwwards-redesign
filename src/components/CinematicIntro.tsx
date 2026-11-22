@@ -17,6 +17,7 @@ import {
   Zap,
   Wind
 } from 'lucide-react';
+import { motion } from 'motion/react';
 import { DEMO_DATA } from '../data/demoData';
 import { calculateSimulation } from '../logic/financialModel';
 import { cinematicAudio } from '../utils/cinematicAudio';
@@ -419,7 +420,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     return (
       <section 
         id="shiploop-gate-screen"
-        className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#010409] text-white select-none overflow-hidden px-4"
+        className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#010409]/55 text-white select-none overflow-hidden px-4"
       >
         {/* Subtle background radar & deep ocean grid (Restored Original) */}
         <div className="absolute inset-0 pointer-events-none">
@@ -442,8 +443,19 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
           {/* Title with Subtle Breathing Color */}
           <div className="space-y-3">
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tight font-mono text-white animate-titleBreathing transition-colors duration-1000">
-              SHIPLOOP
+            <h1 className="text-5xl sm:text-7xl font-black tracking-tight font-mono text-white animate-titleBreathing transition-colors duration-1000" aria-label="SHIPLOOP">
+              {'SHIPLOOP'.split('').map((ch, i) => (
+                <motion.span
+                  key={i}
+                  aria-hidden
+                  className="inline-block"
+                  initial={{ opacity: 0, y: 40, rotateX: -90, filter: 'blur(8px)' }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
+                  transition={{ delay: 0.15 + i * 0.07, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                >
+                  {ch}
+                </motion.span>
+              ))}
             </h1>
             <p className="text-xs sm:text-sm font-mono tracking-[0.3em] uppercase text-[#00F2FF]/80 drop-shadow-[0_0_8px_rgba(0,242,255,0.3)]">
               MARITIME ENERGY × FINANCE × VERIFIED SAVINGS
@@ -453,6 +465,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* Subtitle context for presentation (Slightly more readable) */}
           <p className="text-base sm:text-lg text-slate-300 font-sans max-w-lg mx-auto font-light leading-relaxed">
             A savings-linked financial architecture turning future verified maritime fuel reductions into today's retrofit capital.
+          </p>
+          <p className="text-[15px] text-white/90 font-sans max-w-lg mx-auto -mt-4">
+            <span className="text-[#00F2FF] font-semibold">In plain words:</span> a ship’s green upgrade, paid for by the fuel it saves.
           </p>
 
           {/* Primary Action Button (Restored Original) */}
@@ -466,20 +481,22 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
             </button>
 
-            {/* Direct bypass / shortcut for quick navigation (Restored Original) */}
-            <div className="flex items-center gap-6 pt-3 text-[11px] font-mono text-slate-500">
+            <p className="text-[12px] text-slate-400 font-sans -mt-1">About 1 minute · animated film · sound off by default</p>
+
+            {/* Direct bypass / shortcut for quick navigation */}
+            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-[13px] font-sans text-slate-400">
               <button 
                 onClick={handleSkip}
-                className="hover:text-cyan-400 transition-colors uppercase tracking-wider"
+                className="hover:text-cyan-400 transition-colors underline-offset-4 hover:underline"
               >
-                [DIRECT TO SYSTEM ↓]
+                Skip the film — read the story ↓
               </button>
-              <span>•</span>
+              <span className="hidden sm:inline" aria-hidden>•</span>
               <button 
                 onClick={onGoToSimulator}
-                className="hover:text-cyan-400 transition-colors uppercase tracking-wider"
+                className="hover:text-cyan-400 transition-colors underline-offset-4 hover:underline"
               >
-                [OPEN SIMULATOR ⚡]
+                Jump to the calculator →
               </button>
             </div>
           </div>
@@ -488,9 +505,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         {/* Bottom subtle note (Restored Original Style) */}
         <div 
           id="gate-prototype-badge"
-          className="absolute bottom-6 left-0 right-0 text-center text-[10px] font-mono text-slate-600 tracking-widest uppercase"
+          className="absolute bottom-6 left-0 right-0 text-center text-[11px] font-sans text-slate-500 tracking-wide"
         >
-          HIGH-FIDELITY IDEATION PROTOTYPE
+          Interactive prototype · figures are modelled and illustrative
         </div>
       </section>
     );

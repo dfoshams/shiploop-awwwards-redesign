@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ChevronRight } from 'lucide-react';
+import { CHAPTERS } from '../data/storyGuide';
 
 interface Topic {
   id: string;
@@ -7,23 +7,7 @@ interface Topic {
   subtopics?: { id: string; label: string }[];
 }
 
-const TOPICS: Topic[] = [
-  { id: 'intro', label: 'OVERVIEW' },
-  { id: 'problem', label: 'THE PROBLEM' },
-  { id: 'insight', label: 'THE INSIGHT' },
-  { id: 'engine', label: 'SHIPLOOP ENGINE' },
-  { id: 'simulator', label: 'LIVE SIMULATOR' },
-  { id: 'waterfall', label: 'WATERFALL' },
-  { id: 'charter', label: 'CHARTER MODE' },
-  { id: 'verification', label: 'VERIFICATION LAYER' },
-  { id: 'feet', label: 'FEET BENCHMARK' },
-  { id: 'risk', label: 'RISK LAB' },
-  { id: 'india', label: 'INDIA OPPORTUNITY' },
-  { id: 'ecosystem', label: 'ECOSYSTEM' },
-  { id: 'scale', label: 'SCALE SIMULATOR' },
-  { id: 'aha-cta', label: 'THE PITCH' },
-  { id: 'scan-qr', label: 'EXPLORE' },
-];
+const TOPICS: Topic[] = CHAPTERS.map(c => ({ id: c.id, label: `${c.num}  ${c.nav}` }));
 
 interface VerticalScrubberProps {
   activeSection: string;
@@ -94,7 +78,7 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
 
   return (
     <div 
-      className={`fixed left-0 top-1/2 -translate-y-1/2 z-50 transition-all duration-300 flex ${isExpanded ? 'w-48' : 'w-12'} h-[70vh] min-h-[400px] bg-[#020617]/80 backdrop-blur-md border-r border-[#00F2FF]/20`}
+      className={`fixed left-0 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 hidden md:flex ${isExpanded ? 'w-52' : 'w-12'} h-[70vh] min-h-[400px] bg-[#020617]/80 backdrop-blur-md border-r border-[#00F2FF]/20`}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
@@ -132,7 +116,7 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
               </div>
               
               {/* Label */}
-              <div className={`absolute left-10 whitespace-nowrap px-2 py-1 transition-all duration-300 font-mono text-[10px] tracking-widest uppercase ${
+              <div className={`absolute left-10 whitespace-nowrap px-2 py-1 transition-all duration-300 font-sans text-[12px] tracking-wide ${
                 isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 pointer-events-none'
               } ${isActive ? 'text-[#00F2FF] font-bold' : 'text-white/50 group-hover:text-white/90'}`}>
                 {topic.label}
@@ -140,7 +124,7 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
               
               {/* Tooltip when collapsed */}
               {!isExpanded && (
-                <div className="absolute left-14 hidden group-hover:block bg-[#020617] border border-[#00F2FF]/30 text-[#00F2FF] text-[10px] font-mono px-2 py-1 rounded-sm whitespace-nowrap z-50 shadow-[0_0_10px_rgba(0,242,255,0.2)]">
+                <div className="absolute left-14 hidden group-hover:block bg-[#020617] border border-[#00F2FF]/30 text-[#00F2FF] text-[12px] font-sans px-2 py-1 rounded-sm whitespace-nowrap z-50 shadow-[0_0_10px_rgba(0,242,255,0.2)]">
                   {topic.label}
                 </div>
               )}

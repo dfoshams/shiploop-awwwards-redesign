@@ -136,3 +136,148 @@ body {
   background: #00f2ff;
 }
 
+
+/* ───────────────────────────────────────────────────────────
+   STORY LAYER — chapter openers, glossary chips, explainer
+   ─────────────────────────────────────────────────────────── */
+
+.chapter-num {
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in srgb, var(--accent, #00f2ff) 35%, transparent);
+  font-family: 'JetBrains Mono', monospace;
+  opacity: 0.55;
+}
+
+.guide-card {
+  position: relative;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.015));
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+}
+.guide-card:hover {
+  border-color: color-mix(in srgb, var(--accent, #00f2ff) 45%, transparent);
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px -20px color-mix(in srgb, var(--accent, #00f2ff) 50%, transparent);
+}
+
+.term-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: #e2e8f0;
+  background: color-mix(in srgb, var(--chip) 10%, transparent);
+  border: 1px dashed color-mix(in srgb, var(--chip) 55%, transparent);
+  cursor: help;
+  transition: background 0.2s, border-color 0.2s;
+}
+.term-chip:hover,
+.term-chip:focus-visible {
+  background: color-mix(in srgb, var(--chip) 22%, transparent);
+  border-style: solid;
+  outline: none;
+}
+
+.kbd {
+  display: inline-block;
+  min-width: 1.4em;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-bottom-width: 2px;
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-weight: 600;
+  font-size: 0.8em;
+  line-height: 1.5;
+  text-align: center;
+  color: #fff;
+}
+
+.gloss-flash {
+  animation: glossFlash 1.6s ease-out;
+}
+@keyframes glossFlash {
+  0%, 30% { border-color: #00f2ff; box-shadow: 0 0 0 3px rgba(0, 242, 255, 0.25); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+
+/* "How it works" explainer animations */
+.hiw-spin { animation: hiwSpin 40s linear infinite; }
+@keyframes hiwSpin { to { transform: rotate(360deg); } }
+
+.hiw-rotor { animation: hiwRotor 0.9s linear infinite; }
+@keyframes hiwRotor { to { stroke-dashoffset: -24; } }
+
+.hiw-bob { animation: hiwBob 4s ease-in-out infinite; }
+@keyframes hiwBob {
+  0%, 100% { transform: translateY(0) rotate(-0.6deg); }
+  50% { transform: translateY(-4px) rotate(0.6deg); }
+}
+
+.hiw-wave { animation: hiwWave 3.5s linear infinite; }
+.hiw-wave2 { animation: hiwWave 5s linear infinite reverse; }
+@keyframes hiwWave { from { transform: translateX(0); } to { transform: translateX(-40px); } }
+
+.hiw-smoke { animation: hiwSmoke 2.4s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes hiwSmoke {
+  0% { opacity: 0; transform: translate(0, 6px) scale(0.6); }
+  30% { opacity: 1; }
+  100% { opacity: 0; transform: translate(10px, -14px) scale(1.4); }
+}
+
+.hiw-ping { animation: hiwPing 1.8s cubic-bezier(0, 0, 0.2, 1) infinite; }
+@keyframes hiwPing {
+  0% { transform: scale(1); opacity: 0.9; }
+  100% { transform: scale(1.9); opacity: 0; }
+}
+
+/* ───────────────────────────────────────────────────────────
+   READABILITY — applied site-wide without touching every file.
+   (Unlayered rules override Tailwind's utility layer.)
+   ─────────────────────────────────────────────────────────── */
+
+/* Long-form sentences read far better in a proportional typeface;
+   numbers, labels and headings keep the technical mono look. */
+main p.font-mono:not(.uppercase) {
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+}
+
+/* Tighten the gap between a chapter opener and the section it introduces */
+.chapter-intro + div > section,
+.chapter-intro + section {
+  padding-top: 3rem;
+  border-top-color: transparent;
+}
+
+/* Lift microscopic labels to a legible minimum */
+main .text-\[8px\]  { font-size: 10px; }
+main .text-\[9px\]  { font-size: 10.5px; }
+main .text-\[10px\] { font-size: 11.5px; }
+main .text-\[11px\] { font-size: 12px; }
+
+/* Faint grey body copy gets a touch more contrast */
+main p.text-white\/50,
+main p.text-white\/40 { color: rgba(255, 255, 255, 0.62); }
+
+/* Visible keyboard focus everywhere */
+:focus-visible {
+  outline: 2px solid #00f2ff;
+  outline-offset: 2px;
+}
+
+/* Section anchors clear the fixed navbar */
+section[id], [id^='guide-'] { scroll-margin-top: 72px; }
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
