@@ -281,3 +281,48 @@ section[id], [id^='guide-'] { scroll-margin-top: 72px; }
     transition-duration: 0.001ms !important;
   }
 }
+
+/* ───────────────────────────────────────────────────────────
+   REALISTIC SHIP & OCEAN
+   ─────────────────────────────────────────────────────────── */
+.ship-blink { animation: shipBlink 1.6s steps(1) infinite; }
+@keyframes shipBlink { 0%, 60% { opacity: 1; } 61%, 100% { opacity: 0.15; } }
+
+.ship-glow { filter: drop-shadow(0 0 3px #fff); animation: shipGlow 2.4s ease-in-out infinite; }
+@keyframes shipGlow { 50% { opacity: 0.5; } }
+
+.ship-radar { animation: shipRadar 3s linear infinite; transform-box: view-box; }
+@keyframes shipRadar { 0% { transform: scaleX(1); } 25% { transform: scaleX(0.15); } 50% { transform: scaleX(-1); } 75% { transform: scaleX(0.15); } 100% { transform: scaleX(1); } }
+
+.ship-smoke { animation: shipSmoke 3.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes shipSmoke {
+  0% { opacity: 0; transform: translate(0, 8px) scale(0.5); }
+  25% { opacity: 0.9; }
+  100% { opacity: 0; transform: translate(-28px, -18px) scale(1.7); }
+}
+
+.ship-foam { animation: shipFoam 2.2s ease-in-out infinite; }
+@keyframes shipFoam { 50% { opacity: 0.55; transform: translateX(3px); } }
+
+.ship-wash { animation: shipWash 2.6s linear infinite; }
+@keyframes shipWash { to { stroke-dashoffset: 88; } }
+
+.ship-bob { animation: shipBob 6s ease-in-out infinite; transform-origin: 50% 80%; }
+@keyframes shipBob {
+  0%, 100% { transform: translateY(0) rotate(-0.35deg); }
+  50% { transform: translateY(-3px) rotate(0.35deg); }
+}
+
+.sea-front { animation: seaFront 7s linear infinite; }
+.sea-front-2 { animation: seaFront 11s linear infinite; }
+@keyframes seaFront { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+
+/* Card spotlight — a soft highlight that follows the cursor across panels */
+.spot-on:not([class*='bg-gradient']) {
+  background-image: radial-gradient(420px circle at var(--spot-x, 50%) var(--spot-y, 50%), rgba(0, 242, 255, 0.075), transparent 45%);
+}
+.spot-on { transition: border-color 0.25s, box-shadow 0.25s; }
+.spot-on.tech-corner-accent { box-shadow: 0 0 0 1px rgba(0, 242, 255, 0.18), 0 18px 40px -24px rgba(0, 242, 255, 0.35); }
+
+/* Animated wave line at the top of each chapter opener */
+.wave-divider path { animation: seaFront 14s linear infinite; }

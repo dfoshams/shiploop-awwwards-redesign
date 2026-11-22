@@ -57,7 +57,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       id: 'decarb',
       stepIndex: 0,
       label: 'INDIAN MARITIME DECARBONISATION',
-      sublabel: '7,517 km coastline • Maritime India Vision 2030',
+      sublabel: '11,098 km coastline • Maritime India Vision 2030',
       status: 'VERIFIED',
       icon: Compass,
       accentColor: '#10B981', // Emerald

@@ -213,7 +213,7 @@ export interface GlossaryTerm {
 export const GLOSSARY: GlossaryTerm[] = [
   // ── Money ──────────────────────────────────────────────
   { key: 'capex', term: 'CAPEX', group: 'Money', plain: 'Capital expenditure — the one-time upfront cost of buying and installing equipment.', example: 'Four rotor sails on a Panamax ship: about ₹30 Crore.' },
-  { key: 'crore', term: '₹ Crore (Cr)', group: 'Money', plain: 'An Indian number unit equal to 10 million rupees (1,00,00,000).', example: '₹30 Cr ≈ US$3.1 million.' },
+  { key: 'crore', term: '₹ Crore (Cr)', group: 'Money', plain: 'An Indian number unit equal to 10 million rupees (1,00,00,000).', example: '₹30 Cr ≈ US$3.2 million (at ~₹92.7 per US$, Nov 2026).' },
   { key: 'payback', term: 'Payback period', group: 'Money', plain: 'How long it takes for the savings to add up to the original cost.', example: '₹30 Cr ÷ ₹5.06 Cr saved per year ≈ 5.9 years.' },
   { key: 'pay-as-you-save', term: 'Pay-as-you-save', group: 'Money', plain: 'A financing model where you repay a loan only out of the money the upgrade saves you.' },
   { key: 'spv', term: 'SPV (Special Purpose Vehicle)', group: 'Money', plain: 'A separate company created only to hold one project’s money, so its risks stay ring-fenced from everything else.' },
@@ -263,12 +263,12 @@ export const GLOSSARY: GlossaryTerm[] = [
   { key: 'co2e', term: 'CO₂e', group: 'Proof', plain: 'Carbon dioxide equivalent — a single number for all greenhouse gases. Burning 1 tonne of marine fuel releases roughly 3.1 tonnes of CO₂.' },
 
   // ── Policy ─────────────────────────────────────────────
-  { key: 'cii', term: 'CII rating', group: 'Policy', plain: 'Carbon Intensity Indicator — an A-to-E grade the IMO gives each ship yearly for how efficiently it carries cargo. D or E for too long forces corrective action.', example: 'Base case improves a ship from D to C.' },
-  { key: 'eu-ets', term: 'EU ETS', group: 'Policy', plain: 'The EU Emissions Trading System — ships sailing to/from Europe must buy allowances for the CO₂ they emit.' },
+  { key: 'cii', term: 'CII rating', group: 'Policy', plain: 'Carbon Intensity Indicator — an A-to-E grade the IMO gives each ship yearly for how efficiently it carries cargo. A ship rated E once, or D three years in a row, must file a corrective action plan.', example: 'Base case improves a ship from D to C.' },
+  { key: 'eu-ets', term: 'EU ETS', group: 'Policy', plain: 'The EU Emissions Trading System — ships of 5,000 GT+ must surrender allowances for 100% of emissions within/between EU ports and 50% on voyages into or out of the EU (fully phased in from 2026).' },
   { key: 'fueleu', term: 'FuelEU Maritime', group: 'Policy', plain: 'An EU rule from 2025 that limits how carbon-intensive a ship’s fuel can be, with penalties for exceeding it.' },
-  { key: 'imo', term: 'IMO Net-Zero', group: 'Policy', plain: 'The International Maritime Organization’s goal of net-zero shipping emissions by around 2050.' },
-  { key: 'feet', term: 'FEET', group: 'Policy', plain: 'Fund for Energy Efficiency Technologies — a real-world programme that finances ship efficiency upgrades out of future fuel savings. SHIPLOOP’s benchmark.' },
-  { key: 'maritime-india-vision', term: 'Maritime India Vision 2030', group: 'Policy', plain: 'The Government of India’s 10-year plan to modernise ports, shipping and shipbuilding.' },
+  { key: 'imo', term: 'IMO Net-Zero', group: 'Policy', plain: 'The International Maritime Organization’s goal of net-zero shipping emissions by or around 2050. Its Net-Zero Framework (fuel standard + GHG pricing) was approved in draft in 2025; formal adoption is scheduled for decision in December 2026.' },
+  { key: 'feet', term: 'FEET', group: 'Policy', plain: 'Fund for Energy Efficiency Technologies — launched by GCMD and AIM Horizon Investments, closed Nov 2025 at up to US$35M. It finances ship efficiency upgrades that are repaid from verified savings. SHIPLOOP’s real-world benchmark.' },
+  { key: 'maritime-india-vision', term: 'Maritime India Vision 2030', group: 'Policy', plain: 'The Government of India’s 10-year plan to modernise ports, shipping and shipbuilding — including a 30% cut in carbon intensity per tonne of cargo handled at ports by 2030.' },
   { key: 'harit-nauka', term: 'Harit Nauka', group: 'Policy', plain: 'India’s guidelines for greener inland vessels — a national push towards clean shipping.' },
   { key: 'sagarmala', term: 'Sagarmala', group: 'Policy', plain: 'India’s national programme for port-led development and coastal shipping.' },
 ];

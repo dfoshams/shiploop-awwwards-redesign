@@ -30,7 +30,7 @@ export const PRESENTATION_SCENES: SceneDefinition[] = [
     sectionIdInExploreMode: 'problem',
     keyHighlight: {
       label: 'UPFRONT CAPEX IMPASSE',
-      value: '₹8 – 30 Cr ($0.84M – $3.14M USD)',
+      value: '₹8 – 30 Cr (≈ $0.86M – $3.24M USD)',
       sublabel: 'Locked balance sheets',
     },
   },

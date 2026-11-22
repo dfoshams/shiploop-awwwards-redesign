@@ -25,7 +25,7 @@ export const FeetPerformanceEvidence: React.FC = () => {
               <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
                 EMPIRICAL PILOT TELEMETRY
               </span>
-              <SourceButton evidenceId="BENCHMARK-001" />
+              <SourceButton evidenceId="FEET-PILOT-001" />
             </div>
             <span className="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 text-[10px] font-mono font-extrabold tracking-widest uppercase">
               [ VERIFIED PILOT DATA ]
@@ -128,7 +128,7 @@ export const FeetPerformanceEvidence: React.FC = () => {
               <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider">
                 MARKET ADOPTION SIGNAL
               </span>
-              <SourceButton evidenceId="BENCHMARK-001" />
+              <SourceButton evidenceId="MARKET-003" />
             </div>
             <span className="px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-500/50 text-cyan-300 text-[10px] font-mono font-extrabold tracking-widest uppercase">
               [ CONTEXTUAL MARKET DATA ]
@@ -191,7 +191,7 @@ export const FeetPerformanceEvidence: React.FC = () => {
             "Illustrates the large gap between available efficiency technologies and adoption."
           </p>
           <p className="text-[11px] text-white/50">
-            *Discussed in relevant GCMD maritime decarbonization context. Does not claim these 270 vessels represent the entire global retrofit market, but confirms the urgent opportunity for financing infrastructure.
+            *Compiled estimate: ~116 wind-assisted ships (International Windship Association, 2026) + 160+ air-lubricated ships (Silverstream, 2026), against a world fleet of ~56,500–60,000 ships. Counts use different thresholds and dates — adoption is well under 0.5% either way.
           </p>
         </div>
       </div>

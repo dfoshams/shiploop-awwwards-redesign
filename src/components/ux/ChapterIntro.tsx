@@ -28,10 +28,17 @@ export const ChapterIntro: React.FC<{ id: string; total: number; index: number }
     <div
       ref={ref}
       id={`guide-${id}`}
-      className="chapter-intro relative z-20 border-t border-white/[0.06] pt-20 sm:pt-28 pb-6 px-4 sm:px-8"
+      className="chapter-intro relative z-20 pt-20 sm:pt-28 pb-6 px-4 sm:px-8"
       style={{ ['--accent' as string]: ch.accent }}
     >
       {/* Giant parallax chapter number */}
+      {/* animated wave line marking the start of a new chapter */}
+      <svg aria-hidden className="wave-divider absolute top-0 left-0 w-full h-4 overflow-hidden pointer-events-none" viewBox="0 0 1200 16" preserveAspectRatio="none">
+        <path
+          d="M0 8 Q 37.5 2 75 8 T 150 8 T 225 8 T 300 8 T 375 8 T 450 8 T 525 8 T 600 8 T 675 8 T 750 8 T 825 8 T 900 8 T 975 8 T 1050 8 T 1125 8 T 1200 8 T 1275 8 T 1350 8 T 1425 8 T 1500 8 T 1575 8 T 1650 8 T 1725 8 T 1800 8 T 1875 8 T 1950 8 T 2025 8 T 2100 8 T 2175 8 T 2250 8 T 2325 8 T 2400 8"
+          fill="none" stroke={ch.accent} strokeOpacity="0.35" strokeWidth="1.2" vectorEffect="non-scaling-stroke"
+        />
+      </svg>
       <div aria-hidden className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
           style={{ y: numY }}

@@ -45,13 +45,13 @@ export const FeetDataCards: React.FC<FeetDataCardsProps> = ({ onSelectRecord }) 
     },
     {
       id: 'FEET-004',
-      record: FEET_DATA_RECORDS[3], // Unsecured Leases
+      record: FEET_DATA_RECORDS[3], // Equipment lease
       headline: 'LEGAL STRUCTURE',
-      value: 'UNSECURED LEASES',
+      value: 'EQUIPMENT LEASE',
       badges: ['VERIFIED'],
       statusType: 'VERIFIED' as const,
-      subtext: 'Decouples retrofit financing from preexisting first-priority vessel mortgages.',
-      rationale: 'Senior mortgage holders do not face subordination conflicts or mortgage liens.'
+      subtext: 'FEET owns the equipment and leases it to the shipowner.',
+      rationale: 'Keeps retrofit financing separate from existing ship-mortgage lenders (detailed security terms not public).'
     },
     {
       id: 'FEET-005',
@@ -120,7 +120,7 @@ export const FeetDataCards: React.FC<FeetDataCardsProps> = ({ onSelectRecord }) 
                       {card.id}
                     </span>
                     <div onClick={(e) => e.stopPropagation()}>
-                      <SourceButton evidenceId="BENCHMARK-001" />
+                      <SourceButton evidenceId="FEET-001" />
                     </div>
                   </div>
 

@@ -18,6 +18,8 @@ import {
   Wind
 } from 'lucide-react';
 import { motion } from 'motion/react';
+import { OceanScene } from './ux/OceanScene';
+import { RealisticShip } from './ux/RealisticShip';
 import { DEMO_DATA } from '../data/demoData';
 import { calculateSimulation } from '../logic/financialModel';
 import { cinematicAudio } from '../utils/cinematicAudio';
@@ -420,16 +422,13 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     return (
       <section 
         id="shiploop-gate-screen"
-        className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#010409]/55 text-white select-none overflow-hidden px-4"
+        className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#010409] text-white select-none overflow-hidden px-4"
       >
-        {/* Subtle background radar & deep ocean grid (Restored Original) */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,242,255,0.08)_0%,transparent_60%)]" />
-          <div className="absolute inset-0 bg-[radial-gradient(#00F2FF_1px,transparent_1px)] [background-size:40px_40px] opacity-20" />
-        </div>
+        {/* Realistic night-ocean scene with the base-case Panamax bulk carrier */}
+        <OceanScene horizon={0.74} className="pointer-events-none" />
 
         {/* Minimal Gate Content (Restored Original Layout) */}
-        <div className="relative z-10 max-w-2xl text-center space-y-8 animate-fadeIn">
+        <div className="relative z-10 max-w-2xl text-center space-y-8 animate-fadeIn sm:-mt-[14vh]">
           
           {/* Technical Brand Diamond Logo (Restored Original) */}
           <div className="flex items-center justify-center mb-2">
@@ -505,7 +504,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         {/* Bottom subtle note (Restored Original Style) */}
         <div 
           id="gate-prototype-badge"
-          className="absolute bottom-6 left-0 right-0 text-center text-[11px] font-sans text-slate-500 tracking-wide"
+          className="absolute bottom-6 left-0 right-0 z-10 text-center text-[11px] font-sans text-slate-400 tracking-wide"
         >
           Interactive prototype · figures are modelled and illustrative
         </div>
@@ -702,7 +701,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               {subStep >= 1 && (
                 <div className="p-3 bg-red-900/20 border border-red-500/30 max-w-xl mx-auto animate-fadeIn">
                   <div className="text-xs text-red-300 font-mono mb-1">UPFRONT RETROFIT CAPEX REQUIRED:</div>
-                  <div className="text-2xl sm:text-3xl font-black font-mono text-white">₹{retrofitCostCr} Crore (~$3.14M USD)</div>
+                  <div className="text-2xl sm:text-3xl font-black font-mono text-white">₹{retrofitCostCr} Crore (~$3.2M USD)</div>
                   <div className="text-[11px] text-slate-300 mt-1 font-sans">
                     Shipowners must pay upfront capital today, but fuel savings only trickle in over future years.
                   </div>
@@ -797,7 +796,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           <div className="relative w-full max-w-2xl transition-all duration-700">
             <svg 
               viewBox="0 0 820 230" 
-              className="w-full h-auto filter drop-shadow-[0_10px_30px_rgba(0,242,255,0.2)]"
+              overflow="visible"
+              className="w-full h-auto overflow-visible filter drop-shadow-[0_10px_30px_rgba(0,242,255,0.2)]"
             >
               <defs>
                 <linearGradient id="vesselHull" x1="0" y1="0" x2="0" y2="1">
@@ -834,34 +834,15 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                 fill="none" 
               />
 
-              {/* Main Ship Hull (Long Commercial Bulk Carrier) */}
-              <path
-                d="M 130 155 L 700 155 L 775 105 L 745 80 L 685 80 L 685 115 L 160 115 L 110 130 Z"
-                fill="url(#vesselHull)"
-                stroke={scene >= 7 ? '#34D399' : '#00F2FF'}
-                strokeWidth="1.5"
-                className="transition-colors duration-500"
+              {/* Detailed Panamax bulk carrier, scaled to the same hull length & waterline (y=155) */}
+              <RealisticShip
+                svgProps={{ x: 57.6, y: -24.8, width: 756.5, height: 247 }}
+                rotors={scene >= 7}
+                rotorsSpinning={scene >= 7}
+                smoke={scene >= 7 ? 0.15 : 0.85}
+                accent={scene >= 7 ? '#34D399' : '#00F2FF'}
+                showReflection={false}
               />
-
-              {/* Cargo Holds / Container Stacks on Deck */}
-              <rect x="190" y="90" width="75" height="25" fill="#334155" stroke="#475569" strokeWidth="1" />
-              <rect x="280" y="90" width="75" height="25" fill="#334155" stroke="#475569" strokeWidth="1" />
-              <rect x="370" y="90" width="75" height="25" fill="#334155" stroke="#475569" strokeWidth="1" />
-              <rect x="460" y="90" width="75" height="25" fill="#334155" stroke="#475569" strokeWidth="1" />
-              <rect x="550" y="90" width="75" height="25" fill="#334155" stroke="#475569" strokeWidth="1" />
-
-              {/* Bridge Superstructure (Aft) */}
-              <path d="M 140 115 L 180 115 L 180 45 L 140 45 Z" fill="#1e293b" stroke="#00F2FF" strokeWidth="1.5" />
-              <rect x="145" y="52" width="30" height="12" fill="#0284c7" fillOpacity="0.4" stroke="#38bdf8" strokeWidth="0.8" />
-              <line x1="160" y1="45" x2="160" y2="25" stroke="#00F2FF" strokeWidth="1.5" />
-              <circle cx="160" cy="22" r="2.5" fill="#00F2FF" className="animate-ping" />
-
-              {/* Nav Lights */}
-              <circle cx="770" cy="103" r="2.5" fill="#22c55e" />
-              <circle cx="135" cy="113" r="2.5" fill="#ef4444" />
-
-              {/* Bulbous Bow Water Wave Slice */}
-              <path d="M 775 105 Q 790 135, 765 155" fill="none" stroke="#00F2FF" strokeWidth="2" />
 
               {/* SCENE 03: Engine Fuel Combustion & Energy Flow Lines */}
               {scene >= 3 && scene < 7 && (
@@ -881,9 +862,6 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               {/* SCENE 07+: GREEN RETROFIT HIGHLIGHTS */}
               {scene >= 7 && (
                 <>
-                  {/* Rotor / Wind Assist Sail Mast */}
-                  <rect x="360" y="30" width="14" height="60" rx="3" fill="#065f46" stroke="#34D399" strokeWidth="1.5" className="animate-pulse" />
-                  <path d="M 374 45 Q 400 40, 390 60" fill="none" stroke="#34D399" strokeWidth="1" strokeDasharray="2 2" />
 
                   {/* Air Lubrication Micro-Bubble Stream on Keel */}
                   <line x1="200" y1="156" x2="680" y2="156" stroke="#34D399" strokeWidth="3" strokeDasharray="3 3" />

@@ -95,7 +95,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
               { step: '02', name: 'MEASUREMENT', desc: 'Normalized for weather', icon: Activity, evidenceId: 'VERIFICATION-001' },
               { step: '03', name: 'BASELINE', desc: 'Pre-retrofit CFD curve', icon: Hash },
               { step: '04', name: 'ACTUALS', desc: 'Real voyage fuel burn', icon: Activity },
-              { step: '05', name: 'CLASS AUDIT', desc: 'IRS / DNV / BV verify', icon: ShieldCheck, evidenceId: 'REGULATORY-001' },
+              { step: '05', name: 'CLASS AUDIT', desc: 'IRS / DNV / BV verify', icon: ShieldCheck, evidenceId: 'VERIFICATION-002' },
               { step: '06', name: 'SETTLEMENT', desc: 'Escrow release to bank', icon: FileCheck },
             ].map((p, idx) => {
               const Icon = p.icon;

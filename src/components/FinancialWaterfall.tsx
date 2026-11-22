@@ -2,6 +2,7 @@ import React from 'react';
 import { GitBranch, ShieldCheck, CheckCircle2, ChevronDown, ArrowDown } from 'lucide-react';
 import { SimulationParams, SimulationResult } from '../types';
 import { SourceButton } from './SourceButton';
+import { AnimatedNumber } from './ux/AnimatedNumber';
 
 interface FinancialWaterfallProps {
   params: SimulationParams;
@@ -130,7 +131,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
                 01 // {params.charterType === 'COA' ? 'COA VOLUME ECONOMICS' : params.charterType === 'BAREBOAT' ? 'BAREBOAT OPEX SAVINGS' : params.charterType === 'TIME_CHARTER' ? 'TIME CHARTER SAVINGS' : 'VOYAGE ECONOMICS'}
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-white">
-                ₹{gross.toFixed(2)}{' '}
+                ₹<AnimatedNumber value={gross} />{' '}
                 <span className="text-xs text-white/50 font-normal">Cr</span>
               </div>
               <p className="text-[11px] text-white/60 font-sans leading-relaxed">
@@ -172,7 +173,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
                 <SourceButton evidenceId="VERIFICATION-002" />
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-cyan-300">
-                ₹{availableSavings.toFixed(2)}{' '}
+                ₹<AnimatedNumber value={availableSavings} />{' '}
                 <span className="text-xs text-cyan-400/70 font-normal">Cr</span>
               </div>
               <p className="text-[11px] text-white/60 font-sans leading-relaxed">
@@ -187,7 +188,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             <div className="p-4 bg-[#020617] border border-[#FFB347]/60 space-y-2 relative">
               <div className="text-[10px] font-mono text-[#FFB347] font-bold uppercase tracking-wider">04 // BASE REPAYMENT</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-[#FFB347]">
-                -₹{debt.toFixed(2)}{' '}
+                -₹<AnimatedNumber value={debt} />{' '}
                 <span className="text-xs text-[#FFB347]/70 font-normal">Cr/yr</span>
               </div>
               <p className="text-[11px] text-white/60 font-sans leading-relaxed">
@@ -202,7 +203,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             <div className="p-4 bg-[#020617] border border-emerald-500/50 space-y-2 relative">
               <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">05 // LOAN REPAID 100%</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-emerald-300">
-                ₹{result.bankPrincipalRecoveredINR.toFixed(2)}{' '}
+                ₹<AnimatedNumber value={result.bankPrincipalRecoveredINR} />{' '}
                 <span className="text-xs text-emerald-400/70 font-normal">Cr</span>
               </div>
               <p className="text-[11px] text-white/60 font-sans leading-relaxed">

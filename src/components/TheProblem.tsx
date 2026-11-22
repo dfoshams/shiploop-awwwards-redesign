@@ -34,7 +34,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
     {
       title: 'HIGH UPFRONT CAPEX',
       metric: '₹8 – 30 Cr',
-      metricSecondary: '($0.84M – $3.14M USD)',
+      metricSecondary: '(≈ $0.86M – $3.24M USD)',
       subtitle: 'Balance Sheet Gridlock',
       desc: 'Shipowners operate in volatile freight cycles and cannot lock tens of crores in discretionary hull, propulsion, or wind assist hardware with cash on hand.',
       icon: DollarSign,

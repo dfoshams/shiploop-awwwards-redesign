@@ -21,6 +21,8 @@ import { DEMO_DATA } from '../data/demoData';
 import { SourceButton } from './SourceButton';
 import { PaybackCurvePanel } from './PaybackCurvePanel';
 import { CarbonComplianceCalculator } from './CarbonComplianceCalculator';
+import { AnimatedNumber } from './ux/AnimatedNumber';
+import { RealisticShip } from './ux/RealisticShip';
 
 interface VesselSimulatorProps {
   params: SimulationParams;
@@ -286,7 +288,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                 <span className="text-white/80 flex items-center gap-1.5">
                   <Percent className="w-3.5 h-3.5 text-[#00F2FF]" />
                   LOAN INTEREST RATE
-                  <SourceButton evidenceId="FIN-002" className="ml-1" />
+                  <SourceButton evidenceId="INDIA-IIF" className="ml-1" />
                 </span>
                 <div className="flex items-center gap-1.5">
                   <span className="text-[#00F2FF] font-bold text-sm">
@@ -482,7 +484,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                   <div className="p-2.5 sm:p-3 bg-white/[0.02] border border-white/10 shadow-md">
                     <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">BASE LOAN REPAYMENT</div>
                     <div className="text-lg sm:text-xl font-mono font-black text-[#FFB347] mt-0.5">
-                      ₹{result.annualRepaymentINR.toFixed(2)}{' '}
+                      ₹<AnimatedNumber value={result.annualRepaymentINR} />{' '}
                       <span className="text-[11px] font-normal text-[#FFB347]/80">Cr/yr</span>
                     </div>
                     <div className="text-[10px] font-mono text-white/50 mt-0.5 flex justify-between">
@@ -507,7 +509,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                   <div className="p-2.5 sm:p-3 bg-white/[0.02] border border-white/10 shadow-md">
                     <div className="text-[10px] font-mono text-[#00F2FF] uppercase tracking-wider">ADDITIONAL BANK PROFIT</div>
                     <div className="text-lg sm:text-xl font-mono font-black text-white mt-0.5">
-                      {result.additionalBankProfitINR > 0 ? `+₹${result.additionalBankProfitINR.toFixed(2)}` : '₹0.00'}{' '}
+                      {result.additionalBankProfitINR > 0 ? <>+₹<AnimatedNumber value={result.additionalBankProfitINR} /></> : '₹0.00'}{' '}
                       <span className="text-[11px] font-normal text-[#00F2FF]/80">Cr</span>
                     </div>
                     <div className="text-[10px] font-mono text-white/50 mt-0.5">
@@ -521,7 +523,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                   <div className="p-2.5 sm:p-3 bg-white/[0.02] border border-white/10 shadow-md">
                     <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">ADDITIONAL OWNER PROFIT</div>
                     <div className="text-lg sm:text-xl font-mono font-black text-emerald-300 mt-0.5">
-                      {result.additionalOwnerProfitINR > 0 ? `+₹${result.additionalOwnerProfitINR.toFixed(2)}` : '₹0.00'}{' '}
+                      {result.additionalOwnerProfitINR > 0 ? <>+₹<AnimatedNumber value={result.additionalOwnerProfitINR} /></> : '₹0.00'}{' '}
                       <span className="text-[11px] font-normal text-emerald-300/80">Cr</span>
                     </div>
                     <div className="text-[10px] font-mono text-emerald-400/80 mt-0.5">
@@ -535,7 +537,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                   <div className="p-2.5 sm:p-3 bg-cyan-950/20 border border-[#00F2FF]/50 shadow-md">
                     <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">TOTAL BANK RETURN</div>
                     <div className="text-lg sm:text-xl font-mono font-black text-[#00F2FF] mt-0.5">
-                      ₹{result.bankTotalReturnINR.toFixed(2)}{' '}
+                      ₹<AnimatedNumber value={result.bankTotalReturnINR} />{' '}
                       <span className="text-[11px] font-normal text-[#00F2FF]/70">Cr</span>
                     </div>
                     <div className="text-[10px] font-mono text-white/70 mt-0.5">
@@ -547,7 +549,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                   <div className="p-2.5 sm:p-3 bg-emerald-950/20 border border-emerald-500/50 shadow-md">
                     <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">TOTAL SHIPOWNER BENEFIT</div>
                     <div className="text-lg sm:text-xl font-mono font-black text-emerald-300 mt-0.5">
-                      ₹{result.tenYearCumulativeNetOwnerBenefitINR.toFixed(2)}{' '}
+                      ₹<AnimatedNumber value={result.tenYearCumulativeNetOwnerBenefitINR} />{' '}
                       <span className="text-[11px] font-normal text-emerald-200">Cr</span>
                     </div>
                     <div className="text-[10px] font-mono text-emerald-400 mt-0.5">
@@ -727,14 +729,9 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                         </span>
                       </div>
 
-                      {/* Ship Sketch Before */}
-                      <div className="h-14 w-full flex items-center justify-center bg-white/[0.02] p-1 border border-white/5">
-                        <svg viewBox="0 0 300 80" className="w-full h-full opacity-70">
-                          <path d="M 40 55 L 240 55 L 270 35 L 240 25 L 50 25 Z" fill="#334155" stroke="#ef4444" strokeWidth="1.5" />
-                          <rect x="60" y="15" width="20" height="10" fill="#1e293b" stroke="#ef4444" strokeWidth="1" />
-                          {/* Heavy turbulent friction lines */}
-                          <path d="M 30 60 Q 150 70, 280 60" fill="none" stroke="#ef4444" strokeWidth="1" strokeDasharray="2 3" />
-                        </svg>
+                      {/* Ship Before: conventional hull, heavy exhaust */}
+                      <div className="h-20 w-full flex items-center justify-center bg-gradient-to-b from-[#061428] to-[#020812] px-2 pt-3 border border-white/5 overflow-hidden">
+                        <RealisticShip className="w-full h-full" rotors={false} smoke={1} accent="#ef4444" showReflection={false} />
                       </div>
 
                       <div className="space-y-0.5 font-mono text-[11px]">
@@ -749,7 +746,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                         <div className="flex justify-between items-center text-white/50">
                           <span className="flex items-center gap-1">
                             CII Carbon Rating:
-                            <SourceButton evidenceId="POLICY-001" />
+                            <SourceButton evidenceId="POLICY-002" />
                           </span>
                           <span className="text-rose-400 font-bold">Grade {result.ciiRatingImprovement.before}</span>
                         </div>
@@ -765,15 +762,9 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                         </span>
                       </div>
 
-                      {/* Ship Sketch After with Green Streamlines */}
-                      <div className="h-14 w-full flex items-center justify-center bg-white/[0.02] p-1 border border-white/5 relative overflow-hidden">
-                        <svg viewBox="0 0 300 80" className="w-full h-full">
-                          <path d="M 40 55 L 240 55 L 270 35 L 240 25 L 50 25 Z" fill="#1e293b" stroke="#10b981" strokeWidth="1.5" />
-                          <rect x="60" y="15" width="20" height="10" fill="#0f172a" stroke="#10b981" strokeWidth="1" />
-                          {/* Smooth hydrodynamic wake */}
-                          <path d="M 30 58 Q 150 53, 280 58" fill="none" stroke="#34d399" strokeWidth="2" strokeDasharray="6 3" className="animate-[dash_8s_linear_infinite]" />
-                          <circle cx="270" cy="35" r="2.5" fill="#34d399" className="animate-ping" />
-                        </svg>
+                      {/* Ship After: rotor sails spinning, light exhaust */}
+                      <div className="h-20 w-full flex items-center justify-center bg-gradient-to-b from-[#061428] to-[#020812] px-2 pt-3 border border-white/5 relative overflow-hidden">
+                        <RealisticShip className="w-full h-full" smoke={0.12} accent="#10b981" showReflection={false} />
                       </div>
 
                       <div className="space-y-0.5 font-mono text-[11px]">
@@ -788,7 +779,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                         <div className="flex justify-between items-center text-white/50">
                           <span className="flex items-center gap-1">
                             CII Carbon Rating:
-                            <SourceButton evidenceId="POLICY-001" />
+                            <SourceButton evidenceId="POLICY-002" />
                           </span>
                           <span className="text-emerald-400 font-bold">Grade {result.ciiRatingImprovement.after}</span>
                         </div>

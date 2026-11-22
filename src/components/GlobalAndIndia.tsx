@@ -347,7 +347,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
             <div className="lg:col-span-6 p-6 bg-white/[0.02] border border-white/10 tech-corner-accent space-y-4">
               <div className="flex justify-between items-center pb-2 border-b border-white/10 text-xs">
                 <span className="font-bold text-emerald-400 uppercase">PENINSULAR STRATEGIC CLUSTERS</span>
-                <span className="text-[10px] text-white/40">7,517 KM COASTLINE</span>
+                <span className="text-[10px] text-white/40">11,098 KM COASTLINE</span>
               </div>
 
               {/* Stylized Coastline Map */}

@@ -136,7 +136,7 @@ export const BankingModelPanel: React.FC = () => {
                     <ShieldCheck className="w-3.5 h-3.5" />
                     <span>INDEPENDENT VERIFIER</span>
                   </div>
-                  <EvidenceMarker type="VERIFIED" inline={true} evidenceId="REGULATORY-001" />
+                  <EvidenceMarker type="VERIFIED" inline={true} evidenceId="VERIFICATION-002" />
                 </div>
                 <div className="text-[11px] text-white/70 space-y-1">
                   <div>• Establishes baseline</div>

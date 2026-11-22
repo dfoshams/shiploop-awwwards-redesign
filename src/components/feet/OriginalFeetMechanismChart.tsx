@@ -106,7 +106,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
               GCMD • PROJECT FEET
             </div>
           </div>
-          <SourceButton evidenceId="GCMD-001" />
+          <SourceButton evidenceId="FEET-001" />
         </motion.div>
       </div>
 
@@ -384,7 +384,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           >
             <p className="text-[10px] sm:text-[11px] font-mono font-semibold text-cyan-100 leading-tight inline-flex items-center gap-1">
               <span>Provides 100% upfront financing for equipment, installation, and sensors</span>
-              <SourceButton evidenceId="GCMD-001" />
+              <SourceButton evidenceId="FEET-001" />
             </p>
           </motion.div>
 
@@ -428,7 +428,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
               <span className="text-[10px] sm:text-xs font-mono font-bold text-teal-200 tracking-wide">
                 Annual pay-as-you-save payments
               </span>
-              <SourceButton evidenceId="GCMD-001" />
+              <SourceButton evidenceId="FEET-001" />
             </div>
           </div>
         </motion.div>
@@ -586,7 +586,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
             <span className="text-white font-bold text-[11px] sm:text-xs">
               Global Centre for Maritime Decarbonisation (GCMD)
             </span>
-            <SourceButton evidenceId="GCMD-001" />
+            <SourceButton evidenceId="FEET-001" />
           </div>
           <div className="text-[10px] sm:text-[11px] text-slate-300">
             Project FEET: <span className="text-white/90 font-medium">Fund for Energy Efficiency Technologies</span>

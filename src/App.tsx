@@ -30,6 +30,7 @@ import { OceanBackdrop } from './components/ux/OceanBackdrop';
 import { ScrollProgress } from './components/ux/ScrollProgress';
 import { ChapterDock } from './components/ux/ChapterDock';
 import { GlossaryDrawer } from './components/ux/GlossaryDrawer';
+import { useCardSpotlight } from './components/ux/useCardSpotlight';
 
 const SECTION_IDS = CHAPTERS.map(c => c.id);
 const TOTAL = Number(CHAPTERS[CHAPTERS.length - 1].num); // last chapter number (00 = welcome)
@@ -48,6 +49,7 @@ function MainAppContent() {
   const [isPresentationMode, setIsPresentationMode] = useState<boolean>(false);
   const { openSource } = useEvidence();
   const { openGlossary } = useStory();
+  useCardSpotlight();
 
   // Live real-time financial simulation calculations
   const result = calculateSimulation(params);

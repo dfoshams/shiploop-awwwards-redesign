@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { croreToUsdM, USD_INR_REF } from '../data/marketReference';
 import { 
   TrendingUp, 
   Ship, 
@@ -12,6 +13,7 @@ import {
 } from 'lucide-react';
 import { SimulationParams, SimulationResult } from '../types';
 import { SourceButton } from './SourceButton';
+import { AnimatedNumber } from './ux/AnimatedNumber';
 
 interface ScaleSimulatorProps {
   baseParams: SimulationParams;
@@ -128,7 +130,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
                 FLEET DEPLOYMENT VOLUME
               </span>
               <div className="text-3xl sm:text-4xl font-mono font-black text-white mt-0.5">
-                {fleetCount.toLocaleString()}{' '}
+                <AnimatedNumber value={fleetCount} format={(n) => n.toLocaleString()} />{' '}
                 <span className="text-sm font-normal text-white/50">Commercial Vessels Retrofitted</span>
               </div>
             </div>
@@ -170,11 +172,11 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
               <DollarSign className="w-4 h-4 text-[#00F2FF]" />
             </div>
             <div className="text-3xl font-mono font-black text-white">
-              ₹{totalCapexINRCr.toLocaleString()}{' '}
+              ₹<AnimatedNumber value={totalCapexINRCr} format={(n) => n.toLocaleString()} />{' '}
               <span className="text-xs text-white/50 font-normal">Cr</span>
             </div>
             <p className="text-xs text-white/60 font-mono">
-              ~${(totalCapexINRCr / 83.5).toFixed(0)}M USD aggregate green bond debt pipeline.
+              ~${croreToUsdM(totalCapexINRCr).toFixed(0)}M USD aggregate green bond debt pipeline (at ₹{USD_INR_REF}/$).
             </p>
           </div>
 
@@ -188,7 +190,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
               <Award className="w-4 h-4 text-emerald-400" />
             </div>
             <div className="text-3xl font-mono font-black text-emerald-400">
-              ₹{totalAnnualSavingsINRCr.toLocaleString()}{' '}
+              ₹<AnimatedNumber value={totalAnnualSavingsINRCr} format={(n) => n.toLocaleString()} />{' '}
               <span className="text-xs text-emerald-400/70 font-normal">Cr/yr</span>
             </div>
             <p className="text-xs text-white/60 font-mono">
@@ -206,7 +208,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
               <Building2 className="w-4 h-4 text-[#FFB347]" />
             </div>
             <div className="text-3xl font-mono font-black text-[#FFB347]">
-              ₹{totalAnnualRepaymentINRCr.toLocaleString()}{' '}
+              ₹<AnimatedNumber value={totalAnnualRepaymentINRCr} format={(n) => n.toLocaleString()} />{' '}
               <span className="text-xs text-[#FFB347]/70 font-normal">Cr/yr</span>
             </div>
             <p className="text-xs text-white/60 font-mono">
@@ -219,12 +221,12 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
             <div className="flex items-center justify-between text-white/40">
               <div className="flex items-center gap-1.5">
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">ANNUAL CO₂e AVOIDED</span>
-                <SourceButton evidenceId="IMO-001" />
+                <SourceButton evidenceId="EMISSIONS-001" />
               </div>
               <Leaf className="w-4 h-4 text-teal-400" />
             </div>
             <div className="text-3xl font-mono font-black text-teal-300">
-              {totalCO2eAvoidedTonnes.toLocaleString()}{' '}
+              <AnimatedNumber value={totalCO2eAvoidedTonnes} format={(n) => n.toLocaleString()} />{' '}
               <span className="text-xs text-teal-400/70 font-normal">t/yr</span>
             </div>
             <p className="text-xs text-white/60 font-mono">

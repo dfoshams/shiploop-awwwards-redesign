@@ -38,7 +38,7 @@ export const FeetBenchmark: React.FC<FeetBenchmarkProps> = ({
   // Presentation Mode Stepper (0 to 6)
   // Step 0: FEET Cinematic Introduction
   // Step 1: FEET Mechanism Visual (6-step flow)
-  // Step 2: Verified FEET Data ($35M, 100%, Pay-as-you-save, Unsecured leases, $500M target)
+  // Step 2: Verified FEET Data ($35M, 100%, Pay-as-you-save, Equipment lease, $500M target)
   // Step 3: Performance Evidence (7.2% CI band) & Market Adoption Gap (<0.5%)
   // Step 4: The Question ("IF THE MECHANISM WORKS... WHY ISN'T IT EVERYWHERE?" + SHIPLOOP Evolution)
   // Step 5: FEET vs SHIPLOOP Comparison Cockpit

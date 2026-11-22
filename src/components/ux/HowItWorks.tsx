@@ -12,6 +12,8 @@ import { Banknote, Wrench, Fuel, ShieldCheck, RefreshCcw, TrendingUp, ArrowDown 
 import { DEMO_DATA } from '../../data/demoData';
 import { calculateSimulation } from '../../logic/financialModel';
 import { Term } from './Term';
+import { RealisticShip } from './RealisticShip';
+import { AnimatedNumber } from './AnimatedNumber';
 
 const sim = calculateSimulation(DEMO_DATA.defaultSimulationParams);
 const p = DEMO_DATA.defaultSimulationParams;
@@ -22,37 +24,37 @@ const STEPS = [
     key: 'finance', actor: 'Bank / green fund', icon: Banknote, color: '#38BDF8',
     title: 'A lender pays for the upgrade',
     body: `A bank or green fund pays the full ₹${fmt(sim.financedAmountINR, 0)} Crore upgrade cost straight to the shipyard. The shipowner puts in nothing upfront.`,
-    stat: `₹${fmt(sim.financedAmountINR, 0)} Cr`, statLabel: 'paid upfront by the lender', owner: '₹0 from the owner',
+    stat: `₹${fmt(sim.financedAmountINR, 0)} Cr`, n: sim.financedAmountINR, f: (v: number) => `₹${fmt(v, 0)} Cr`, statLabel: 'paid upfront by the lender', owner: '₹0 from the owner',
   },
   {
     key: 'retrofit', actor: 'Shipyard', icon: Wrench, color: '#A78BFA',
     title: 'The ship gets fitted with wind sails',
     body: 'During its routine maintenance stop, the shipyard installs four rotor sails — tall spinning cylinders that use the wind to push the ship.',
-    stat: '4 rotor sails', statLabel: 'installed during drydock', owner: 'Proven technology (TRL-9)',
+    stat: '4 rotor sails', n: 4, f: (v: number) => `${v} rotor sails`, statLabel: 'installed during drydock', owner: 'Proven technology (TRL-9)',
   },
   {
     key: 'save', actor: 'Ship at sea', icon: Fuel, color: '#FFB347',
     title: 'The ship burns less fuel',
     body: `Back at sea, the engine works less hard. The ship uses ${p.efficiencyImprovementPercent}% less fuel — ${fmt(sim.annualFuelSavedTonnes, 0)} tonnes a year it no longer has to buy.`,
-    stat: `${fmt(sim.annualFuelSavedTonnes, 0)} t`, statLabel: 'of fuel not burned every year', owner: `${fmt(sim.emissionsAvoidedCO2eTonnes, 0)} t CO₂ avoided / yr`,
+    stat: `${fmt(sim.annualFuelSavedTonnes, 0)} t`, n: sim.annualFuelSavedTonnes, f: (v: number) => `${fmt(v, 0)} t`, statLabel: 'of fuel not burned every year', owner: `${fmt(sim.emissionsAvoidedCO2eTonnes, 0)} t CO₂ avoided / yr`,
   },
   {
     key: 'verify', actor: 'Sensors + inspector', icon: ShieldCheck, color: '#22D3EE',
     title: 'Sensors prove the saving is real',
     body: `Meters on board record every litre of fuel. An independent inspector (e.g. DNV, Bureau Veritas) compares this against what the ship would have burned, and certifies the saving.`,
-    stat: `₹${fmt(sim.grossAnnualSavingsINR)} Cr`, statLabel: 'verified savings per year', owner: `at ₹${p.fuelPricePerTonneINR.toLocaleString('en-IN')} per tonne`,
+    stat: `₹${fmt(sim.grossAnnualSavingsINR)} Cr`, n: sim.grossAnnualSavingsINR, f: (v: number) => `₹${fmt(v)} Cr`, statLabel: 'verified savings per year', owner: `at ₹${p.fuelPricePerTonneINR.toLocaleString('en-IN')} per tonne`,
   },
   {
     key: 'repay', actor: 'Automatic repayment', icon: RefreshCcw, color: '#10B981',
     title: 'The saved money repays the loan',
     body: `Each year, verified savings automatically repay ₹${fmt(sim.annualRepaymentINR)} Crore to the lender. After ${sim.baseTenureYears} years the loan is 100% repaid.`,
-    stat: `${sim.baseTenureYears} years`, statLabel: 'to repay the loan in full', owner: `Coverage ${sim.debtServiceCoverageRatio.toFixed(2)}× (savings ÷ repayment)`,
+    stat: `${sim.baseTenureYears} years`, n: sim.baseTenureYears, f: (v: number) => `${v} years`, statLabel: 'to repay the loan in full', owner: `Coverage ${sim.debtServiceCoverageRatio.toFixed(2)}× (savings ÷ repayment)`,
   },
   {
     key: 'retain', actor: 'Shipowner', icon: TrendingUp, color: '#00F2FF',
     title: 'The owner keeps the savings — forever',
     body: `Once the loan is paid off, every rupee saved belongs to the owner: ₹${fmt(sim.postDebtAnnualOwnerINR)} Crore a year. The ship is cleaner, cheaper to run, and never cost the owner cash upfront.`,
-    stat: `₹${fmt(sim.tenYearCumulativeNetOwnerBenefitINR)} Cr`, statLabel: 'owner benefit over 10 years', owner: `CII rating ${sim.ciiRatingImprovement.before} → ${sim.ciiRatingImprovement.after}`,
+    stat: `₹${fmt(sim.tenYearCumulativeNetOwnerBenefitINR)} Cr`, n: sim.tenYearCumulativeNetOwnerBenefitINR, f: (v: number) => `₹${fmt(v)} Cr`, statLabel: 'owner benefit over 10 years', owner: `CII rating ${sim.ciiRatingImprovement.before} → ${sim.ciiRatingImprovement.after}`,
   },
 ];
 
@@ -124,7 +126,7 @@ export const HowItWorks: React.FC = () => {
                 <p className="mt-2 sm:mt-4 text-[15px] sm:text-lg text-slate-300 font-sans leading-relaxed max-w-xl">{step.body}</p>
                 <div className="mt-3 sm:mt-5 flex flex-wrap items-end gap-x-6 gap-y-2">
                   <div>
-                    <div className="text-3xl sm:text-5xl font-bold font-mono tabular-nums" style={{ color: step.color }}>{step.stat}</div>
+                    <div className="text-3xl sm:text-5xl font-bold font-mono tabular-nums" style={{ color: step.color }}><AnimatedNumber value={step.n} format={step.f} /></div>
                     <div className="text-[13px] text-white/55 font-sans mt-1">{step.statLabel}</div>
                   </div>
                   <div className="text-[13px] text-white/70 font-sans px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.03]">{step.owner}</div>
@@ -186,33 +188,21 @@ export const HowItWorks: React.FC = () => {
 
               <circle cx={CX} cy={CY} r="150" fill="url(#hiw-core)" />
 
-              {/* Centre: ship with spinning rotor sails */}
-              <g transform="translate(250 262)">
-                <g className={reduce ? '' : 'hiw-bob'}>
-                  {/* rotors */}
-                  {[-54, -18, 18, 54].map((x, i) => (
-                    <g key={i} transform={`translate(${x} -46)`}>
-                      <rect x="-7" y="-34" width="14" height="40" rx="3" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.5)" strokeWidth="1" />
-                      <rect x="-7" y="-34" width="14" height="40" rx="3" fill="none"
-                        stroke={active >= 1 ? '#A78BFA' : 'transparent'} strokeWidth="1.5"
-                        strokeDasharray="6 6" className={active >= 1 && !reduce ? 'hiw-rotor' : ''} />
-                      <rect x="-9" y="-37" width="18" height="4" rx="1" fill="rgba(255,255,255,0.6)" />
-                    </g>
-                  ))}
-                  {/* hull */}
-                  <path d="M-100 -10 L100 -10 L82 22 L-86 22 Z" fill="#0B1224" stroke="rgba(255,255,255,0.6)" strokeWidth="1.5" />
-                  <path d="M-100 -10 L100 -10 L96 -2 L-98 -2 Z" fill={step.color} opacity="0.85" />
-                  <rect x="62" y="-34" width="26" height="24" rx="2" fill="#0B1224" stroke="rgba(255,255,255,0.5)" />
-                  {/* exhaust — shrinks once the ship saves fuel */}
-                  <motion.g animate={{ opacity: active >= 2 ? 0.25 : 0.7, scale: active >= 2 ? 0.6 : 1 }} style={{ originX: '80px', originY: '-40px' }}>
-                    {[0, 1, 2].map(i => (
-                      <circle key={i} cx={78 + i * 6} cy={-44 - i * 10} r={5 + i * 3} fill="rgba(148,163,184,0.5)" className={reduce ? '' : 'hiw-smoke'} style={{ animationDelay: `${i * 0.6}s` }} />
-                    ))}
-                  </motion.g>
-                </g>
-                {/* waves */}
-                <path d="M-130 30 Q-110 22 -90 30 T-50 30 T-10 30 T30 30 T70 30 T110 30 T150 30" fill="none" stroke="rgba(0,242,255,0.35)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave'} />
-                <path d="M-150 42 Q-130 34 -110 42 T-70 42 T-30 42 T10 42 T50 42 T90 42 T130 42" fill="none" stroke="rgba(0,242,255,0.18)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave2'} />
+              {/* Centre: the base-case Panamax bulk carrier with Flettner rotors */}
+              <g className={reduce ? '' : 'hiw-bob'} style={{ transformOrigin: '250px 270px' }}>
+                <RealisticShip
+                  svgProps={{ x: 104, y: 196, width: 292, height: 96, preserveAspectRatio: 'xMidYMid meet' }}
+                  rotorsSpinning={active >= 1}
+                  smoke={active >= 2 ? 0.12 : 0.85}
+                  accent={step.color}
+                  animate={!reduce}
+                  showReflection={false}
+                />
+              </g>
+              {/* sea surface */}
+              <g transform="translate(250 270)">
+                <path d="M-130 4 Q-110 -3 -90 4 T-50 4 T-10 4 T30 4 T70 4 T110 4 T150 4" fill="none" stroke="rgba(0,242,255,0.45)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave'} />
+                <path d="M-150 16 Q-130 9 -110 16 T-70 16 T-30 16 T10 16 T50 16 T90 16 T130 16" fill="none" stroke="rgba(0,242,255,0.2)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave2'} />
               </g>
 
               {/* nodes */}

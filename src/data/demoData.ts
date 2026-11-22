@@ -38,7 +38,7 @@ export const DEMO_DATA = {
     annualFuelConsumption: 10000, // 10,000 tonnes/year
     fuelPricePerTonneINR: PANAMAX_MODEL.vlsfoPricePerTonneINR, // ₹67,500 / tonne (VLSFO_PRICE)
     operatingDays: 300, // 300 sailing days / year
-    retrofitCostINR: PANAMAX_MODEL.retrofitCapexINR, // ₹30.0 Crore ($3.14M USD approx)
+    retrofitCostINR: PANAMAX_MODEL.retrofitCapexINR, // ₹30.0 Crore (≈ $3.2M USD at ₹92.7/$, Nov 2026)
     efficiencyImprovementPercent: PANAMAX_MODEL.fuelEfficiencyImprovementPercent, // 7.5% net efficiency gain (4 Medium Flettner Rotors)
     financingPercentage: 100, // 100% financed
     financingDurationYears: 6, // 6-year base repayment term

@@ -8,7 +8,7 @@ export const Scene1Problem: React.FC = () => {
     {
       num: '01',
       metric: '₹8 – 30 Cr',
-      metricSecondary: '($0.84M – $3.14M USD)',
+      metricSecondary: '(≈ $0.86M – $3.24M USD)',
       label: 'UPFRONT CAPEX',
       subtitle: 'Balance Sheet Gridlock',
       desc: 'Discretionary retrofits require heavy liquid capital that volatile freight cycles cannot spare.',

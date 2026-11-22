@@ -84,7 +84,7 @@ const JOURNEY_STAGES: JourneyStage[] = [
     id: 'repayment',
     name: 'REPAYMENT',
     stepNumber: '05',
-    feetText: 'Unsecured lease structures amortized through realized operational savings, decoupled from senior vessel mortgages.',
+    feetText: 'Equipment lease repaid from verified operational savings, kept separate from the vessel’s mortgage financing.',
     feetStatus: 'VERIFIED',
     shiploopText: 'Structured bankruptcy-remote SPV escrow waterfall with Debt Service Reserve Facility (DSRF) for Indian lenders.',
     shiploopStatus: 'PROPOSED',
@@ -471,7 +471,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                 </div>
               </motion.div>
 
-              {/* FEET Node 2: UNSECURED LEASES */}
+              {/* FEET Node 2: EQUIPMENT LEASE */}
               <motion.div
                 initial={{ opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -479,7 +479,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               >
                 <div className="px-2 py-1 rounded bg-slate-900/90 border border-emerald-500/40 text-white text-[9px] sm:text-[10px] font-mono shadow">
                   <div className="flex items-center gap-1">
-                    <span className="font-bold text-white">UNSECURED LEASE</span>
+                    <span className="font-bold text-white">EQUIPMENT LEASE</span>
                     <span className="px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[8px] font-bold">
                       [ VERIFIED ]
                     </span>

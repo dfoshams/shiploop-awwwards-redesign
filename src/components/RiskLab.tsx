@@ -17,6 +17,7 @@ import {
 import { SimulationParams, RiskStressParams } from '../types';
 import { runStressTest } from '../logic/riskModel';
 import { SourceButton } from './SourceButton';
+import { AnimatedNumber } from './ux/AnimatedNumber';
 
 interface RiskLabProps {
   params: SimulationParams;
@@ -197,7 +198,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 <span className="text-white/70 flex items-center gap-1.5">
                   <DollarSign className="w-3.5 h-3.5 text-[#FFB347]" />
                   Fuel Price Volatility Shock
-                  <SourceButton evidenceId="FUEL-001" />
+                  <SourceButton evidenceId="RISK-001" />
                 </span>
                 <span className={`font-bold ${stressParams.fuelPriceShockPercent < 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
                   {stressParams.fuelPriceShockPercent > 0 ? `+${stressParams.fuelPriceShockPercent}%` : `${stressParams.fuelPriceShockPercent}%`}
@@ -271,7 +272,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 <div className={`text-2xl sm:text-3xl font-mono font-black mt-1 ${
                   stressResult.stressedDSCR >= 1.35 ? 'text-emerald-400' : stressResult.stressedDSCR >= 1.05 ? 'text-[#FFB347]' : 'text-rose-400'
                 }`}>
-                  {stressResult.stressedDSCR}x
+                  <AnimatedNumber value={stressResult.stressedDSCR} format={(n) => String(n)} />x
                 </div>
                 <div className="text-[10px] font-mono text-white/40 mt-1">
                   Threshold: 1.15x min
@@ -282,7 +283,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               <div className="p-4 bg-white/[0.02] border border-white/10">
                 <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">STRESSED_SAVINGS</div>
                 <div className="text-2xl sm:text-3xl font-mono font-black text-white mt-1">
-                  ₹{stressResult.stressedAnnualSavingsINR.toFixed(2)}{' '}
+                  ₹<AnimatedNumber value={stressResult.stressedAnnualSavingsINR} />{' '}
                   <span className="text-xs font-normal text-white/50">Cr</span>
                 </div>
                 <div className="text-[10px] font-mono text-white/40 mt-1">
