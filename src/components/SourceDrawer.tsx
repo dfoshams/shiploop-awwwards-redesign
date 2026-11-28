@@ -100,7 +100,7 @@ export const SourceDrawer: React.FC<SourceDrawerProps> = ({ isOpen, onClose }) =
             aria-label="Close evidence drawer"
             className="flex items-center gap-1.5 px-2.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/20 text-white/70 hover:text-[#00F2FF] text-xs transition-all uppercase tracking-wider"
           >
-            <span className="text-[10px] text-white/40 font-mono">[ESC/X]</span>
+            <span className="text-[10px] text-white/40 font-mono">ESC/X</span>
             <X className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -168,7 +168,7 @@ export const SourceDrawer: React.FC<SourceDrawerProps> = ({ isOpen, onClose }) =
               <div className="p-4 bg-white/[0.02] border border-white/10 space-y-3">
                 <div className="flex items-center justify-between border-b border-white/10 pb-2">
                   <span className="text-[10px] font-bold text-white/50 uppercase tracking-wider">
-                    PRIMARY SOURCE [01]
+                    PRIMARY SOURCE 01
                   </span>
                   {activeRecord.date && (
                     <span className="text-[10px] text-white/40">
@@ -192,7 +192,7 @@ export const SourceDrawer: React.FC<SourceDrawerProps> = ({ isOpen, onClose }) =
                   rel="noopener noreferrer"
                   className="w-full flex items-center justify-between px-3.5 py-2 bg-[#00F2FF] hover:bg-white text-black font-black text-xs transition-all shadow-[0_0_15px_rgba(0,242,255,0.3)] uppercase tracking-wider group"
                 >
-                  <span>[ VIEW ORIGINAL SOURCE ]</span>
+                  <span>VIEW ORIGINAL SOURCE</span>
                   <ExternalLink className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </a>
               </div>

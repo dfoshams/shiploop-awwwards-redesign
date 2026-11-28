@@ -102,7 +102,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
           <div className="max-w-3xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#FFB347] text-xs font-mono mb-2 tracking-widest uppercase">
               <ShieldAlert className="w-3.5 h-3.5 text-[#FFB347]" />
-              <span>07 // STRESS-TESTING TERMINAL</span>
+              <span>07 · STRESS-TESTING TERMINAL</span>
             </div>
             <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
               WHAT IF CONDITIONS DETERIORATE?
@@ -119,7 +119,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/5 hover:bg-white/10 border border-white/20 text-xs font-mono text-white/80 hover:text-[#FFB347] transition-all uppercase tracking-wider shrink-0"
             >
               <RotateCcw className="w-3.5 h-3.5 text-[#FFB347]" />
-              <span>[RESET_STRESS]</span>
+              <span>RESET STRESS</span>
             </button>
           </div>
         </div>
@@ -127,7 +127,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
         {/* Quick Stress Presets */}
         <div className={`${isPresentationMode ? 'mb-4' : 'mb-8'} p-2 bg-white/[0.02] border border-white/10 flex flex-wrap items-center gap-2`}>
           <span className="text-[11px] font-mono text-white/40 px-3 py-1 font-bold uppercase tracking-widest">
-            STRESS_SCENARIOS:
+            STRESS SCENARIOS:
           </span>
           <button
             id="btn-stress-bunker-crash"
@@ -160,7 +160,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
             
             <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
               <span className="font-bold text-[#FFB347] uppercase tracking-wider">STRESS VARIABLES</span>
-              <span className="text-white/40">RISK_SIMULATOR</span>
+              <span className="text-white/40">RISK SIMULATOR</span>
             </div>
 
             {/* Stress Slider 1: Tech Performance */}
@@ -177,6 +177,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               </div>
               <input
                 id="slider-tech-factor"
+                aria-label="Technology performance factor, percent of target"
                 type="range"
                 min="50"
                 max="120"
@@ -206,6 +207,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               </div>
               <input
                 id="slider-fuel-shock"
+                aria-label="Fuel price volatility shock, percent"
                 type="range"
                 min="-35"
                 max="40"
@@ -234,6 +236,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               </div>
               <input
                 id="slider-vessel-utilization"
+                aria-label="Vessel sailing utilization, percent of normal schedule"
                 type="range"
                 min="50"
                 max="115"
@@ -266,7 +269,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                   : 'border-rose-500/60 ring-1 ring-rose-500/40'
               }`}>
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">BANK_DSCR_COVERAGE</span>
+                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">BANK DSCR COVERAGE</span>
                   <SourceButton evidenceId="FIN-003" />
                 </div>
                 <div className={`text-2xl sm:text-3xl font-mono font-black mt-1 ${
@@ -281,7 +284,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
 
               {/* Metric 2: Stressed Annual Savings */}
               <div className="p-4 bg-white/[0.02] border border-white/10">
-                <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">STRESSED_SAVINGS</div>
+                <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">STRESSED SAVINGS</div>
                 <div className="text-2xl sm:text-3xl font-mono font-black text-white mt-1">
                   ₹<AnimatedNumber value={stressResult.stressedAnnualSavingsINR} />{' '}
                   <span className="text-xs font-normal text-white/50">Cr</span>
@@ -339,7 +342,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-[#00F2FF] mb-1">
                     <ShieldCheck className="w-4 h-4 text-[#00F2FF]" />
-                    <span>01 // DEBT RESERVE (DSRA)</span>
+                    <span>01 · DEBT RESERVE (DSRA)</span>
                   </div>
                   <p className="text-[11px] text-white/60 font-mono leading-relaxed">
                     A pre-funded 6-month debt service escrow automatically covers temporary variance in voyage schedules.
@@ -354,7 +357,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-[#FFB347] mb-1">
                     <Calendar className="w-4 h-4 text-[#FFB347]" />
-                    <span>02 // TENOR ROLLOVER</span>
+                    <span>02 · TENOR ROLLOVER</span>
                   </div>
                   <p className="text-[11px] text-white/60 font-mono leading-relaxed">
                     If port delays or canal blockages lower sailing days, repayment timeline extends automatically by equivalent months.
@@ -369,7 +372,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-teal-300 mb-1">
                     <Zap className="w-4 h-4 text-teal-400" />
-                    <span>03 // OEM PERFORMANCE WARRANTY</span>
+                    <span>03 · OEM PERFORMANCE WARRANTY</span>
                   </div>
                   <p className="text-[11px] text-white/60 font-mono leading-relaxed">
                     Certified equipment manufacturers provide performance shortfall indemnity backstopping the senior debt.
@@ -384,7 +387,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-rose-300 mb-1">
                     <DollarSign className="w-4 h-4 text-rose-400" />
-                    <span>04 // STANDBY LIQUIDITY</span>
+                    <span>04 · STANDBY LIQUIDITY</span>
                   </div>
                   <p className="text-[11px] text-white/60 font-mono leading-relaxed">
                     Owner subordinated corporate credit fills catastrophic gaps only after reserve and warranty exhaustion.

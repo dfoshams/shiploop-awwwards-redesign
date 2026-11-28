@@ -110,7 +110,7 @@ export const FeetStrategicTransition: React.FC<FeetStrategicTransitionProps> = (
             <div className="flex-1 p-4 rounded-lg bg-emerald-950/40 border border-emerald-500/30">
               <div className="flex items-center justify-between text-[10px] font-mono text-emerald-400 mb-1">
                 <span>FOUNDATIONAL PROOF</span>
-                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40">[ VERIFIED ]</span>
+                <span className="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/40">VERIFIED</span>
               </div>
               <div className="text-lg font-black font-mono text-white">
                 FEET
@@ -130,7 +130,7 @@ export const FeetStrategicTransition: React.FC<FeetStrategicTransitionProps> = (
             <div className="flex-1 p-4 rounded-lg bg-cyan-950/40 border border-cyan-400/50 ring-1 ring-cyan-400/30">
               <div className="flex items-center justify-between text-[10px] font-mono text-cyan-300 mb-1">
                 <span>PROPOSED DEPLOYMENT LAYER</span>
-                <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40">[ PROPOSED ]</span>
+                <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40">PROPOSED</span>
               </div>
               <div className="text-lg font-black font-mono text-white flex items-center gap-1.5">
                 <span>SHIP<span className="text-[#00F2FF]">LOOP</span></span>

@@ -222,6 +222,7 @@ export const HowItWorks: React.FC = () => {
                     )}
                     <motion.circle
                       cx={x} cy={y}
+                      initial={false}
                       animate={{ r: isActive ? 28 : 22 }}
                       fill={isActive ? s.color : done ? `${s.color}33` : '#0B1224'}
                       stroke={isActive || done ? s.color : 'rgba(255,255,255,0.25)'}

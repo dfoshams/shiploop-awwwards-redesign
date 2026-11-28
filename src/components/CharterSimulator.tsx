@@ -68,7 +68,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-3' : 'mb-10'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
             <Users className="w-3.5 h-3.5" />
-            <span>05 // CONTRACTUAL ARCHITECTURE</span>
+            <span>05 · CONTRACTUAL ARCHITECTURE</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
             FOUR CHARTER STRUCTURES & SAVINGS FLOW
@@ -278,7 +278,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-[#FFB347] uppercase tracking-wider">
-                      BAREBOAT CHARTER // INCENTIVE ALIGNMENT & DUAL-LEDGER
+                      BAREBOAT CHARTER · INCENTIVE ALIGNMENT & DUAL-LEDGER
                     </span>
                     <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-[#FFB347]/20 text-[#FFB347] border border-[#FFB347]/40">
                       OPERATIONAL CONTROL WITH CHARTERER
@@ -298,7 +298,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Conceptual Flow Diagram for Bareboat */}
               <div className="p-4 bg-black/50 border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-[#FFB347] uppercase font-bold tracking-wider">
-                  CONCEPTUAL SAVINGS FLOW // BAREBOAT CHARTER
+                  CONCEPTUAL SAVINGS FLOW · BAREBOAT CHARTER
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center text-xs font-mono">
                   <div className="p-2.5 bg-white/5 border border-white/10">
@@ -414,6 +414,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
 
                 <input
                   id="slider-bareboat-share"
+                  aria-label="Charterer retained share, percent"
                   type="range"
                   min="10"
                   max="80"
@@ -446,7 +447,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
-                      TIME CHARTER // GAIN-SHARE ALLOCATION
+                      TIME CHARTER · GAIN-SHARE ALLOCATION
                     </span>
                     <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
                       BIMCO GREEN CLAUSE COVENANT
@@ -466,7 +467,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Conceptual Flow Diagram for Time Charter */}
               <div className="p-4 bg-black/50 border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-emerald-400 uppercase font-bold tracking-wider">
-                  CONCEPTUAL SAVINGS FLOW // TIME CHARTER
+                  CONCEPTUAL SAVINGS FLOW · TIME CHARTER
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
                   <div className="p-2.5 bg-white/5 border border-white/10">
@@ -505,6 +506,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
 
                 <input
                   id="slider-charter-share"
+                  aria-label="Charterer retained discount, percent"
                   type="range"
                   min="10"
                   max="80"
@@ -562,7 +564,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-[#00F2FF] uppercase tracking-wider">
-                      VOYAGE CHARTER // DIRECT REPAYMENT SWEEP
+                      VOYAGE CHARTER · DIRECT REPAYMENT SWEEP
                     </span>
                     <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-[#00F2FF]/20 text-[#00F2FF] border border-[#00F2FF]/40">
                       NATURAL INCENTIVE ALIGNMENT
@@ -582,7 +584,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Conceptual Flow Diagram for Voyage Charter */}
               <div className="p-4 bg-black/50 border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-[#00F2FF] uppercase font-bold tracking-wider">
-                  CONCEPTUAL SAVINGS FLOW // VOYAGE CHARTER
+                  CONCEPTUAL SAVINGS FLOW · VOYAGE CHARTER
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
                   <div className="p-2.5 bg-white/5 border border-white/10">
@@ -644,7 +646,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                 <div>
                   <div className="flex items-center gap-2">
                     <span className="text-xs font-mono font-bold text-sky-400 uppercase tracking-wider">
-                      CONTRACT OF AFFREIGHTMENT (COA) // EFFICIENCY & FREIGHT CLAUSE
+                      CONTRACT OF AFFREIGHTMENT (COA) · EFFICIENCY & FREIGHT CLAUSE
                     </span>
                     <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-sky-500/20 text-sky-300 border border-sky-500/40">
                       LONG-TERM CARGO VOLUME CONTRACT
@@ -664,7 +666,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Conceptual Flow Diagram for COA */}
               <div className="p-4 bg-black/50 border border-white/10 space-y-2">
                 <div className="text-[10px] font-mono text-sky-400 uppercase font-bold tracking-wider">
-                  CONCEPTUAL SAVINGS FLOW // CONTRACT OF AFFREIGHTMENT (COA)
+                  CONCEPTUAL SAVINGS FLOW · CONTRACT OF AFFREIGHTMENT (COA)
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-5 gap-2 text-center text-xs font-mono">
                   <div className="p-2.5 bg-white/5 border border-white/10">
@@ -732,7 +734,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             <div>
               <span className="text-xs font-mono font-bold text-[#00F2FF] uppercase tracking-wider flex items-center gap-1.5">
                 <Scale className="w-3.5 h-3.5 text-[#00F2FF]" />
-                <span>CROSS-CHARTER COMPARISON // HOW SAVINGS MOVE</span>
+                <span>CROSS-CHARTER COMPARISON · HOW SAVINGS MOVE</span>
               </span>
               <h3 className="text-lg font-mono font-black text-white uppercase mt-0.5">
                 COMPARING ALL FOUR MARITIME CHARTER STRUCTURES

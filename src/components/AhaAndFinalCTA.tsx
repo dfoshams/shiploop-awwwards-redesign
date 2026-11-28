@@ -37,7 +37,7 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
         <div className="space-y-6">
           <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono tracking-widest uppercase">
             <Anchor className="w-3.5 h-3.5 text-[#00F2FF]" />
-            <span>11 // THE CORE THESIS</span>
+            <span>11 · THE CORE THESIS</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight leading-tight uppercase">
@@ -55,12 +55,12 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
         <div className="p-8 sm:p-10 bg-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl space-y-6 tech-corner-accent">
           
           <div className="space-y-2">
-            <div className="text-3xl sm:text-4xl font-black font-mono text-white tracking-wider uppercase">
+            <div className="text-3xl sm:text-4xl font-bold font-sans text-white tracking-tight uppercase leading-[1.1]">
               FINANCE THE TRANSITION.<br />
               <span className="text-[#00F2FF]">FROM THE ENERGY IT SAVES.</span>
             </div>
             <p className="text-xs sm:text-sm font-mono text-white/50 tracking-widest uppercase">
-              SHIPLOOP // MARITIME ENERGY • FINANCE • VERIFIED SAVINGS
+              SHIPLOOP · MARITIME ENERGY • FINANCE • VERIFIED SAVINGS
             </p>
           </div>
 

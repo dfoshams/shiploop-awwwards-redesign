@@ -48,7 +48,7 @@ export const PresentationModeOverlay: React.FC<PresentationModeOverlayProps> = (
       {/* HUD Label */}
       <div className="hidden sm:flex items-center gap-2 pl-3 pr-2 font-mono text-xs text-[#00F2FF] font-black border-r border-white/10 uppercase tracking-wider">
         <Sparkles className="w-3.5 h-3.5 text-[#00F2FF]" />
-        <span>STAGE_CONTROLLER</span>
+        <span>STAGE CONTROLLER</span>
       </div>
 
       {/* Prev Section Button */}

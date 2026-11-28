@@ -66,7 +66,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
             <ShieldCheck className="w-3.5 h-3.5 text-[#00F2FF]" />
-            <span>06 // TRUST & ORACLE LAYER</span>
+            <span>06 · TRUST & ORACLE LAYER</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
             DON'T FINANCE THE PROMISE.{' '}
@@ -85,7 +85,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
             <span>DATA TELEMETRY & SETTLEMENT PIPELINE</span>
             <span className="text-emerald-400 font-bold flex items-center gap-1">
               <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-              LIVE_ORACLE_INGESTION
+              LIVE ORACLE INGESTION
             </span>
           </div>
 

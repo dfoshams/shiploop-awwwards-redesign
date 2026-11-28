@@ -87,7 +87,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
         <div className={`flex flex-col ${isPresentationMode ? 'mb-3' : 'mb-6'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase self-start">
             <Sliders className="w-3.5 h-3.5" />
-            <span>03 // LIVE INTERACTIVE MODEL</span>
+            <span>03 · LIVE INTERACTIVE MODEL</span>
           </div>
 
           {/* New Independent Financial Layer: Carbon & Compliance Cost Savings */}
@@ -121,7 +121,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                 className="flex items-center gap-2 px-3 sm:px-3.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/20 text-xs font-mono text-white/80 hover:text-[#00F2FF] transition-all uppercase tracking-wider shrink-0"
               >
                 <RotateCcw className="w-3.5 h-3.5 text-[#00F2FF]" />
-                <span>[RESET_DEFAULTS]</span>
+                <span>RESET DEFAULTS</span>
               </button>
             </div>
           </div>
@@ -134,7 +134,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
         {/* Vessel Archetype Presets Bar */}
         <div className={`${isPresentationMode ? 'mb-3' : 'mb-6'} p-2 bg-white/[0.02] border border-white/10 flex flex-wrap items-center gap-2`}>
           <span className="text-[11px] font-mono text-white/40 px-3 py-1 font-bold uppercase tracking-widest">
-            COMMERCIAL_PRESETS:
+            COMMERCIAL PRESETS:
           </span>
           {DEMO_DATA.vesselPresets.map((preset) => {
             const isSelected = selectedPresetId === preset.id;
@@ -163,7 +163,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
             <div className="flex items-center justify-between pb-2 border-b border-white/10 text-xs font-mono">
               <span className="font-bold text-[#00F2FF] uppercase tracking-wider">VESSEL & RETROFIT INPUTS</span>
               <span className="px-2 py-0.5 bg-[#00F2FF]/10 text-[#00F2FF] text-[10px] border border-[#00F2FF]/40 tracking-wider">
-                LIVE_KERNEL
+                LIVE KERNEL
               </span>
             </div>
 
@@ -180,6 +180,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-fuel-consumption"
+                aria-label="Annual fuel consumption, tonnes per year"
                 type="range"
                 min="3000"
                 max="25000"
@@ -209,6 +210,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-fuel-price"
+                aria-label="Bunker fuel price (VLSFO), rupees per tonne"
                 type="range"
                 min="35000"
                 max="85000"
@@ -238,6 +240,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-efficiency"
+                aria-label="Efficiency improvement, percent"
                 type="range"
                 min="5.0"
                 max="30.0"
@@ -267,6 +270,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-retrofit-cost"
+                aria-label="Total retrofit CAPEX, rupees crore"
                 type="range"
                 min="2.0"
                 max="50.0"
@@ -303,6 +307,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-interest-rate"
+                aria-label="Loan interest rate, percent per year"
                 type="range"
                 min="0"
                 max="15"
@@ -344,6 +349,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-additional-profit-period"
+                aria-label="Additional profit period, months"
                 type="range"
                 min="0"
                 max="36"
@@ -384,6 +390,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               </div>
               <input
                 id="slider-savings-distribution"
+                aria-label="Savings distribution, bank share percent"
                 type="range"
                 min="0"
                 max="100"
@@ -412,6 +419,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                 </div>
                 <input
                   id="slider-financing-ltv"
+                  aria-label="Financed LTV, percent"
                   type="range"
                   min="50"
                   max="100"
@@ -429,6 +437,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                 </div>
                 <input
                   id="slider-financing-term"
+                  aria-label="Base loan term, years"
                   type="range"
                   min="2"
                   max="10"
@@ -582,7 +591,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
 
                     {/* Step 2: Base Loan Term */}
                     <div className="p-2 bg-[#020617] border border-[#FFB347]/40 space-y-0.5 relative">
-                      <div className="text-[9px] text-[#FFB347] font-bold">STAGE 02 // REPAYMENT</div>
+                      <div className="text-[9px] text-[#FFB347] font-bold">STAGE 02 · REPAYMENT</div>
                       <div className="text-[#FFB347] font-bold text-[11px]">BASE LOAN TERM</div>
                       <div className="text-white/70 text-[10px] leading-tight">
                         {result.baseTenureYears} yrs ({result.baseTenureMonths} mo) @ ₹{result.annualRepaymentINR.toFixed(2)} Cr/yr
@@ -593,7 +602,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
                     {/* Step 3: Additional Profit Period (AFTER 100% Repayment) */}
                     <div className={`p-2 bg-[#020617] space-y-0.5 relative ${result.additionalProfitPeriodMonths > 0 ? 'border border-[#00F2FF]/60 bg-cyan-950/20' : 'border border-dashed border-white/20'}`}>
                       <div className="text-[9px] text-[#00F2FF] font-bold">
-                        STAGE 03 // {result.additionalProfitPeriodMonths > 0 ? 'PROFIT PERIOD' : 'PROFIT (0 mo)'}
+                        STAGE 03 · {result.additionalProfitPeriodMonths > 0 ? 'PROFIT PERIOD' : 'PROFIT (0 mo)'}
                       </div>
                       <div className="text-white font-bold text-[11px]">ADDITIONAL PROFIT</div>
                       <div className="text-white/70 text-[10px] leading-tight">
@@ -608,7 +617,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
 
                     {/* Step 4: Final Owner Retention */}
                     <div className="p-2 bg-[#020617] border border-emerald-500/40 space-y-0.5">
-                      <div className="text-[9px] text-emerald-400 font-bold">STAGE 04 // RETENTION</div>
+                      <div className="text-[9px] text-emerald-400 font-bold">STAGE 04 · RETENTION</div>
                       <div className="text-emerald-300 font-bold text-[11px]">OWNER RETENTION</div>
                       <div className="text-white/70 text-[10px] leading-tight">
                         Loan closed. 100% fuel savings to owner

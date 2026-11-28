@@ -50,7 +50,7 @@ export const RealisticShip: React.FC<{
       <circle cx="905" cy="132" r="4" fill="#0B1220" stroke="#64748B" />
       <path d="M905,136 l0,14 m-5,-4 l5,5 l5,-5" stroke="#64748B" strokeWidth="1.2" fill="none" />
       {/* name */}
-      <text x="800" y="160" fontSize="13" letterSpacing="3" fill="#E2E8F0" fillOpacity="0.85" fontFamily="'JetBrains Mono', monospace" fontWeight="700">SHIPLOOP</text>
+      <text x="800" y="160" fontSize="13" letterSpacing="3" fill="#E2E8F0" fillOpacity="0.85" fontFamily="'Geist Mono', monospace" fontWeight="700">SHIPLOOP</text>
       {/* draught marks at bow */}
       {[0, 1, 2, 3].map(i => (
         <rect key={i} x="912" y={160 + i * 9} width="5" height="2" fill="#E5E7EB" opacity="0.6" />

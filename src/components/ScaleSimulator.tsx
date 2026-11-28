@@ -85,7 +85,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
             <TrendingUp className="w-3.5 h-3.5 text-[#00F2FF]" />
-            <span>10 // MACRO SCALE & PORTFOLIO SECURITIZATION</span>
+            <span>10 · MACRO SCALE & PORTFOLIO SECURITIZATION</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
             ONE SHIP IS A PILOT.{' '}
@@ -101,7 +101,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
         {/* Milestone Quick Select Buttons */}
         <div className="mb-10 p-2 bg-white/[0.02] border border-white/10 flex flex-wrap items-center gap-2">
           <span className="text-[11px] font-mono text-white/40 px-3 py-1 font-bold uppercase tracking-widest">
-            SCALE_MILESTONES:
+            SCALE MILESTONES:
           </span>
           {fleetMilestones.map((m) => {
             const isSelected = fleetCount === m.count;
@@ -142,6 +142,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
 
           <input
             id="slider-scale-fleet"
+            aria-label="Fleet deployment volume, number of vessels"
             type="range"
             min="1"
             max="1000"

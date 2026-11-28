@@ -65,7 +65,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
           <div>
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
               <GitBranch className="w-3.5 h-3.5" />
-              <span>04 // CAPITAL WATERFALL</span>
+              <span>04 · CAPITAL WATERFALL</span>
             </div>
             <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
               ANNUAL SAVINGS DISTRIBUTION
@@ -103,7 +103,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
           {/* Top Bar Summary */}
           <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 text-xs font-mono">
             <div className="flex items-center gap-3">
-              <span className="text-white/50 uppercase">ANNUAL_VERIFIED_SAVINGS_POOL:</span>
+              <span className="text-white/50 uppercase">ANNUAL VERIFIED SAVINGS POOL:</span>
               <span className="text-xl font-bold text-white">₹{availableSavings.toFixed(2)} Cr / yr</span>
             </div>
 
@@ -128,7 +128,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             {/* Stage 1: Charter / Voyage Economics */}
             <div className="p-4 bg-[#020617] border border-[#00F2FF]/40 space-y-2 relative">
               <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">
-                01 // {params.charterType === 'COA' ? 'COA VOLUME ECONOMICS' : params.charterType === 'BAREBOAT' ? 'BAREBOAT OPEX SAVINGS' : params.charterType === 'TIME_CHARTER' ? 'TIME CHARTER SAVINGS' : 'VOYAGE ECONOMICS'}
+                01 · {params.charterType === 'COA' ? 'COA VOLUME ECONOMICS' : params.charterType === 'BAREBOAT' ? 'BAREBOAT OPEX SAVINGS' : params.charterType === 'TIME_CHARTER' ? 'TIME CHARTER SAVINGS' : 'VOYAGE ECONOMICS'}
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-white">
                 ₹<AnimatedNumber value={gross} />{' '}
@@ -145,7 +145,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             {/* Stage 2: Charter Component Deducted */}
             <div className="p-4 bg-[#020617] border border-purple-400/40 space-y-2 relative">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider">02 // CHARTER COMPONENT</span>
+                <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider">02 · CHARTER COMPONENT</span>
                 <SourceButton evidenceId="CHARTER-003" />
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-purple-300">
@@ -169,7 +169,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             {/* Stage 3: Available Verified Savings */}
             <div className="p-4 bg-[#020617] border border-cyan-400/40 space-y-2 relative">
               <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-cyan-300 font-bold uppercase tracking-wider">03 // VERIFIED SAVINGS</span>
+                <span className="text-[10px] font-mono text-cyan-300 font-bold uppercase tracking-wider">03 · VERIFIED SAVINGS</span>
                 <SourceButton evidenceId="VERIFICATION-002" />
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-cyan-300">
@@ -186,7 +186,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
 
             {/* Stage 4: Base Loan Repayment */}
             <div className="p-4 bg-[#020617] border border-[#FFB347]/60 space-y-2 relative">
-              <div className="text-[10px] font-mono text-[#FFB347] font-bold uppercase tracking-wider">04 // BASE REPAYMENT</div>
+              <div className="text-[10px] font-mono text-[#FFB347] font-bold uppercase tracking-wider">04 · BASE REPAYMENT</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-[#FFB347]">
                 -₹<AnimatedNumber value={debt} />{' '}
                 <span className="text-xs text-[#FFB347]/70 font-normal">Cr/yr</span>
@@ -201,7 +201,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
 
             {/* Stage 5: Loan Completion Boundary (100% Repaid) */}
             <div className="p-4 bg-[#020617] border border-emerald-500/50 space-y-2 relative">
-              <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">05 // LOAN REPAID 100%</div>
+              <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">05 · LOAN REPAID 100%</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-emerald-300">
                 ₹<AnimatedNumber value={result.bankPrincipalRecoveredINR} />{' '}
                 <span className="text-xs text-emerald-400/70 font-normal">Cr</span>
@@ -216,7 +216,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
 
             {/* Stage 6: Additional Profit Period Distribution */}
             <div className={`p-4 bg-[#020617] space-y-2 relative ${result.additionalProfitPeriodMonths > 0 ? 'border border-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.15)]' : 'border border-dashed border-white/20'}`}>
-              <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">06 // PROFIT PERIOD</div>
+              <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">06 · PROFIT PERIOD</div>
               {result.additionalProfitPeriodMonths > 0 ? (
                 <div className="space-y-1 font-mono">
                   <div className="flex justify-between items-center text-xs">

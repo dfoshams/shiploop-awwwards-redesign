@@ -135,7 +135,7 @@ export const EcosystemAndBusiness: React.FC = () => {
           <div className="max-w-3xl mb-12">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-3 tracking-widest uppercase">
               <Network className="w-3.5 h-3.5 text-[#00F2FF]" />
-              <span>09A // MULTI-STAKEHOLDER TOPOLOGY</span>
+              <span>09A · MULTI-STAKEHOLDER TOPOLOGY</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight uppercase">
               THE SHIPLOOP ECOSYSTEM MAP
@@ -228,7 +228,7 @@ export const EcosystemAndBusiness: React.FC = () => {
           <div className="max-w-3xl mb-10">
             <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#FFB347] text-xs font-mono mb-3 tracking-widest uppercase">
               <DollarSign className="w-3.5 h-3.5 text-[#FFB347]" />
-              <span>09B // UNIT ECONOMICS & PROTOCOL REVENUE</span>
+              <span>09B · UNIT ECONOMICS & PROTOCOL REVENUE</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight uppercase">
               MONETIZATION ARCHITECTURE

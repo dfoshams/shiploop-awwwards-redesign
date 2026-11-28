@@ -113,7 +113,7 @@ export const RiskProtectionsPanel: React.FC = () => {
       {/* Mandatory Regulatory & Partner Disclaimer Notice */}
       <div className="p-3 bg-white/[0.02] border border-white/15 text-[10px] text-white/50 leading-relaxed">
         <span className="text-amber-400 font-bold uppercase block text-[9px] mb-0.5">
-          [ PROPOSED RISK CONTROLS // NON-BINDING SPECIFICATION ]
+          PROPOSED RISK CONTROLS · NON-BINDING SPECIFICATION
         </span>
         These risk protections represent SHIPLOOP's proposed financial engineering and covenant framework. They are not currently formally adopted or underwritten by any Indian commercial or development bank.
       </div>

@@ -83,7 +83,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
                       ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                       : 'bg-cyan-500/10 text-cyan-300 border-cyan-500/30'
                   }`}>
-                    {layer.badge === 'EVIDENCE LINK READY' ? '[ EVIDENCE LINK READY ]' : '[ PROPOSED ]'}
+                    {layer.badge === 'EVIDENCE LINK READY' ? 'EVIDENCE LINK READY' : 'PROPOSED'}
                   </span>
                 </div>
 
@@ -128,7 +128,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
                       ? 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
                       : 'bg-cyan-500/20 text-cyan-300 border-cyan-500/50'
                   }`}>
-                    {active.badge === 'EVIDENCE LINK READY' ? '[ EVIDENCE LINK READY ]' : `[ ${active.badge} ]`}
+                    {active.badge === 'EVIDENCE LINK READY' ? 'EVIDENCE LINK READY' : active.badge}
                   </span>
                 </div>
 

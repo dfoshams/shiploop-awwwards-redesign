@@ -27,7 +27,7 @@ export const IndiaFinancingEnablers: React.FC = () => {
           <div className="flex items-center gap-2 mb-1">
             <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
               <Compass className="w-3.5 h-3.5 text-[#00F2FF]" />
-              <span>ECOSYSTEM ENABLERS // WHY THIS CAN BECOME BANKABLE</span>
+              <span>ECOSYSTEM ENABLERS · WHY THIS CAN BECOME BANKABLE</span>
             </span>
           </div>
           <h3 className="text-lg sm:text-2xl font-black text-white uppercase tracking-tight">
@@ -63,42 +63,42 @@ export const IndiaFinancingEnablers: React.FC = () => {
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 text-center text-[10px]">
           {/* Step 1: Policy */}
           <div className="p-2 bg-emerald-950/20 border border-emerald-500/30 rounded-sm flex flex-col justify-between">
-            <span className="text-[9px] text-emerald-400 font-bold block">01 // POLICY</span>
+            <span className="text-[9px] text-emerald-400 font-bold block">01 · POLICY</span>
             <span className="text-white font-bold text-[11px] leading-tight mt-0.5">INDIA POLICY</span>
             <span className="text-[9px] text-emerald-300/70 mt-1">NGSP & MIV 2030</span>
           </div>
 
           {/* Step 2: Capital */}
           <div className="p-2 bg-sky-950/20 border border-sky-500/30 rounded-sm flex flex-col justify-between">
-            <span className="text-[9px] text-sky-400 font-bold block">02 // CAPITAL</span>
+            <span className="text-[9px] text-sky-400 font-bold block">02 · CAPITAL</span>
             <span className="text-white font-bold text-[11px] leading-tight mt-0.5">MARITIME CAPITAL</span>
             <span className="text-[9px] text-sky-300/70 mt-1">MDF / MIF Pools</span>
           </div>
 
           {/* Step 3: Channel */}
           <div className="p-2 bg-blue-950/20 border border-blue-500/30 rounded-sm flex flex-col justify-between">
-            <span className="text-[9px] text-blue-400 font-bold block">03 // CHANNEL</span>
+            <span className="text-[9px] text-blue-400 font-bold block">03 · CHANNEL</span>
             <span className="text-white font-bold text-[11px] leading-tight mt-0.5">FINANCING CHANNEL</span>
             <span className="text-[9px] text-blue-300/70 mt-1">SMFCL & Banks</span>
           </div>
 
           {/* Step 4: SHIPLOOP */}
           <div className="p-2 bg-[#00F2FF]/15 border-2 border-[#00F2FF] rounded-sm shadow-[0_0_12px_rgba(0,242,255,0.2)] flex flex-col justify-between">
-            <span className="text-[9px] text-[#00F2FF] font-black block">04 // VEHICLE</span>
+            <span className="text-[9px] text-[#00F2FF] font-black block">04 · VEHICLE</span>
             <span className="text-[#00F2FF] font-black text-[11px] leading-tight mt-0.5">SHIPLOOP RETROFIT</span>
             <span className="text-[9px] text-white/80 mt-1">Drydock SPV</span>
           </div>
 
           {/* Step 5: Savings */}
           <div className="p-2 bg-amber-950/20 border border-amber-500/30 rounded-sm flex flex-col justify-between">
-            <span className="text-[9px] text-amber-400 font-bold block">05 // TELEMETRY</span>
+            <span className="text-[9px] text-amber-400 font-bold block">05 · TELEMETRY</span>
             <span className="text-white font-bold text-[11px] leading-tight mt-0.5">VERIFIED SAVINGS</span>
             <span className="text-[9px] text-amber-300/70 mt-1">Class ISO 19030</span>
           </div>
 
           {/* Step 6: Repayment */}
           <div className="p-2 bg-emerald-950/30 border border-emerald-500/40 rounded-sm flex flex-col justify-between">
-            <span className="text-[9px] text-emerald-400 font-bold block">06 // DEBT AMORT</span>
+            <span className="text-[9px] text-emerald-400 font-bold block">06 · DEBT AMORT</span>
             <span className="text-emerald-400 font-bold text-[11px] leading-tight mt-0.5">REPAYMENT</span>
             <span className="text-[9px] text-emerald-300/70 mt-1">Escrow Priority</span>
           </div>
@@ -322,7 +322,7 @@ export const IndiaFinancingEnablers: React.FC = () => {
           <div className="space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[9px] px-2 py-0.5 bg-white/5 border border-white/20 text-white/70 font-bold uppercase tracking-wider">
-                SUPPORTING CONTEXT // IIF
+                SUPPORTING CONTEXT · IIF
               </span>
               <div className="flex items-center gap-1">
                 <EvidenceMarker type="VERIFIED" inline={true} />

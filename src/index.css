@@ -1,5 +1,40 @@
 @import "tailwindcss";
 
+/* ───────────────────────────────────────────────────────────
+   TYPEFACE — Geist (text & headings) and Geist Mono (data & labels)
+   Self-hosted variable fonts (weights 100–900), subset to exactly the
+   characters this site displays (Latin, punctuation, ₹ € £, CO₂ subscripts,
+   arrows, math symbols). See scripts/subset-fonts.sh. SIL OFL 1.1.
+   The few italic notes use the browser's slanted Geist (no extra download).
+   ─────────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Geist';
+  src: url('./assets/fonts/geist-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('./assets/fonts/geist-mono-variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+/* Five symbols Geist doesn't draw (✓ ★ ◆ ❖ ⚠), from Inter — fetched only if used */
+@font-face {
+  font-family: 'Shiploop Symbols';
+  src: url('./assets/fonts/inter-symbols.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+2713, U+2605, U+25C6, U+2756, U+26A0;
+}
+
+@theme {
+  --font-sans: 'Geist', 'Shiploop Symbols', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'Geist Mono', 'Shiploop Symbols', ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace;
+}
+
 @keyframes dash {
   to {
     stroke-dashoffset: -1000;
@@ -58,8 +93,11 @@ html {
 body {
   background-color: #020617;
   color: #e2e8f0;
-  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  font-family: var(--font-sans);
   position: relative;
+  text-rendering: optimizeLegibility;
+  font-optical-sizing: auto;
+  font-kerning: normal;
 }
 
 /* Technical Data Grid Matrix Background */
@@ -98,21 +136,27 @@ body {
   position: absolute;
   top: -1px;
   left: -1px;
-  width: 8px;
-  height: 8px;
-  border-top: 2px solid #00f2ff;
-  border-left: 2px solid #00f2ff;
+  width: 10px;
+  height: 10px;
+  border-top: 1.5px solid rgba(0, 242, 255, 0.6);
+  border-left: 1.5px solid rgba(0, 242, 255, 0.6);
+  pointer-events: none;
+  transition: border-color 0.25s;
 }
 .tech-corner-accent::after {
   content: '';
   position: absolute;
   bottom: -1px;
   right: -1px;
-  width: 8px;
-  height: 8px;
-  border-bottom: 2px solid #00f2ff;
-  border-right: 2px solid #00f2ff;
+  width: 10px;
+  height: 10px;
+  border-bottom: 1.5px solid rgba(0, 242, 255, 0.6);
+  border-right: 1.5px solid rgba(0, 242, 255, 0.6);
+  pointer-events: none;
+  transition: border-color 0.25s;
 }
+.tech-corner-accent:hover::before,
+.tech-corner-accent:hover::after { border-color: #00f2ff; }
 
 ::selection {
   background-color: rgba(0, 242, 255, 0.35);
@@ -144,7 +188,7 @@ body {
 .chapter-num {
   color: transparent;
   -webkit-text-stroke: 1px color-mix(in srgb, var(--accent, #00f2ff) 35%, transparent);
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-mono);
   opacity: 0.55;
 }
 
@@ -166,7 +210,7 @@ body {
   align-items: center;
   padding: 3px 10px;
   border-radius: 999px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-size: 12.5px;
   font-weight: 500;
   color: #e2e8f0;
@@ -189,7 +233,7 @@ body {
   border-radius: 5px;
   border: 1px solid rgba(255, 255, 255, 0.25);
   border-bottom-width: 2px;
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  font-family: var(--font-sans);
   font-weight: 600;
   font-size: 0.8em;
   line-height: 1.5;
@@ -242,8 +286,8 @@ body {
 
 /* Long-form sentences read far better in a proportional typeface;
    numbers, labels and headings keep the technical mono look. */
-main p.font-mono:not(.uppercase) {
-  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+main :is(p.font-mono, .font-mono p):not(.uppercase) {
+  font-family: var(--font-sans);
 }
 
 /* Tighten the gap between a chapter opener and the section it introduces */
@@ -326,3 +370,32 @@ section[id], [id^='guide-'] { scroll-margin-top: 72px; }
 
 /* Animated wave line at the top of each chapter opener */
 .wave-divider path { animation: seaFront 14s linear infinite; }
+
+/* ───────────────────────────────────────────────────────────
+   TYPOGRAPHY SYSTEM — one consistent hierarchy across every section
+   ─────────────────────────────────────────────────────────── */
+
+/* Section and panel headings: crisp Geist instead of heavy monospace —
+   including headings that inherit monospace from a parent container.
+   (The SHIPLOOP wordmark h1 keeps Geist Mono as the brand mark.) */
+main h2 { font-family: var(--font-sans); }
+main h2:is(.font-black, .font-extrabold) {
+  font-weight: 700;
+  letter-spacing: -0.022em;
+  line-height: 1.08;
+}
+main :is(h3, h4) { font-family: var(--font-sans); }
+main :is(h3, h4):is(.font-black, .font-extrabold) { font-weight: 650; }
+main :is(h3, h4).uppercase { letter-spacing: 0.035em; }
+
+/* Better line breaks: balanced headings, no orphaned last words in copy */
+main :is(h1, h2, h3) { text-wrap: balance; }
+main p, main li { text-wrap: pretty; }
+
+/* Case-sensitive punctuation for ALL-CAPS labels, true tabular figures for data */
+.uppercase { font-feature-settings: 'case' 1; }
+.font-mono, .tabular-nums { font-variant-numeric: tabular-nums; }
+
+/* Charts drawn in SVG ask for a generic monospace — give them Geist Mono */
+svg :is(text, tspan)[font-family='monospace'] { font-family: var(--font-mono); }
+

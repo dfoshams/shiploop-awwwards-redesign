@@ -45,7 +45,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
             FEET FINANCING ARCHITECTURE
           </span>
           <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-300 text-[10px] font-mono font-bold tracking-widest uppercase">
-            [ GCMD REAL-WORLD PROOF ]
+            GCMD REAL-WORLD PROOF
           </span>
         </div>
 
@@ -111,7 +111,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
                     OPERATIONAL PROTOCOL PHASES
                   </span>
                   <span className="px-2 py-0.5 rounded bg-emerald-500/10 border border-emerald-500/40 text-emerald-400 text-[10px] font-mono font-bold tracking-widest uppercase">
-                    [ VERIFIED PROGRAM STRUCTURE ]
+                    VERIFIED PROGRAM STRUCTURE
                   </span>
                 </div>
                 <h3 className="text-xl sm:text-2xl font-bold font-mono text-white mt-1">
@@ -197,7 +197,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
                       PHASE {FEET_MECHANISM_STEPS[activeStep].step} DETAIL
                     </span>
                     <span className="text-[9px] px-1.5 py-0.2 rounded bg-white/10 text-white/60 font-mono">
-                      [ VERIFIED PROGRAM STRUCTURE ]
+                      VERIFIED PROGRAM STRUCTURE
                     </span>
                   </div>
                   <div className="text-sm font-mono text-white font-bold">

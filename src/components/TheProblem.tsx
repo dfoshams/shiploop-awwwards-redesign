@@ -82,7 +82,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-6' : 'mb-16'}`}>
           <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-rose-500/40 text-rose-400 text-xs font-mono mb-2 tracking-widest uppercase">
             <Flame className="w-3.5 h-3.5 text-rose-400" />
-            <span>01 // THE MARITIME CAPEX IMPASSE</span>
+            <span>01 · THE MARITIME CAPEX IMPASSE</span>
           </div>
 
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
@@ -110,7 +110,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
                   <div className="flex items-center gap-2">
                     <span className={`text-xs font-mono font-bold tracking-wider ${b.accentColor}`}>
-                      0{idx + 1} // BARRIER
+                      0{idx + 1} · BARRIER
                     </span>
                     <SourceButton evidenceId={b.evidenceId} />
                   </div>

@@ -64,7 +64,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
         {/* Real-World Benchmark Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold tracking-wider mb-6 uppercase">
           <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
-          <span>[ REAL-WORLD BENCHMARK ]</span>
+          <span>REAL-WORLD BENCHMARK</span>
           <span className="text-white/40">|</span>
           <span className="text-white/70">PROVEN FINANCING LOGIC</span>
         </div>

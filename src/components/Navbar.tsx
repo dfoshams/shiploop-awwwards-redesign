@@ -57,7 +57,7 @@ export const Navbar: React.FC<NavbarProps> = ({
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 flex items-center justify-between gap-3">
           {/* Brand */}
-          <button onClick={() => go('intro')} className="flex items-center gap-3 group shrink-0" id="nav-brand-logo" aria-label="SHIPLOOP — back to start">
+          <button onClick={() => go('intro')} className="flex items-center gap-3 group shrink-0" id="nav-brand-logo" title="Back to the start">
             <div className="relative flex items-center justify-center w-8 h-8 border border-[#00F2FF] rotate-45 group-hover:shadow-[0_0_15px_rgba(0,242,255,0.6)] transition-all">
               <div className="w-3.5 h-3.5 bg-[#00F2FF] group-hover:scale-110 transition-transform flex items-center justify-center -rotate-45">
                 <span className="w-1 h-1 bg-black rounded-full" />

@@ -28,13 +28,13 @@ export const FeetPerformanceEvidence: React.FC = () => {
               <SourceButton evidenceId="FEET-PILOT-001" />
             </div>
             <span className="px-2.5 py-1 rounded bg-emerald-500/15 border border-emerald-500/50 text-emerald-300 text-[10px] font-mono font-extrabold tracking-widest uppercase">
-              [ VERIFIED PILOT DATA ]
+              VERIFIED PILOT DATA
             </span>
           </div>
 
-          <h4 className="text-sm sm:text-base font-mono font-bold text-white uppercase tracking-wider">
+          <h3 className="text-sm sm:text-base font-mono font-bold text-white uppercase tracking-wider">
             MEAN INSTANTANEOUS POWER SAVINGS
-          </h4>
+          </h3>
 
           {/* Primary Metric & Confidence Interval Text */}
           <div className="flex items-baseline gap-4 my-3">
@@ -131,13 +131,13 @@ export const FeetPerformanceEvidence: React.FC = () => {
               <SourceButton evidenceId="MARKET-003" />
             </div>
             <span className="px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-500/50 text-cyan-300 text-[10px] font-mono font-extrabold tracking-widest uppercase">
-              [ CONTEXTUAL MARKET DATA ]
+              CONTEXTUAL MARKET DATA
             </span>
           </div>
 
-          <h4 className="text-sm sm:text-base font-mono font-bold text-white uppercase tracking-wider">
+          <h3 className="text-sm sm:text-base font-mono font-bold text-white uppercase tracking-wider">
             GLOBAL EFFICIENCY TECHNOLOGY PENETRATION
-          </h4>
+          </h3>
 
           {/* Primary Metric: Share & Ratio */}
           <div className="flex items-baseline gap-4 my-3">

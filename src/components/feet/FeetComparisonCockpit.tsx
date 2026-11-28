@@ -138,7 +138,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded bg-emerald-500/20 border border-emerald-500/50 text-emerald-300 text-[10px] font-mono font-extrabold tracking-wider">
-                [ REAL-WORLD BENCHMARK ]
+                REAL-WORLD BENCHMARK
               </span>
             </div>
 
@@ -188,7 +188,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-mono font-extrabold tracking-wider">
-                [ PROPOSED INDIA MODEL ]
+                PROPOSED INDIA MODEL
               </span>
             </div>
 
@@ -208,7 +208,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
                     {currentDim.shiploop.title}
                   </div>
                   <span className="text-[9px] font-mono px-1.5 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-400/40 font-bold">
-                    [ PROPOSED ]
+                    PROPOSED
                   </span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-300 font-mono leading-relaxed">

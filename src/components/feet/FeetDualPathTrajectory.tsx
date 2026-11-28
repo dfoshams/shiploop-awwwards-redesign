@@ -183,7 +183,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               FEET × SHIPLOOP
             </span>
             <span className="px-2 py-0.5 rounded bg-cyan-500/10 border border-cyan-400/40 text-cyan-300 text-[10px] font-mono font-extrabold tracking-wider">
-              [ ILLUSTRATIVE COMPARISON ]
+              ILLUSTRATIVE COMPARISON
             </span>
           </div>
 
@@ -201,17 +201,17 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
         <div className="flex flex-wrap items-center gap-2.5 text-[10px] font-mono bg-white/[0.03] p-2.5 rounded-lg border border-white/10">
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
-            <span className="text-emerald-300 font-semibold">[ VERIFIED ]</span>
+            <span className="text-emerald-300 font-semibold">VERIFIED</span>
             <span className="text-white/40 hidden sm:inline">Real-world evidence</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
-            <span className="text-amber-300 font-semibold">[ TARGET ]</span>
+            <span className="text-amber-300 font-semibold">TARGET</span>
             <span className="text-white/40 hidden sm:inline">2030 target</span>
           </div>
           <div className="flex items-center gap-1.5">
             <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(0,242,255,0.9)]" />
-            <span className="text-cyan-300 font-semibold">[ PROPOSED ]</span>
+            <span className="text-cyan-300 font-semibold">PROPOSED</span>
             <span className="text-white/40 hidden sm:inline">India architecture</span>
           </div>
         </div>
@@ -256,7 +256,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
             </button>
             {isHolding && (
               <span className="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold border border-emerald-500/40 text-[10px] animate-pulse">
-                [ HOLD ]
+                HOLD
               </span>
             )}
           </div>
@@ -464,7 +464,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   <div className="flex items-center gap-1">
                     <span className="font-black text-emerald-300">$35M INITIAL CLOSING</span>
                     <span className="px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[8px] font-bold">
-                      [ VERIFIED ]
+                      VERIFIED
                     </span>
                   </div>
                   <div className="text-[8px] text-white/50">UP TO 100% UPFRONT FINANCING</div>
@@ -481,7 +481,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   <div className="flex items-center gap-1">
                     <span className="font-bold text-white">EQUIPMENT LEASE</span>
                     <span className="px-1 py-0.2 rounded bg-emerald-500/20 text-emerald-400 text-[8px] font-bold">
-                      [ VERIFIED ]
+                      VERIFIED
                     </span>
                   </div>
                   <div className="text-[8px] text-white/50">Decoupled from primary ship mortgage</div>
@@ -498,7 +498,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   <div className="text-[9px] font-bold text-emerald-400 uppercase tracking-wider flex items-center justify-end gap-1">
                     <span>FEET GLOBAL SCALE</span>
                     <span className="px-1 rounded bg-amber-500/20 text-amber-300 text-[8px] border border-amber-500/40 font-bold">
-                      [ TARGET ]
+                      TARGET
                     </span>
                   </div>
                   <div className="text-xs sm:text-sm font-black text-white">$500M BY 2030</div>
@@ -521,7 +521,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   <div className="flex items-center gap-1">
                     <span className="font-bold text-cyan-300">INDIAN GREEN-FINANCE RAIL</span>
                     <span className="px-1 py-0.2 rounded bg-cyan-500/20 text-cyan-400 text-[8px] font-bold">
-                      [ PROPOSED ]
+                      PROPOSED
                     </span>
                   </div>
                   <div className="text-[8px] text-white/50">SBI / IREDA / EXIM green windows</div>
@@ -538,7 +538,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   <div className="text-[9px] font-bold text-cyan-400 uppercase tracking-wider flex items-center justify-end gap-1">
                     <span>SHIPLOOP INDIA RAIL</span>
                     <span className="px-1 rounded bg-cyan-500/20 text-cyan-300 text-[8px] border border-cyan-500/40 font-bold">
-                      [ PROPOSED ]
+                      PROPOSED
                     </span>
                   </div>
                   <div className="text-xs sm:text-sm font-black text-white">SAGARMALA &amp; COASTAL FLEET</div>
@@ -674,7 +674,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
                 <div className="text-sm font-black text-white">FEET DEPLOYMENT CONTEXT</div>
                 <span className="text-[9px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-bold">
-                  [ REAL-WORLD FACILITY ]
+                  REAL-WORLD FACILITY
                 </span>
               </div>
               <ul className="space-y-2 text-xs text-slate-300">
@@ -702,7 +702,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               <div className="flex items-center justify-between mb-3 pb-2 border-b border-white/10">
                 <div className="text-sm font-black text-white">SHIPLOOP INDIA DEPLOYMENT</div>
                 <span className="text-[9px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 font-bold">
-                  [ PROPOSED INDIA MODEL ]
+                  PROPOSED INDIA MODEL
                 </span>
               </div>
               <ul className="space-y-2 text-xs text-slate-300">

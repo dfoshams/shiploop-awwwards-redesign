@@ -301,6 +301,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
                     min="30"
                     max="150"
                     step="1"
+                    aria-label="EU ETS allowance price, euros per tonne CO2e"
                     value={carbonParams.euEtsPriceEUR}
                     onChange={(e) =>
                       setCarbonParams({ ...carbonParams, euEtsPriceEUR: parseFloat(e.target.value) || 75 })
@@ -405,6 +406,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
                       min="20"
                       max="120"
                       step="1"
+                      aria-label="UK ETS allowance price, pounds per tonne CO2e"
                       value={carbonParams.ukEtsPriceGBP}
                       onChange={(e) =>
                         setCarbonParams({ ...carbonParams, ukEtsPriceGBP: parseFloat(e.target.value) || 45 })
@@ -596,6 +598,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
                       min="50"
                       max="250"
                       step="5"
+                      aria-label="Proposed IMO GHG price, US dollars per tonne CO2e"
                       value={carbonParams.imoGhgPriceUSD}
                       onChange={(e) =>
                         setCarbonParams({ ...carbonParams, imoGhgPriceUSD: parseFloat(e.target.value) || 100 })

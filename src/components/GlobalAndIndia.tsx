@@ -118,10 +118,10 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2 text-xs">
               <span className="px-3 py-1 bg-[#00F2FF]/10 border border-[#00F2FF]/50 text-[#00F2FF] font-black uppercase tracking-wider">
-                CHAPTER 09 // INDIA DEPLOYMENT
+                CHAPTER 09 · INDIA DEPLOYMENT
               </span>
               <div className="px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] font-bold uppercase text-[11px]">
-                [ PROPOSED INDIA MODEL ]
+                PROPOSED INDIA MODEL
               </div>
             </div>
 
@@ -161,7 +161,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
               <div className="flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
-                  PRESENTATION SEQUENCE // STEP {presentationStep + 1} OF 11: {presentationStepLabels[presentationStep]}
+                  PRESENTATION SEQUENCE · STEP {presentationStep + 1} OF 11: {presentationStepLabels[presentationStep]}
                 </span>
               </div>
               <div className="flex items-center gap-2">
@@ -212,7 +212,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              01 // CORE ARCHITECTURE
+              01 · CORE ARCHITECTURE
             </span>
           </div>
           <FinancingFlowVisual activeStep={isPresentationMode ? presentationStep : 10} />
@@ -224,7 +224,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              02 // STATUTORY & POLICY CONTEXT
+              02 · STATUTORY & POLICY CONTEXT
             </span>
           </div>
           <IndianPolicyLayer />
@@ -243,7 +243,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              03 // BANKING INTEGRATION
+              03 · BANKING INTEGRATION
             </span>
           </div>
           <BankingModelPanel />
@@ -255,7 +255,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              04 // CONTRACTUAL ALIGNMENT
+              04 · CONTRACTUAL ALIGNMENT
             </span>
           </div>
           <SplitIncentiveAndCharter />
@@ -267,7 +267,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              05 // CASHFLOW TRAJECTORY
+              05 · CASHFLOW TRAJECTORY
             </span>
           </div>
           <CinematicMoneyFlow 
@@ -283,7 +283,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              06 // UNDERWRITING SIMULATION
+              06 · UNDERWRITING SIMULATION
             </span>
           </div>
           <IndiaDeploymentScenario initialParams={params} />
@@ -295,7 +295,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              07 // INSTITUTIONAL RESPONSIBILITY
+              07 · INSTITUTIONAL RESPONSIBILITY
             </span>
           </div>
           <InstitutionalResponsibilityMap />
@@ -307,7 +307,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              08 // RISK GOVERNANCE
+              08 · RISK GOVERNANCE
             </span>
           </div>
           <RiskProtectionsPanel />
@@ -319,7 +319,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         <div className="space-y-3">
           <div className="flex items-center gap-2">
             <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
-              09 // EXPANSION PHASES
+              09 · EXPANSION PHASES
             </span>
           </div>
           <IndiaDeploymentPhases />
@@ -332,7 +332,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <div>
               <span className="text-xs font-bold text-emerald-400 uppercase tracking-widest">
-                10 // MARITIME GEOGRAPHY
+                10 · MARITIME GEOGRAPHY
               </span>
               <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
                 DOMESTIC PORT CORRIDORS & CLUSTER DENSITY

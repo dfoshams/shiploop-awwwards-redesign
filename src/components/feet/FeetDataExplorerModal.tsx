@@ -21,11 +21,11 @@ export const FeetDataExplorerModal: React.FC<FeetDataExplorerModalProps> = ({
   // [ $500M ] 2030 TARGET
   // [ ~200 ] TARGET SHIPS
   const quickMetrics = [
-    { id: 'FEET-001', value: '$35M', label: 'INITIAL CLOSING', status: 'VERIFIED', badge: '[ VERIFIED ]' },
-    { id: 'FEET-002', value: '100%', label: 'UPFRONT FINANCING', status: 'VERIFIED', badge: '[ VERIFIED ]' },
-    { id: 'FEET-006', value: '7.2%', label: 'PILOT POWER SAVING', status: 'VERIFIED PILOT DATA', badge: '[ VERIFIED PILOT ]' },
-    { id: 'FEET-005', value: '$500M', label: '2030 TARGET', status: 'TARGET', badge: '[ TARGET ]' },
-    { id: 'FEET-008', value: '~200', label: 'TARGET SHIPS', status: 'TARGET', badge: '[ TARGET ]' },
+    { id: 'FEET-001', value: '$35M', label: 'INITIAL CLOSING', status: 'VERIFIED', badge: 'VERIFIED' },
+    { id: 'FEET-002', value: '100%', label: 'UPFRONT FINANCING', status: 'VERIFIED', badge: 'VERIFIED' },
+    { id: 'FEET-006', value: '7.2%', label: 'PILOT POWER SAVING', status: 'VERIFIED PILOT DATA', badge: 'VERIFIED PILOT' },
+    { id: 'FEET-005', value: '$500M', label: '2030 TARGET', status: 'TARGET', badge: 'TARGET' },
+    { id: 'FEET-008', value: '~200', label: 'TARGET SHIPS', status: 'TARGET', badge: 'TARGET' },
   ];
 
   const currentRecord = FEET_DATA_RECORDS.find(r => r.id === activeRecordId) || FEET_DATA_RECORDS[0];
@@ -40,7 +40,7 @@ export const FeetDataExplorerModal: React.FC<FeetDataExplorerModalProps> = ({
             FEET DATA EXPLORER
           </span>
           <span className="text-[10px] font-mono text-white/50">
-            [ PRESENTER QUICK ACCESS ]
+            PRESENTER QUICK ACCESS
           </span>
         </div>
         <div className="text-[10px] font-mono text-emerald-400 font-bold">

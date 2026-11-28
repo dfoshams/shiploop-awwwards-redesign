@@ -450,7 +450,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   className="inline-block"
                   initial={{ opacity: 0, y: 40, rotateX: -90, filter: 'blur(8px)' }}
                   animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
-                  transition={{ delay: 0.15 + i * 0.07, duration: 0.7, ease: [0.2, 0.8, 0.2, 1] }}
+                  transition={{ delay: 0.05 + i * 0.06, duration: 0.65, ease: [0.2, 0.8, 0.2, 1] }}
                 >
                   {ch}
                 </motion.span>
@@ -636,7 +636,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {scene === 5 && (
             <div className="space-y-3 animate-fadeIn max-w-4xl">
               <div className="text-[11px] font-mono tracking-[0.25em] text-[#00F2FF] uppercase">
-                [ILLUSTRATIVE COMMERCIAL BULK CARRIER DATA]
+                ILLUSTRATIVE COMMERCIAL BULK CARRIER DATA
               </div>
               
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 my-2 font-mono text-left max-w-2xl mx-auto">

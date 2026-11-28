@@ -207,7 +207,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
             <span className="text-xs font-bold uppercase tracking-widest text-[#00F2FF]">
-              FINANCIAL ARCHITECTURE // CLOSED-LOOP DEPLOYMENT
+              FINANCIAL ARCHITECTURE · CLOSED-LOOP DEPLOYMENT
             </span>
           </div>
           <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-tight mt-0.5">
@@ -217,7 +217,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
 
         <div className="flex flex-wrap items-center gap-2 text-[10px]">
           <div className="px-2.5 py-1 bg-white/5 border border-[#00F2FF]/40 text-[#00F2FF] font-bold uppercase">
-            [ PROPOSED INDIA MODEL ]
+            PROPOSED INDIA MODEL
           </div>
           <span className="text-white/40 hidden md:inline">
             Illustrative deployment architecture — not an existing banking product.
