@@ -24,28 +24,28 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-center py-6 px-4 sm:px-8 max-w-5xl mx-auto overflow-y-auto select-text text-center' 
-          : 'py-32 bg-[#020617] border-t border-white/10 relative overflow-hidden text-center'
+          : 'py-32 bg-[#060E1B] border-t border-white/10 relative overflow-hidden text-center'
       }`}
     >
       
       {/* Background Radial Accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#00F2FF]/5 rounded-full blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#22D3EE]/5 rounded-full blur-[160px] pointer-events-none" />
 
       <div className={`${isPresentationMode ? 'w-full space-y-8 relative z-10' : 'max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-16'}`}>
         
         {/* THE "AHA" REVELATION */}
         <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono tracking-widest uppercase">
-            <Anchor className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono tracking-widest uppercase">
+            <Anchor className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>11 · THE CORE THESIS</span>
           </div>
 
           <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight leading-tight uppercase">
-            THE VESSEL DOES NOT NEED TO DELAY UNTIL BALANCE SHEETS PERMIT.
+            The vessel does not need to delay until balance sheets permit.
           </h2>
 
           <div className="py-2">
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-[#00F2FF] uppercase underline decoration-[#00F2FF]/40">
+            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-[#22D3EE] uppercase underline decoration-[#22D3EE]/40">
               THE VERIFIED SAVINGS FINANCE THE CONVERSION.
             </h3>
           </div>
@@ -57,7 +57,7 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
           <div className="space-y-2">
             <div className="text-3xl sm:text-4xl font-bold font-sans text-white tracking-tight uppercase leading-[1.1]">
               FINANCE THE TRANSITION.<br />
-              <span className="text-[#00F2FF]">FROM THE ENERGY IT SAVES.</span>
+              <span className="text-[#22D3EE]">FROM THE ENERGY IT SAVES.</span>
             </div>
             <p className="text-xs sm:text-sm font-mono text-white/50 tracking-widest uppercase">
               SHIPLOOP · MARITIME ENERGY • FINANCE • VERIFIED SAVINGS
@@ -69,7 +69,7 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
             <button
               id="btn-cta-simulator"
               onClick={onGoToSimulator}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#00F2FF] hover:bg-[#00F2FF]/80 text-[#020617] font-mono font-black text-xs tracking-wider shadow-[0_0_25px_rgba(0,242,255,0.4)] transition-all uppercase"
+              className="flex items-center gap-2 px-6 py-3.5 bg-[#22D3EE] hover:bg-[#22D3EE]/80 text-[#060E1B] font-mono font-black text-xs tracking-wider transition-all uppercase"
             >
               <Sliders className="w-4 h-4" />
               <span>RUN ANOTHER SIMULATION</span>
@@ -78,7 +78,7 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
             <button
               id="btn-cta-engine"
               onClick={onGoToEngine}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#020617] hover:bg-white/10 text-[#00F2FF] border border-[#00F2FF]/40 font-mono font-bold text-xs tracking-wider transition-all uppercase"
+              className="flex items-center gap-2 px-6 py-3.5 bg-[#060E1B] hover:bg-white/10 text-[#22D3EE] border border-[#22D3EE]/40 font-mono font-bold text-xs tracking-wider transition-all uppercase"
             >
               <Layers className="w-4 h-4" />
               <span>VIEW THE MODEL</span>
@@ -87,7 +87,7 @@ export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
             <button
               id="btn-cta-restart"
               onClick={onRestart}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#020617] hover:bg-white/10 text-white/80 border border-white/20 font-mono text-xs tracking-wider transition-all uppercase"
+              className="flex items-center gap-2 px-6 py-3.5 bg-[#060E1B] hover:bg-white/10 text-white/80 border border-white/20 font-mono text-xs tracking-wider transition-all uppercase"
             >
               <RefreshCw className="w-4 h-4" />
               <span>RESTART TERMINAL</span>

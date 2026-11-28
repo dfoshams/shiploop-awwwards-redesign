@@ -18,3 +18,4 @@ export { EcosystemAndBusiness } from './components/EcosystemAndBusiness';
 export { ScaleSimulator } from './components/ScaleSimulator';
 export { AhaAndFinalCTA } from './components/AhaAndFinalCTA';
 export { FinalQRPage } from './components/FinalQRPage';
+export { RetrofitReport } from './components/calculator/RetrofitReport';

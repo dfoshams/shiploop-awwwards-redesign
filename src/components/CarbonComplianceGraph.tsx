@@ -122,19 +122,19 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
   };
 
   return (
-    <div className="w-full bg-[#030914] border border-[#00F2FF]/30 rounded-none p-5 sm:p-7 relative font-mono select-none overflow-hidden shadow-[0_0_30px_rgba(0,242,255,0.08)] animate-in fade-in zoom-in-95 duration-200">
+    <div className="w-full bg-[#030914] border border-[#22D3EE]/30 rounded-none p-5 sm:p-7 relative font-mono select-none overflow-hidden animate-in fade-in zoom-in-95 duration-200">
       {/* Corner Technical Accents */}
-      <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#00F2FF]" />
-      <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00F2FF]" />
-      <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00F2FF]" />
-      <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#00F2FF]" />
+      <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#22D3EE]" />
+      <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#22D3EE]" />
+      <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#22D3EE]" />
+      <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#22D3EE]" />
 
       {/* Top Header & View Controls */}
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 mb-4 border-b border-white/10">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-pulse" />
-            <span className="text-xs font-bold text-[#00F2FF] tracking-wider uppercase">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
+            <span className="text-xs font-bold text-[#22D3EE] tracking-wider uppercase">
               CARBON + FUEL CUMULATIVE IMPACT
             </span>
             <span className="px-2 py-0.5 bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-bold uppercase">
@@ -157,7 +157,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
               onClick={() => setTenureYears(6)}
               className={`px-3 py-1 uppercase font-bold transition-all cursor-pointer ${
                 tenureYears === 6
-                  ? 'bg-[#00F2FF] text-[#020617]'
+                  ? 'bg-[#22D3EE] text-[#060E1B]'
                   : 'text-white/70 hover:text-white'
               }`}
             >
@@ -167,7 +167,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
               onClick={() => setTenureYears(10)}
               className={`px-3 py-1 uppercase font-bold transition-all cursor-pointer ${
                 tenureYears === 10
-                  ? 'bg-[#00F2FF] text-[#020617]'
+                  ? 'bg-[#22D3EE] text-[#060E1B]'
                   : 'text-white/70 hover:text-white'
               }`}
             >
@@ -177,7 +177,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
 
           <button
             onClick={onBackToCalculator}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/20 text-[#00F2FF] hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 bg-white/5 hover:bg-white/10 border border-white/20 text-[#22D3EE] hover:text-white text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>RETURN TO CALCULATOR</span>
@@ -197,7 +197,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
       <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-5 gap-2.5 mb-4 text-xs">
         <div className="p-2.5 bg-white/[0.03] border border-cyan-500/30">
           <div className="text-[10px] text-cyan-400 uppercase tracking-widest font-semibold flex items-center gap-1">
-            <span className="w-2 h-2 rounded-full bg-[#00F2FF]" />
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
             Fuel Saved
           </div>
           <div className="text-base sm:text-lg font-black text-white mt-0.5">
@@ -249,12 +249,12 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
           </div>
         )}
 
-        <div className="p-2.5 bg-[#00F2FF]/10 border border-[#00F2FF]/60 col-span-2 sm:col-span-1 shadow-[0_0_15px_rgba(0,242,255,0.15)]">
-          <div className="text-[10px] text-[#00F2FF] uppercase tracking-widest font-bold flex items-center gap-1">
-            <Sparkles className="w-3 h-3 text-[#00F2FF]" />
+        <div className="p-2.5 bg-[#22D3EE]/10 border border-[#22D3EE]/60 col-span-2 sm:col-span-1">
+          <div className="text-[10px] text-[#22D3EE] uppercase tracking-widest font-bold flex items-center gap-1">
+            <Sparkles className="w-3 h-3 text-[#22D3EE]" />
             Total Benefit
           </div>
-          <div className="text-base sm:text-xl font-black text-[#00F2FF] mt-0.5">
+          <div className="text-base sm:text-xl font-black text-[#22D3EE] mt-0.5">
             ₹{activePoint.totalBenefit.toFixed(2)} Cr
           </div>
           <div className="text-[10px] text-cyan-200/80">
@@ -264,7 +264,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
       </div>
 
       {/* Interactive Animated SVG Graph */}
-      <div className="relative w-full bg-[#020617] border border-white/10 p-2 overflow-x-auto">
+      <div className="relative w-full bg-[#060E1B] border border-white/10 p-2 overflow-x-auto">
         <style>{`
           @keyframes drawLine {
             from { stroke-dashoffset: 2000; }
@@ -360,7 +360,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
                     y1={padding.top + graphHeight}
                     x2={x}
                     y2={padding.top + graphHeight + 6}
-                    stroke="rgba(0, 242, 255, 0.4)"
+                    stroke="rgba(34,211,238, 0.4)"
                   />
                   <text
                     x={x}
@@ -399,7 +399,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
           <path
             d={fuelPath}
             fill="none"
-            stroke="#00F2FF"
+            stroke="#22D3EE"
             strokeWidth="2.5"
             strokeLinecap="round"
             className="animate-fuel-line"
@@ -475,7 +475,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
                 y1={padding.top}
                 x2={getX(activePoint.month)}
                 y2={padding.top + graphHeight}
-                stroke="#00F2FF"
+                stroke="#22D3EE"
                 strokeWidth="1.5"
                 strokeDasharray="3,3"
                 opacity="0.8"
@@ -486,7 +486,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
                 cx={getX(activePoint.month)}
                 cy={getY(activePoint.totalBenefit)}
                 r="5"
-                fill="#00F2FF"
+                fill="#22D3EE"
                 stroke="#FFFFFF"
                 strokeWidth="2"
               />
@@ -496,7 +496,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
                 cx={getX(activePoint.month)}
                 cy={getY(activePoint.fuelSavings)}
                 r="4"
-                fill="#00F2FF"
+                fill="#22D3EE"
               />
 
               {/* EU ETS Dot */}
@@ -524,18 +524,18 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
 
         {/* Hover Tooltip Overlay (Float in graph corner or above pointer) */}
         {activePoint && (
-          <div className="absolute top-4 right-4 bg-[#020b14]/95 border border-[#00F2FF]/40 p-3 text-[11px] font-mono shadow-2xl backdrop-blur-md max-w-xs pointer-events-none">
+          <div className="absolute top-4 right-4 bg-[#020b14]/95 border border-[#22D3EE]/40 p-3 text-[11px] font-mono shadow-2xl backdrop-blur-md max-w-xs pointer-events-none">
             <div className="flex items-center justify-between pb-1.5 mb-1.5 border-b border-white/10">
               <span className="font-bold text-white uppercase">
                 MONTH {activePoint.month} (YEAR {activePoint.year})
               </span>
-              <span className="text-[10px] text-[#00F2FF]">INSPECTION</span>
+              <span className="text-[10px] text-[#22D3EE]">INSPECTION</span>
             </div>
 
             <div className="space-y-1">
               <div className="flex items-center justify-between gap-4">
                 <span className="text-cyan-300 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#00F2FF]" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#22D3EE]" />
                   Fuel Savings:
                 </span>
                 <span className="font-bold text-white">₹{activePoint.fuelSavings.toFixed(2)} Cr</span>
@@ -573,10 +573,10 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
 
               <div className="pt-1.5 mt-1 border-t border-white/10 flex items-center justify-between gap-4 font-bold">
                 <span className="text-white flex items-center gap-1">
-                  <Sparkles className="w-3 h-3 text-[#00F2FF]" />
+                  <Sparkles className="w-3 h-3 text-[#22D3EE]" />
                   Total Economic Benefit:
                 </span>
-                <span className="text-[#00F2FF] text-xs">₹{activePoint.totalBenefit.toFixed(2)} Cr</span>
+                <span className="text-[#22D3EE] text-xs">₹{activePoint.totalBenefit.toFixed(2)} Cr</span>
               </div>
 
               {calcResult.isImoSimulated && (
@@ -598,7 +598,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
       {/* Dynamic Graph Legend (Only Active Curves Displayed) */}
       <div className="flex flex-wrap items-center gap-4 mt-4 pt-3 border-t border-white/10 text-xs">
         <div className="flex items-center gap-1.5">
-          <span className="w-3.5 h-1 bg-[#00F2FF] inline-block" />
+          <span className="w-3.5 h-1 bg-[#22D3EE] inline-block" />
           <span className="text-white font-medium">1. Cumulative Fuel Savings</span>
         </div>
 
@@ -636,7 +636,7 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
         )}
 
         <div className="flex items-center gap-1.5">
-          <span className="w-4 h-1.5 bg-white border border-[#00F2FF] inline-block shadow-[0_0_6px_#00F2FF]" />
+          <span className="w-4 h-1.5 bg-white border border-[#22D3EE] inline-block" />
           <span className="text-white font-bold">5. TOTAL CUMULATIVE ECONOMIC BENEFIT</span>
         </div>
 
@@ -653,9 +653,9 @@ export const CarbonComplianceGraph: React.FC<CarbonComplianceGraphProps> = ({
       {/* Strategic Footer Narrative */}
       <div className="mt-4 p-3 bg-white/[0.02] border border-white/10 text-[11px] text-white/70 flex items-center justify-between flex-wrap gap-2">
         <div className="flex items-center gap-2">
-          <Info className="w-4 h-4 text-[#00F2FF] shrink-0" />
+          <Info className="w-4 h-4 text-[#22D3EE] shrink-0" />
           <span>
-            <strong className="text-white">RETROFIT</strong> → LOWER FUEL USE → LOWER GHG EMISSIONS → LOWER CARBON & COMPLIANCE EXPOSURE → <strong className="text-[#00F2FF]">STRONGER REPAYMENT CAPACITY</strong>
+            <strong className="text-white">RETROFIT</strong> → LOWER FUEL USE → LOWER GHG EMISSIONS → LOWER CARBON & COMPLIANCE EXPOSURE → <strong className="text-[#22D3EE]">STRONGER REPAYMENT CAPACITY</strong>
           </span>
         </div>
         <div className="text-[10px] text-white/40">

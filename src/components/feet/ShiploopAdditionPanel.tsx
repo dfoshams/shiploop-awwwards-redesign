@@ -31,7 +31,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
   ];
 
   return (
-    <div className="w-full rounded-xl bg-slate-900/85 border border-[#00F2FF]/30 p-6 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
+    <div className="w-full rounded-xl bg-slate-900/85 border border-[#22D3EE]/30 p-6 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
       {/* Ambience Background */}
       <div className="absolute top-0 right-1/4 w-80 h-80 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
 
@@ -69,7 +69,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
               onClick={() => setSelectedLayerIndex(idx)}
               className={`cursor-pointer rounded-lg p-4 border transition-all flex flex-col justify-between ${
                 isSelected
-                  ? 'bg-cyan-950/70 border-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.25)] ring-1 ring-[#00F2FF]/50'
+                  ? 'bg-cyan-950/70 border-[#22D3EE] ring-1 ring-[#22D3EE]/50'
                   : 'bg-slate-950/60 border-white/10 hover:border-cyan-500/40 hover:bg-slate-900/80'
               }`}
             >
@@ -88,7 +88,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
                 </div>
 
                 <div className={`w-9 h-9 rounded-md flex items-center justify-center mb-2.5 ${
-                  isSelected ? 'bg-[#00F2FF] text-slate-950' : 'bg-white/5 text-cyan-400'
+                  isSelected ? 'bg-[#22D3EE] text-slate-950' : 'bg-white/5 text-cyan-400'
                 }`}>
                   <Icon className="w-4 h-4" />
                 </div>
@@ -117,7 +117,7 @@ export const ShiploopAdditionPanel: React.FC<ShiploopAdditionPanelProps> = ({
               
               <div className="flex-1">
                 <div className="flex items-center gap-2 mb-2">
-                  <div className="p-1.5 rounded bg-cyan-500/20 text-[#00F2FF] border border-cyan-400/40">
+                  <div className="p-1.5 rounded bg-cyan-500/20 text-[#22D3EE] border border-cyan-400/40">
                     <ActiveIcon className="w-4 h-4" />
                   </div>
                   <span className="text-xs font-mono font-bold text-cyan-400 tracking-wider uppercase">

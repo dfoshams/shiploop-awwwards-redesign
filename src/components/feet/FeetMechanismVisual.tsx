@@ -55,7 +55,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
             onClick={() => setViewMode('blueprint')}
             className={`px-3 py-1 rounded text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               viewMode === 'blueprint'
-                ? 'bg-cyan-500 text-slate-950 shadow-[0_0_12px_rgba(0,242,255,0.4)]'
+                ? 'bg-cyan-500 text-slate-950'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -67,7 +67,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
             onClick={() => setViewMode('protocol')}
             className={`px-3 py-1 rounded text-xs font-mono font-bold flex items-center gap-1.5 transition-all ${
               viewMode === 'protocol'
-                ? 'bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.4)]'
+                ? 'bg-emerald-500 text-slate-950'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -138,7 +138,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
                     whileHover={{ y: -3 }}
                     className={`cursor-pointer rounded-lg p-4 transition-all duration-200 flex flex-col justify-between relative border ${
                       isSelected
-                        ? 'bg-emerald-950/70 border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.3)] ring-1 ring-emerald-400/50'
+                        ? 'bg-emerald-950/70 border-emerald-400 ring-1 ring-emerald-400/50'
                         : 'bg-slate-950/60 border-white/10 hover:border-emerald-500/40 hover:bg-slate-900/80'
                     }`}
                   >
@@ -162,7 +162,7 @@ export const FeetMechanismVisual: React.FC<FeetMechanismVisualProps> = ({
 
                       {/* Step Icon */}
                       <div className={`w-10 h-10 rounded-lg flex items-center justify-center mb-3 transition-colors ${
-                        isSelected ? 'bg-emerald-500 text-slate-950 shadow-[0_0_12px_rgba(16,185,129,0.5)]' : 'bg-slate-800 text-emerald-400 border border-emerald-500/20'
+                        isSelected ? 'bg-emerald-500 text-slate-950' : 'bg-slate-800 text-emerald-400 border border-emerald-500/20'
                       }`}>
                         <Icon className="w-5 h-5" />
                       </div>

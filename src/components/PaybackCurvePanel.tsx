@@ -345,18 +345,18 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
   return (
     <div 
       id="payback-curve-panel"
-      className="p-5 sm:p-7 bg-[#020617] border-2 border-[#00F2FF]/60 shadow-[0_0_40px_rgba(0,242,255,0.22)] font-mono text-xs tech-corner-accent relative overflow-hidden transition-all duration-300 w-full"
+      className="p-5 sm:p-7 bg-[#060E1B] border-2 border-[#22D3EE]/60 font-mono text-xs tech-corner-accent relative overflow-hidden transition-all duration-300 w-full"
     >
       {/* Ambient glow and subtle backdrop grid */}
       <div className="absolute inset-0 bg-gradient-to-br from-cyan-950/25 via-transparent to-emerald-950/20 pointer-events-none" />
-      <div className="absolute -top-12 -right-12 w-80 h-80 bg-[#00F2FF]/10 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute -top-12 -right-12 w-80 h-80 bg-[#22D3EE]/10 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute -bottom-12 -left-12 w-80 h-80 bg-emerald-500/10 rounded-full blur-3xl pointer-events-none" />
 
       {/* HEADER BAR */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-white/10 gap-3 relative z-10">
         <div>
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#00F2FF]/10 text-[#00F2FF] border border-[#00F2FF]/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/40 text-[10px] sm:text-[11px] font-bold uppercase tracking-wider">
               <TrendingUp className="w-3.5 h-3.5" />
               LIVE DYNAMIC VISUALIZATION
             </span>
@@ -373,7 +373,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
 
           <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight mt-1.5 flex items-center gap-3">
             <span>PAYBACK CURVE</span>
-            <span className="text-xs font-normal font-mono text-[#00F2FF] bg-[#00F2FF]/10 px-2.5 py-0.5 border border-[#00F2FF]/30 hidden sm:inline">
+            <span className="text-xs font-normal font-mono text-[#22D3EE] bg-[#22D3EE]/10 px-2.5 py-0.5 border border-[#22D3EE]/30 hidden sm:inline">
               RECOVERY AT {repaymentMonths.toFixed(1)} MO
             </span>
           </h3>
@@ -387,7 +387,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
           <button
             id="btn-replay-payback-curve"
             onClick={() => setReplayKey((k) => k + 1)}
-            className="flex items-center gap-1.5 px-3.5 py-2 bg-white/5 hover:bg-white/15 border border-white/20 text-[#00F2FF] text-xs font-bold uppercase tracking-wider hover:border-[#00F2FF]/60 shadow-sm transition-all cursor-pointer"
+            className="flex items-center gap-1.5 px-3.5 py-2 bg-white/5 hover:bg-white/15 border border-white/20 text-[#22D3EE] text-xs font-bold uppercase tracking-wider hover:border-[#22D3EE]/60 shadow-sm transition-all cursor-pointer"
             title="Replay animated curve drawing sequence"
           >
             <RotateCcw className="w-3.5 h-3.5" />
@@ -411,15 +411,15 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
         <div className="flex flex-wrap items-center gap-4 sm:gap-5">
           {/* Curve 1: Cumulative Verified Savings */}
           <div className="flex items-center gap-2">
-            <span className="w-4 h-1 bg-[#00F2FF] rounded-full shadow-[0_0_8px_rgba(0,242,255,0.9)]" />
-            <span className="text-[#00F2FF] font-bold text-[11px] sm:text-xs">
+            <span className="w-4 h-1 bg-[#22D3EE] rounded-full" />
+            <span className="text-[#22D3EE] font-bold text-[11px] sm:text-xs">
               1. CUMULATIVE VERIFIED SAVINGS
             </span>
           </div>
 
           {/* Curve 2: Current Outstanding Financing (Solid) */}
           <div className="flex items-center gap-2">
-            <span className="w-4 h-1 bg-[#FFB347] rounded-full shadow-[0_0_8px_rgba(255,179,71,0.9)]" />
+            <span className="w-4 h-1 bg-[#FFB347] rounded-full" />
             <span className="text-[#FFB347] font-bold text-[11px] sm:text-xs">
               {isTenureIncreased ? `2. CURRENT TENURE — ${currentTenureYears} YEARS` : '2. OUTSTANDING FINANCING'}
             </span>
@@ -441,7 +441,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
 
           {/* Curve 3: Shipowner Value */}
           <div className="flex items-center gap-2">
-            <span className="w-4 h-1 bg-emerald-400 rounded-full shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
+            <span className="w-4 h-1 bg-emerald-400 rounded-full" />
             <span className="text-emerald-400 font-bold text-[11px] sm:text-xs">
               3. SHIPOWNER VALUE
             </span>
@@ -451,7 +451,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
         {/* Live Calibration Stats Tag */}
         <div className="flex items-center gap-2 text-[11px] bg-black/60 px-3 py-1.5 border border-white/15">
           <span className="text-white/60">REPAYMENT:</span>
-          <span className="text-[#00F2FF] font-black">
+          <span className="text-[#22D3EE] font-black">
             MONTH {repaymentMonths.toFixed(1)} ({repaymentYears.toFixed(1)} YRS)
           </span>
           <span className="text-white/30">|</span>
@@ -467,7 +467,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
           animate={{ opacity: 1, height: 'auto' }}
           exit={{ opacity: 0, height: 0 }}
           transition={{ duration: 0.35 }}
-          className="mt-3 p-3 bg-amber-950/20 border border-[#FFB347]/50 shadow-[0_0_20px_rgba(255,179,71,0.12)] flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono relative z-10"
+          className="mt-3 p-3 bg-amber-950/20 border border-[#FFB347]/50 flex flex-col md:flex-row items-start md:items-center justify-between gap-3 text-xs font-mono relative z-10"
         >
           <div className="flex items-center gap-2 flex-wrap">
             <span className="px-2 py-0.5 bg-[#FFB347]/20 text-[#FFB347] font-bold text-[10px] border border-[#FFB347]/40 uppercase tracking-wider">
@@ -487,7 +487,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
             <div className="hidden sm:block h-3.5 w-px bg-white/20" />
             <div>
               <span className="text-white/50 text-[10px] block sm:inline">REPAYMENT PERIOD: </span>
-              <span className="text-[#00F2FF] font-black text-xs">{result.finalTenureMonths} MONTHS</span>
+              <span className="text-[#22D3EE] font-black text-xs">{result.finalTenureMonths} MONTHS</span>
               <span className="text-white/40 ml-1">({result.finalTenureYears.toFixed(1)} Yrs)</span>
             </div>
             <div className="hidden sm:block h-3.5 w-px bg-white/20" />
@@ -518,13 +518,13 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
         >
           <defs>
             <linearGradient id="savingsAreaGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00F2FF" stopOpacity="0.28" />
-              <stop offset="70%" stopColor="#00F2FF" stopOpacity="0.04" />
-              <stop offset="100%" stopColor="#00F2FF" stopOpacity="0.0" />
+              <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.28" />
+              <stop offset="70%" stopColor="#22D3EE" stopOpacity="0.04" />
+              <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.0" />
             </linearGradient>
 
             <linearGradient id="profitPeriodGradient" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#00F2FF" stopOpacity="0.22" />
+              <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.22" />
               <stop offset="100%" stopColor="#FFB347" stopOpacity="0.05" />
             </linearGradient>
 
@@ -653,7 +653,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
               x={width - margin.right}
               y={margin.top + plotHeight + 52}
               textAnchor="end"
-              fill="rgba(0, 242, 255, 0.85)"
+              fill="rgba(34,211,238, 0.85)"
               fontSize="11"
               fontFamily="monospace"
               fontWeight="bold"
@@ -675,7 +675,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 width={Math.max(0, profitEndX - repayX)}
                 height={plotHeight}
                 fill="url(#profitPeriodGradient)"
-                stroke="rgba(0, 242, 255, 0.4)"
+                stroke="rgba(34,211,238, 0.4)"
                 strokeDasharray="4 4"
                 strokeWidth="1.2"
               />
@@ -687,15 +687,15 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                   width="200"
                   height="30"
                   fill="rgba(2, 6, 23, 0.96)"
-                  stroke="#00F2FF"
+                  stroke="#22D3EE"
                   strokeWidth="1.2"
-                  className="shadow-[0_0_15px_rgba(0,242,255,0.35)]"
+                  className=""
                 />
                 <text
                   x="100"
                   y="13"
                   textAnchor="middle"
-                  fill="#00F2FF"
+                  fill="#22D3EE"
                   fontSize="10"
                   fontFamily="monospace"
                   fontWeight="bold"
@@ -721,7 +721,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
           <motion.path
             d={savingsAreaPath}
             fill="url(#savingsAreaGradient)"
-            initial={{ opacity: prefersReducedMotion ? 1 : 0 }}
+            initial={{ opacity: prefersReducedMotion ? 1 : 0, d: savingsAreaPath }}
             animate={{ opacity: 1, d: savingsAreaPath }}
             transition={{ duration: prefersReducedMotion ? 0 : 0.9, delay: prefersReducedMotion ? 0 : 0.5, ease: 'easeInOut' }}
           />
@@ -729,12 +729,12 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
           <motion.path
             d={savingsPath}
             fill="none"
-            stroke="#00F2FF"
+            stroke="#22D3EE"
             strokeWidth="3.5"
             filter="url(#cyanGlow)"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
+            initial={{ pathLength: prefersReducedMotion ? 1 : 0, d: savingsPath }}
             animate={{ pathLength: 1, d: savingsPath }}
             transition={{ 
               pathLength: { duration: prefersReducedMotion ? 0 : 1.2, delay: prefersReducedMotion ? 0 : 0.3, ease: 'easeInOut' },
@@ -760,6 +760,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 strokeOpacity={0.5}
                 strokeLinecap="round"
                 strokeLinejoin="round"
+                initial={{ d: originalDebtPath }}
                 animate={{ d: originalDebtPath }}
                 transition={{ duration: prefersReducedMotion ? 0 : 0.9, ease: 'easeInOut' }}
               />
@@ -802,7 +803,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
             filter="url(#amberGlow)"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
+            initial={{ pathLength: prefersReducedMotion ? 1 : 0, d: debtPath }}
             animate={{ pathLength: 1, d: debtPath }}
             transition={{ 
               pathLength: { duration: prefersReducedMotion ? 0 : 1.2, delay: prefersReducedMotion ? 0 : 0.6, ease: 'easeInOut' },
@@ -826,7 +827,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 fill="rgba(2, 6, 23, 0.95)"
                 stroke="#FFB347"
                 strokeWidth="1.2"
-                className="shadow-[0_0_12px_rgba(255,179,71,0.3)]"
+                className=""
               />
               <text
                 x="0"
@@ -851,7 +852,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
             filter="url(#emeraldGlow)"
             strokeLinecap="round"
             strokeLinejoin="round"
-            initial={{ pathLength: prefersReducedMotion ? 1 : 0 }}
+            initial={{ pathLength: prefersReducedMotion ? 1 : 0, d: ownerPath }}
             animate={{ pathLength: 1, d: ownerPath }}
             transition={{ 
               pathLength: { duration: prefersReducedMotion ? 0 : 1.2, delay: prefersReducedMotion ? 0 : 0.9, ease: 'easeInOut' },
@@ -883,9 +884,9 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 cy={yScale(0)}
                 r="5"
                 fill="#FFB347"
-                stroke="#020617"
+                stroke="#060E1B"
                 strokeWidth="2"
-                className="shadow-[0_0_12px_#FFB347]"
+                className=""
               />
 
               {/* Prominent Badge for LOAN TERM END */}
@@ -895,10 +896,10 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                   y="0"
                   width="130"
                   height="34"
-                  fill="#020617"
+                  fill="#060E1B"
                   stroke="#FFB347"
                   strokeWidth="1.2"
-                  className="shadow-[0_0_15px_rgba(255,179,71,0.35)]"
+                  className=""
                 />
                 <text
                   x="65"
@@ -938,7 +939,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
               y1={margin.top - 16}
               x2={repayX}
               y2={margin.top + plotHeight}
-              stroke="#00F2FF"
+              stroke="#22D3EE"
               strokeWidth="2.5"
               strokeDasharray="4 3"
               className="animate-pulse"
@@ -949,17 +950,17 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
               cx={repayX}
               cy={yScale(0)}
               r="7"
-              fill="#00F2FF"
-              stroke="#020617"
+              fill="#22D3EE"
+              stroke="#060E1B"
               strokeWidth="2.5"
-              className="shadow-[0_0_18px_#00F2FF]"
+              className=""
             />
             <circle
               cx={repayX}
               cy={yScale(totalFinanced)}
               r="6"
               fill="#FFB347"
-              stroke="#020617"
+              stroke="#060E1B"
               strokeWidth="2"
             />
 
@@ -970,23 +971,23 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 y="0"
                 width="180"
                 height="44"
-                fill="#020617"
-                stroke="#00F2FF"
+                fill="#060E1B"
+                stroke="#22D3EE"
                 strokeWidth="1.8"
-                className="shadow-[0_0_24px_rgba(0,242,255,0.45)]"
+                className=""
               />
               <rect
                 x="2"
                 y="2"
                 width="176"
                 height="3.5"
-                fill="#00F2FF"
+                fill="#22D3EE"
               />
               <text
                 x="90"
                 y="18"
                 textAnchor="middle"
-                fill="#00F2FF"
+                fill="#22D3EE"
                 fontSize="11"
                 fontFamily="monospace"
                 fontWeight="900"
@@ -1036,7 +1037,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                 cx={hoveredPoint.x}
                 cy={yScale(hoveredPoint.cumSavings)}
                 r="5"
-                fill="#00F2FF"
+                fill="#22D3EE"
                 stroke="#ffffff"
                 strokeWidth="2"
               />
@@ -1081,23 +1082,23 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
               transform: 'translate(-50%, -50%)',
             }}
           >
-            <div className="p-3.5 bg-[#020617]/95 border-2 border-[#00F2FF] shadow-[0_0_30px_rgba(0,242,255,0.45)] backdrop-blur-md rounded-none text-left min-w-[245px] space-y-2 font-mono">
+            <div className="p-3.5 bg-[#060E1B]/95 border-2 border-[#22D3EE] backdrop-blur-md rounded-none text-left min-w-[245px] space-y-2 font-mono">
               <div className="flex items-center justify-between border-b border-white/15 pb-1.5 text-xs">
                 <span className="text-white font-bold">
                   Month {hoveredPoint.month}
                 </span>
-                <span className="text-[#00F2FF] font-bold">
+                <span className="text-[#22D3EE] font-bold">
                   (Year {hoveredPoint.year})
                 </span>
               </div>
 
               <div className="space-y-1.5 text-[11px]">
                 <div className="flex justify-between items-center text-white/80">
-                  <span className="flex items-center gap-1.5 text-[#00F2FF]">
-                    <span className="w-2.5 h-2.5 rounded-full bg-[#00F2FF]" />
+                  <span className="flex items-center gap-1.5 text-[#22D3EE]">
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#22D3EE]" />
                     Cum. Verified Savings:
                   </span>
-                  <span className="text-[#00F2FF] font-black">
+                  <span className="text-[#22D3EE] font-black">
                     ₹{hoveredPoint.cumSavings.toFixed(2)} Cr
                   </span>
                 </div>
@@ -1142,7 +1143,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
                     ⏳ REPAYMENT PHASE (Amortizing)
                   </span>
                 ) : profitPeriodMonths > 0 && hoveredPoint.month <= profitPeriodEndMonth ? (
-                  <span className="text-[#00F2FF]">
+                  <span className="text-[#22D3EE]">
                     ✦ PROFIT PERIOD (Bank {result.bankSharePercent}% / Owner {result.ownerSharePercent}%)
                   </span>
                 ) : (
@@ -1176,21 +1177,21 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
             <div className="text-[10px] text-white/50">100% Funded by Bank</div>
           </div>
 
-          <div className="p-3 bg-[#020617] border border-[#00F2FF]/40 space-y-1">
-            <div className="text-[9px] text-[#00F2FF] font-bold uppercase tracking-wider">STAGE 02</div>
+          <div className="p-3 bg-[#060E1B] border border-[#22D3EE]/40 space-y-1">
+            <div className="text-[9px] text-[#22D3EE] font-bold uppercase tracking-wider">STAGE 02</div>
             <div className="text-white font-black text-xs">VERIFIED SAVINGS</div>
-            <div className="text-[#00F2FF] font-bold text-sm">₹{result.availableVerifiedSavingsINR.toFixed(2)} Cr/yr</div>
+            <div className="text-[#22D3EE] font-bold text-sm">₹{result.availableVerifiedSavingsINR.toFixed(2)} Cr/yr</div>
             <div className="text-[10px] text-white/50">Automated Escrow Flow</div>
           </div>
 
-          <div className="p-3 bg-cyan-950/30 border border-[#00F2FF] space-y-1 shadow-[0_0_15px_rgba(0,242,255,0.18)]">
+          <div className="p-3 bg-cyan-950/30 border border-[#22D3EE] space-y-1">
             <div className="text-[9px] text-cyan-300 font-bold uppercase tracking-wider">STAGE 03</div>
-            <div className="text-[#00F2FF] font-black text-xs">LOAN FULLY REPAID</div>
+            <div className="text-[#22D3EE] font-black text-xs">LOAN FULLY REPAID</div>
             <div className="text-white font-bold text-sm">{repaymentMonths.toFixed(1)} Months</div>
             <div className="text-[10px] text-cyan-300 font-bold">({repaymentYears.toFixed(1)} Years)</div>
           </div>
 
-          <div className="p-3 bg-emerald-950/25 border border-emerald-500/50 space-y-1 shadow-[0_0_15px_rgba(52,211,153,0.15)]">
+          <div className="p-3 bg-emerald-950/25 border border-emerald-500/50 space-y-1">
             <div className="text-[9px] text-emerald-400 font-bold uppercase tracking-wider">STAGE 04</div>
             <div className="text-emerald-300 font-black text-xs">OWNER BENEFIT</div>
             <div className="text-emerald-400 font-bold text-sm">₹{result.tenYearCumulativeNetOwnerBenefitINR.toFixed(2)} Cr</div>
@@ -1201,7 +1202,7 @@ export const PaybackCurvePanel: React.FC<PaybackCurvePanelProps> = ({
         {/* Live calibration guidance note */}
         <div className="p-2.5 bg-white/[0.02] border border-white/5 flex flex-col sm:flex-row items-center justify-between text-[11px] text-white/60 gap-2">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>
               {isTenureIncreased
                 ? `Tenure Effect active: Comparing ${currentTenureYears}-year schedule against baseline ${defaultTenureYears}-year term.`

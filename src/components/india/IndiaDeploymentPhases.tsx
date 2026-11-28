@@ -27,7 +27,7 @@ export const IndiaDeploymentPhases: React.FC = () => {
         'Coriolis mass flow & torque telemetry integration',
         'Automated escrow account operationalization',
       ],
-      color: '#00F2FF',
+      color: '#22D3EE',
     },
     {
       phase: 'PHASE 02',
@@ -74,13 +74,13 @@ export const IndiaDeploymentPhases: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
-            <Milestone className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest flex items-center gap-1.5">
+            <Milestone className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>COMMERCIAL EXPANSION ROADMAP</span>
           </span>
           <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
@@ -101,13 +101,13 @@ export const IndiaDeploymentPhases: React.FC = () => {
               onClick={() => setActivePhaseIndex(idx)}
               className={`p-4 border transition-all cursor-pointer relative flex flex-col justify-between ${
                 isSelected
-                  ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_20px_rgba(0,242,255,0.3)]'
+                  ? 'border-[#22D3EE] bg-[#22D3EE]/15'
                   : 'border-white/10 bg-white/[0.02] hover:border-white/30'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-black text-[#00F2FF] uppercase">{ph.phase}</span>
+                  <span className="text-xs font-black text-[#22D3EE] uppercase">{ph.phase}</span>
                   <span className="text-[9px] text-white/40 font-bold">{ph.timeline}</span>
                 </div>
                 <h4 className="text-sm font-black text-white uppercase tracking-tight leading-tight">
@@ -135,7 +135,7 @@ export const IndiaDeploymentPhases: React.FC = () => {
             </span>
             <span className="text-[10px] text-white/50">({phases[activePhaseIndex].timeline})</span>
           </div>
-          <span className="text-xs font-bold text-[#00F2FF]">
+          <span className="text-xs font-bold text-[#22D3EE]">
             TARGET: {phases[activePhaseIndex].vessels} ({phases[activePhaseIndex].capital})
           </span>
         </div>
@@ -150,7 +150,7 @@ export const IndiaDeploymentPhases: React.FC = () => {
           </span>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs text-white/70">
             {phases[activePhaseIndex].deliverables.map((item, i) => (
-              <div key={i} className="p-2.5 bg-[#020617] border border-white/10 flex items-start gap-2">
+              <div key={i} className="p-2.5 bg-[#060E1B] border border-white/10 flex items-start gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0 mt-0.5" />
                 <span className="text-[11px] leading-tight">{item}</span>
               </div>

@@ -32,9 +32,9 @@ export const Scene2Insight: React.FC = () => {
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 02 // THE FINANCIAL REVOLUTION
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
@@ -43,7 +43,7 @@ export const Scene2Insight: React.FC = () => {
           </div>
         </div>
 
-        <div className="px-3 py-1 bg-[#00F2FF]/10 border border-[#00F2FF]/30 text-[#00F2FF] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+        <div className="px-3 py-1 bg-[#22D3EE]/10 border border-[#22D3EE]/30 text-[#22D3EE] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
           <span>PARADIGM SHIFT</span>
         </div>
@@ -51,13 +51,13 @@ export const Scene2Insight: React.FC = () => {
 
       {/* Center Giant Question Banner */}
       <div className="my-auto space-y-8 text-center">
-        <div className="p-8 sm:p-10 bg-white/[0.02] border border-[#00F2FF]/30 tech-corner-accent shadow-[0_0_40px_rgba(0,242,255,0.15)]">
-          <div className="text-xs text-[#00F2FF] uppercase tracking-widest mb-3 font-bold">
+        <div className="p-8 sm:p-10 bg-white/[0.02] border border-[#22D3EE]/30 tech-corner-accent">
+          <div className="text-xs text-[#22D3EE] uppercase tracking-widest mb-3 font-bold">
             THE ARCHITECTURAL PROPOSITION
           </div>
           <h2 className="text-3xl sm:text-6xl font-black text-white tracking-tight leading-tight uppercase">
             WHAT IF FUTURE FUEL SAVINGS <br />
-            <span className="text-[#00F2FF] underline decoration-[#00F2FF]/50">
+            <span className="text-[#22D3EE] underline decoration-[#22D3EE]/50">
               WERE THE AMORTIZATION?
             </span>
           </h2>
@@ -73,15 +73,15 @@ export const Scene2Insight: React.FC = () => {
             return (
               <div key={t.name} className="p-5 bg-white/[0.02] border border-white/10 tech-corner-accent">
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-wider">
+                  <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-wider">
                     TRL-9 HARDWARE
                   </span>
-                  <Icon className="w-4 h-4 text-[#00F2FF]" />
+                  <Icon className="w-4 h-4 text-[#22D3EE]" />
                 </div>
                 <div className="text-3xl font-black text-white tracking-tight">
                   {t.gain}
                 </div>
-                <div className="text-[11px] text-[#00F2FF] font-bold uppercase mb-2">
+                <div className="text-[11px] text-[#22D3EE] font-bold uppercase mb-2">
                   {t.name}
                 </div>
                 <p className="text-xs text-white/50 leading-relaxed font-normal">
@@ -94,9 +94,9 @@ export const Scene2Insight: React.FC = () => {
       </div>
 
       {/* Bottom Summary Callout */}
-      <div className="p-4 bg-[#00F2FF]/5 border border-[#00F2FF]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div className="p-4 bg-[#22D3EE]/5 border border-[#22D3EE]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 text-white/90">
-          <span className="text-[#00F2FF] font-bold uppercase">EQUITY FOOTPRINT:</span>
+          <span className="text-[#22D3EE] font-bold uppercase">EQUITY FOOTPRINT:</span>
           <span>Zero shipowner cash down. Hardware pays for itself out of unburned bunker fuel.</span>
         </div>
         <div className="text-white/40 text-right text-[11px]">

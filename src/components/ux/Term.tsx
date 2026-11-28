@@ -8,7 +8,7 @@ import { useStory } from '../../context/StoryContext';
  * A glossary chip. Hover / focus / tap shows a plain-English definition;
  * clicking "Full glossary" opens the drawer focused on that term.
  */
-export const Term: React.FC<{ k: string; accent?: string }> = ({ k, accent = '#00F2FF' }) => {
+export const Term: React.FC<{ k: string; accent?: string }> = ({ k, accent = '#22D3EE' }) => {
   const entry = GLOSSARY_BY_KEY[k];
   const [open, setOpen] = useState(false);
   const [alignRight, setAlignRight] = useState(false);

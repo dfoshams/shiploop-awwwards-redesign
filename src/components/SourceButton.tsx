@@ -44,10 +44,10 @@ export const SourceButton: React.FC<SourceButtonProps> = ({
         onBlur={() => setShowTooltip(false)}
         aria-label="View source"
         title={title || "View source"}
-        className={`group relative inline-flex items-center justify-center w-7 h-7 -my-1 rounded-full text-[#00F2FF]/60 hover:text-[#00F2FF] bg-transparent hover:bg-[#00F2FF]/10 active:bg-[#00F2FF]/20 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#00F2FF] cursor-pointer shrink-0 ${className}`}
+        className={`group relative inline-flex items-center justify-center w-7 h-7 -my-1 rounded-full text-[#22D3EE]/60 hover:text-[#22D3EE] bg-transparent hover:bg-[#22D3EE]/10 active:bg-[#22D3EE]/20 transition-all duration-200 hover:scale-110 active:scale-95 focus:outline-none focus-visible:ring-1 focus-visible:ring-[#22D3EE] cursor-pointer shrink-0 ${className}`}
       >
         <Eye 
-          className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.75] transition-all duration-200 group-hover:drop-shadow-[0_0_6px_rgba(0,242,255,0.7)] group-active:drop-shadow-[0_0_10px_rgba(0,242,255,0.9)]" 
+          className="w-3.5 h-3.5 sm:w-4 sm:h-4 stroke-[1.75] transition-all duration-200" 
         />
       </button>
 

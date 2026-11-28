@@ -55,7 +55,7 @@ export const Scene7RiskLab: React.FC = () => {
       name: '6-MONTH LIQUID DSRF',
       desc: 'Dedicated debt service reserve fund funded at escrow inception to bridge unexpected drydocks or port congestion.',
       icon: ShieldCheck,
-      color: 'text-[#00F2FF]',
+      color: 'text-[#22D3EE]',
     },
     {
       tier: 'TIER 2',
@@ -100,7 +100,7 @@ export const Scene7RiskLab: React.FC = () => {
               }}
               className={`px-3 py-1 text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                 selectedStress === key
-                  ? 'bg-amber-400 text-black border-amber-400 shadow-[0_0_12px_rgba(251,191,36,0.5)]'
+                  ? 'bg-amber-400 text-black border-amber-400'
                   : 'bg-white/5 hover:bg-white/10 text-white/70 border-white/10'
               }`}
             >
@@ -151,7 +151,7 @@ export const Scene7RiskLab: React.FC = () => {
             const Icon = tier.icon;
             return (
               <div key={tier.name} className="p-4 bg-white/[0.02] border border-white/10 tech-corner-accent flex items-start gap-4">
-                <div className="p-2 bg-[#020617] border border-white/10 shrink-0 mt-0.5">
+                <div className="p-2 bg-[#060E1B] border border-white/10 shrink-0 mt-0.5">
                   <Icon className={`w-4 h-4 ${tier.color}`} />
                 </div>
                 <div>

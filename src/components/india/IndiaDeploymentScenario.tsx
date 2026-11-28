@@ -86,13 +86,13 @@ export const IndiaDeploymentScenario: React.FC<IndiaDeploymentScenarioProps> = (
   const result: SimulationResult = calculateSimulation(params);
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
-            <Sliders className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest flex items-center gap-1.5">
+            <Sliders className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>UNDERWRITING PROJECTION ENGINE</span>
           </span>
           <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
@@ -117,13 +117,13 @@ export const IndiaDeploymentScenario: React.FC<IndiaDeploymentScenarioProps> = (
                 onClick={() => setSelectedScenarioIndex(idx)}
                 className={`p-3 text-left border transition-all cursor-pointer ${
                   isSelected
-                    ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_15px_rgba(0,242,255,0.25)]'
+                    ? 'border-[#22D3EE] bg-[#22D3EE]/15'
                     : 'border-white/10 bg-white/[0.02] hover:border-white/30'
                 }`}
               >
                 <div className="text-[10px] text-white/40 uppercase">{sc.vesselType}</div>
                 <div className="text-xs font-bold text-white uppercase mt-0.5 truncate">{sc.vesselName}</div>
-                <div className="text-[11px] text-[#00F2FF] mt-1 font-bold">₹{sc.retrofitCost} Cr CAPEX</div>
+                <div className="text-[11px] text-[#22D3EE] mt-1 font-bold">₹{sc.retrofitCost} Cr CAPEX</div>
               </button>
             );
           })}
@@ -137,7 +137,7 @@ export const IndiaDeploymentScenario: React.FC<IndiaDeploymentScenarioProps> = (
         <div className="lg:col-span-5 p-5 bg-white/[0.02] border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="text-xs font-bold text-white uppercase flex items-center gap-1.5">
-              <Anchor className="w-3.5 h-3.5 text-[#00F2FF]" />
+              <Anchor className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>DEPLOYMENT PROFILE</span>
             </span>
             <span className="text-[10px] px-2 py-0.5 bg-emerald-500/10 text-emerald-400 font-bold border border-emerald-500/30 uppercase">
@@ -186,11 +186,11 @@ export const IndiaDeploymentScenario: React.FC<IndiaDeploymentScenarioProps> = (
         <div className="lg:col-span-7 p-5 bg-white/[0.02] border border-white/10 space-y-4">
           <div className="flex items-center justify-between border-b border-white/10 pb-2">
             <span className="text-xs font-bold text-white uppercase flex items-center gap-1.5">
-              <Layers className="w-3.5 h-3.5 text-[#00F2FF]" />
+              <Layers className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>ANNUAL FINANCIAL WATERFALL</span>
             </span>
             <span className="text-[10px] text-white/50">
-              DSCR: <span className="text-[#00F2FF] font-bold">{result.debtServiceCoverageRatio}x</span> (TARGET: &gt;1.5x)
+              DSCR: <span className="text-[#22D3EE] font-bold">{result.debtServiceCoverageRatio}x</span> (TARGET: &gt;1.5x)
             </span>
           </div>
 
@@ -252,16 +252,16 @@ export const IndiaDeploymentScenario: React.FC<IndiaDeploymentScenarioProps> = (
             </div>
 
             {/* 5. Owner Retained Savings */}
-            <div className="p-3 bg-[#00F2FF]/10 border-2 border-[#00F2FF] flex items-center justify-between rounded-sm shadow-[0_0_15px_rgba(0,242,255,0.2)]">
+            <div className="p-3 bg-[#22D3EE]/10 border-2 border-[#22D3EE] flex items-center justify-between rounded-sm">
               <div>
                 <span className="text-xs font-black text-white uppercase block">
                   OWNER RETAINED SAVINGS (YEARS 1–6)
                 </span>
-                <span className="text-[10px] text-[#00F2FF]">
+                <span className="text-[10px] text-[#22D3EE]">
                   Expands to 100% free cashflow post-payback (Years 7–15)
                 </span>
               </div>
-              <span className="text-base sm:text-lg font-black text-[#00F2FF]">
+              <span className="text-base sm:text-lg font-black text-[#22D3EE]">
                 +₹{result.ownerRetainedINR.toFixed(2)} Cr / yr
               </span>
             </div>

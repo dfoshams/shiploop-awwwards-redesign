@@ -161,7 +161,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative overflow-hidden'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative overflow-hidden'
       }`}
     >
       
@@ -170,12 +170,12 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
         {/* Section Header */}
         <div className={`flex flex-col md:flex-row md:items-end justify-between ${isPresentationMode ? 'mb-4 sm:mb-6' : 'mb-14'} gap-4`}>
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
-              <Sparkles className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
+              <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>02 · THE PROTOCOL ARCHITECTURE</span>
             </div>
             <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-              THE SHIPLOOP SIGNATURE ENGINE
+              The SHIPLOOP signature engine
             </h2>
             <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
               A closed-loop maritime fintech protocol linking capital supply directly to verified physical fuel savings.
@@ -189,8 +189,8 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
               onClick={handlePlayCashFlow}
               className={`flex items-center gap-2 px-5 py-3 font-mono font-black text-xs tracking-wider transition-all uppercase ${
                 isPlaying 
-                  ? 'bg-[#FFB347] text-[#020617] ring-2 ring-[#FFB347]/40 shadow-[0_0_20px_rgba(255,179,71,0.4)]' 
-                  : 'bg-[#00F2FF] hover:bg-[#00F2FF]/80 text-[#020617] shadow-[0_0_20px_rgba(0,242,255,0.4)]'
+                  ? 'bg-[#FFB347] text-[#060E1B] ring-2 ring-[#FFB347]/40' 
+                  : 'bg-[#22D3EE] hover:bg-[#22D3EE]/80 text-[#060E1B]'
               }`}
             >
               <Play className={`w-4 h-4 fill-current ${isPlaying ? 'animate-spin' : ''}`} />
@@ -200,7 +200,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
             <button
               id="btn-reset-cashflow"
               onClick={handleReset}
-              className="p-3 bg-[#020617] hover:bg-white/10 border border-white/20 text-white/60 hover:text-white transition-all"
+              className="p-3 bg-[#060E1B] hover:bg-white/10 border border-white/20 text-white/60 hover:text-white transition-all"
               title="Reset Animation"
             >
               <RotateCcw className="w-4 h-4" />
@@ -224,7 +224,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
                 }}
                 className={`${isPresentationMode ? 'p-3 sm:p-4' : 'p-6'} bg-white/[0.02] border transition-all duration-200 cursor-pointer relative overflow-hidden tech-corner-accent ${
                   isCurrent
-                    ? `border-[#00F2FF] shadow-[0_0_25px_rgba(0,242,255,0.25)] bg-[#00F2FF]/5`
+                    ? `border-[#22D3EE] bg-[#22D3EE]/5`
                     : isPast
                     ? 'border-white/20 opacity-90'
                     : 'border-white/10 hover:border-white/30'
@@ -232,19 +232,19 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
               >
                 {/* Active Indicator Pin */}
                 {isCurrent && (
-                  <div className="absolute top-0 right-0 px-3 py-1 bg-[#00F2FF] text-[#020617] font-mono font-black text-[10px] uppercase tracking-widest animate-pulse">
+                  <div className="absolute top-0 right-0 px-3 py-1 bg-[#22D3EE] text-[#060E1B] font-mono font-black text-[10px] uppercase tracking-widest animate-pulse">
                     ACTIVE STAGE
                   </div>
                 )}
 
                 <div className="flex items-center justify-between mb-4">
                   <div className="flex items-center gap-3">
-                    <div className={`p-2.5 bg-[#020617] border ${isCurrent ? 'border-[#00F2FF]' : 'border-white/10'}`}>
-                      <Icon className="w-5 h-5 text-[#00F2FF]" />
+                    <div className={`p-2.5 bg-[#060E1B] border ${isCurrent ? 'border-[#22D3EE]' : 'border-white/10'}`}>
+                      <Icon className="w-5 h-5 text-[#22D3EE]" />
                     </div>
                     <div>
                       <div className="flex items-center gap-2">
-                        <span className="text-xs font-mono font-bold text-[#00F2FF] tracking-wider uppercase">
+                        <span className="text-xs font-mono font-bold text-[#22D3EE] tracking-wider uppercase">
                           {step.name}
                         </span>
                         {step.isProposal && (
@@ -283,7 +283,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
 
                 {/* Sub-badge */}
                 <div className="mt-3">
-                  <span className="inline-block text-[10px] font-mono px-2 py-0.5 bg-[#020617] text-white/70 border border-white/10 uppercase">
+                  <span className="inline-block text-[10px] font-mono px-2 py-0.5 bg-[#060E1B] text-white/70 border border-white/10 uppercase">
                     {step.badge}
                   </span>
                 </div>
@@ -293,13 +293,13 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
         </div>
 
         {/* Live Step Commentary Bar during Cash Flow Demonstration */}
-        <div className="p-6 bg-white/[0.02] border border-[#00F2FF]/30 flex flex-col md:flex-row items-center justify-between gap-4 tech-corner-accent">
+        <div className="p-6 bg-white/[0.02] border border-[#22D3EE]/30 flex flex-col md:flex-row items-center justify-between gap-4 tech-corner-accent">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-[#020617] border border-[#00F2FF]/40 flex items-center justify-center text-[#00F2FF] font-mono font-black text-sm">
+            <div className="w-10 h-10 bg-[#060E1B] border border-[#22D3EE]/40 flex items-center justify-center text-[#22D3EE] font-mono font-black text-sm">
               0{currentStep + 1}
             </div>
             <div>
-              <div className="text-xs font-mono text-[#00F2FF] font-bold uppercase">
+              <div className="text-xs font-mono text-[#22D3EE] font-bold uppercase">
                 {loopSteps[currentStep].name}: {loopSteps[currentStep].title}
               </div>
               <div className="text-xs font-mono text-white/70 uppercase">
@@ -308,7 +308,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
             </div>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-mono text-white/40 bg-[#020617] px-4 py-2 border border-white/10 shrink-0 uppercase">
+          <div className="flex items-center gap-2 text-xs font-mono text-white/40 bg-[#060E1B] px-4 py-2 border border-white/10 shrink-0 uppercase">
             <span>FLOW SETTLEMENT:</span>
             <span className="text-emerald-400 font-bold">{loopSteps[currentStep].capitalFlow}</span>
           </div>

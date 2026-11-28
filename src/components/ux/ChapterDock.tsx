@@ -82,7 +82,7 @@ export const ChapterDock: React.FC<{
             <button
               onClick={() => onNavigate(next.id)}
               aria-label={`Next chapter: ${next.title}`}
-              className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#00F2FF] text-black hover:bg-white transition-colors"
+              className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#22D3EE] text-black hover:bg-white transition-colors"
             >
               <ChevronDown className="w-4 h-4" />
             </button>
@@ -90,7 +90,7 @@ export const ChapterDock: React.FC<{
             <button
               onClick={() => onNavigate('intro')}
               aria-label="Back to the start"
-              className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#00F2FF] text-black hover:bg-white transition-colors"
+              className="w-9 h-9 rounded-xl flex items-center justify-center bg-[#22D3EE] text-black hover:bg-white transition-colors"
             >
               <ArrowUp className="w-4 h-4" />
             </button>

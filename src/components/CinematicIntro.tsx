@@ -18,7 +18,8 @@ import {
   Wind
 } from 'lucide-react';
 import { motion } from 'motion/react';
-import { OceanScene } from './ux/OceanScene';
+import { HeroGate } from './ux/HeroGate';
+import { isActivationKey, isInteractiveTarget, otherDialogOpen } from './ux/keyboard';
 import { RealisticShip } from './ux/RealisticShip';
 import { DEMO_DATA } from '../data/demoData';
 import { calculateSimulation } from '../logic/financialModel';
@@ -224,10 +225,20 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     return () => clearInterval(interval);
   }, [scene]);
 
-  // Keyboard navigation for presentation control
+  // Keyboard controls for the film. They apply only while the film is playing and on
+  // screen (or in presentation mode), never from elsewhere on the page or inside a dialog.
+  const sceneRef = useRef(scene);
+  sceneRef.current = scene;
+  const filmRef = useRef<HTMLElement | null>(null);
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (['INPUT', 'TEXTAREA'].includes((e.target as HTMLElement)?.tagName)) return;
+      if (sceneRef.current === 0) return;
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      if (isInteractiveTarget(e) || isActivationKey(e) || otherDialogOpen()) return;
+      if (!isPresentationMode) {
+        const r = filmRef.current?.getBoundingClientRect();
+        if (!r || r.bottom < window.innerHeight * 0.5 || r.top > window.innerHeight * 0.5) return;
+      }
 
       if (e.key === ' ' || e.key === 'k') {
         e.preventDefault();
@@ -247,7 +258,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [goToNextScene, goToPrevScene, isAudioMuted]);
+  }, [goToNextScene, goToPrevScene, isAudioMuted, isPresentationMode]);
 
   // Canvas renderer for ocean waves, atmospheric particles, water wake, bubbles & energy loop
   useEffect(() => {
@@ -301,7 +312,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
       // Deep ocean dark gradient backdrop
       const bgGrad = ctx.createLinearGradient(0, 0, 0, height);
-      bgGrad.addColorStop(0, '#020617');
+      bgGrad.addColorStop(0, '#060E1B');
       bgGrad.addColorStop(0.5, '#030d22');
       bgGrad.addColorStop(1, '#01040f');
       ctx.fillStyle = bgGrad;
@@ -343,7 +354,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         if (x === 0) ctx.moveTo(x, y);
         else ctx.lineTo(x, y);
       }
-      ctx.strokeStyle = 'rgba(0, 242, 255, 0.18)';
+      ctx.strokeStyle = 'rgba(34,211,238, 0.18)';
       ctx.lineWidth = 1.2;
       ctx.stroke();
 
@@ -357,7 +368,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(0, 242, 255, ${p.alpha})`;
+        ctx.fillStyle = `rgba(34,211,238, ${p.alpha})`;
         ctx.fill();
       });
 
@@ -383,7 +394,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         ctx.save();
         ctx.beginPath();
         ctx.ellipse(centerX, centerY, radiusX, radiusY, 0, 0, Math.PI * 2);
-        ctx.strokeStyle = 'rgba(0, 242, 255, 0.35)';
+        ctx.strokeStyle = 'rgba(34,211,238, 0.35)';
         ctx.lineWidth = 2;
         ctx.setLineDash([8, 12]);
         ctx.lineDashOffset = -frame * 1.5;
@@ -398,8 +409,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
           ctx.beginPath();
           ctx.arc(nx, ny, 4, 0, Math.PI * 2);
-          ctx.fillStyle = i % 2 === 0 ? '#00F2FF' : '#34D399';
-          ctx.shadowColor = '#00F2FF';
+          ctx.fillStyle = i % 2 === 0 ? '#22D3EE' : '#34D399';
+          ctx.shadowColor = '#22D3EE';
           ctx.shadowBlur = 10;
           ctx.fill();
           ctx.shadowBlur = 0;
@@ -417,106 +428,17 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
     };
   }, [scene]);
 
-  // If Scene is 0: RENDER MINIMAL GATE SCREEN
+  // Scene 0: the opening screen (hero). The film starts only when asked.
   if (scene === 0) {
-    return (
-      <section 
-        id="shiploop-gate-screen"
-        className="relative min-h-screen w-full flex flex-col items-center justify-center bg-[#010409] text-white select-none overflow-hidden px-4"
-      >
-        {/* Realistic night-ocean scene with the base-case Panamax bulk carrier */}
-        <OceanScene horizon={0.74} className="pointer-events-none" />
-
-        {/* Minimal Gate Content (Restored Original Layout) */}
-        <div className="relative z-10 max-w-2xl text-center space-y-8 animate-fadeIn sm:-mt-[14vh]">
-          
-          {/* Technical Brand Diamond Logo (Restored Original) */}
-          <div className="flex items-center justify-center mb-2">
-            <div className="relative flex items-center justify-center w-14 h-14 border border-[#00F2FF] rotate-45 shadow-[0_0_30px_rgba(0,242,255,0.2)]">
-              <div className="w-6 h-6 bg-[#00F2FF] -rotate-45 flex items-center justify-center">
-                <span className="w-1.5 h-1.5 bg-black rounded-full" />
-              </div>
-              <span className="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-[#00F2FF] animate-ping" />
-            </div>
-          </div>
-
-          {/* Title with Subtle Breathing Color */}
-          <div className="space-y-3">
-            <h1 className="text-5xl sm:text-7xl font-black tracking-tight font-mono text-white animate-titleBreathing transition-colors duration-1000" aria-label="SHIPLOOP">
-              {'SHIPLOOP'.split('').map((ch, i) => (
-                <motion.span
-                  key={i}
-                  aria-hidden
-                  className="inline-block"
-                  initial={{ opacity: 0, y: 40, rotateX: -90, filter: 'blur(8px)' }}
-                  animate={{ opacity: 1, y: 0, rotateX: 0, filter: 'blur(0px)' }}
-                  transition={{ delay: 0.05 + i * 0.06, duration: 0.65, ease: [0.2, 0.8, 0.2, 1] }}
-                >
-                  {ch}
-                </motion.span>
-              ))}
-            </h1>
-            <p className="text-xs sm:text-sm font-mono tracking-[0.3em] uppercase text-[#00F2FF]/80 drop-shadow-[0_0_8px_rgba(0,242,255,0.3)]">
-              MARITIME ENERGY × FINANCE × VERIFIED SAVINGS
-            </p>
-          </div>
-
-          {/* Subtitle context for presentation (Slightly more readable) */}
-          <p className="text-base sm:text-lg text-slate-300 font-sans max-w-lg mx-auto font-light leading-relaxed">
-            A savings-linked financial architecture turning future verified maritime fuel reductions into today's retrofit capital.
-          </p>
-          <p className="text-[15px] text-white/90 font-sans max-w-lg mx-auto -mt-4">
-            <span className="text-[#00F2FF] font-semibold">In plain words:</span> a ship’s green upgrade, paid for by the fuel it saves.
-          </p>
-
-          {/* Primary Action Button (Restored Original) */}
-          <div className="pt-4 flex flex-col items-center gap-4">
-            <button
-              id="btn-enter-the-voyage"
-              onClick={startVoyage}
-              className="group relative inline-flex items-center gap-3 px-8 py-4 bg-[#00F2FF] text-black font-mono font-black text-sm tracking-[0.25em] uppercase transition-all duration-300 hover:bg-white hover:shadow-[0_0_40px_rgba(0,242,255,0.6)] cursor-pointer"
-            >
-              <span>ENTER THE VOYAGE</span>
-              <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-            </button>
-
-            <p className="text-[12px] text-slate-400 font-sans -mt-1">About 1 minute · animated film · sound off by default</p>
-
-            {/* Direct bypass / shortcut for quick navigation */}
-            <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 pt-2 text-[13px] font-sans text-slate-400">
-              <button 
-                onClick={handleSkip}
-                className="hover:text-cyan-400 transition-colors underline-offset-4 hover:underline"
-              >
-                Skip the film — read the story ↓
-              </button>
-              <span className="hidden sm:inline" aria-hidden>•</span>
-              <button 
-                onClick={onGoToSimulator}
-                className="hover:text-cyan-400 transition-colors underline-offset-4 hover:underline"
-              >
-                Jump to the calculator →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Bottom subtle note (Restored Original Style) */}
-        <div 
-          id="gate-prototype-badge"
-          className="absolute bottom-6 left-0 right-0 z-10 text-center text-[11px] font-sans text-slate-400 tracking-wide"
-        >
-          Interactive prototype · figures are modelled and illustrative
-        </div>
-      </section>
-    );
+    return <HeroGate onStartFilm={startVoyage} onExplore={onExplore} onGoToSimulator={onGoToSimulator} />;
   }
 
   // ACTIVE CINEMATIC VOYAGE EXPERIENCE (Scenes 1 to 12)
   return (
     <section 
+      ref={filmRef}
       id="shiploop-cinematic-intro"
-      className={`relative w-full flex flex-col justify-between bg-[#020617] text-white select-none overflow-hidden ${
+      className={`relative w-full flex flex-col justify-between bg-[#060E1B] text-white select-none overflow-hidden ${
         isPresentationMode ? 'h-full flex-1 min-h-0' : 'min-h-screen'
       }`}
     >
@@ -537,8 +459,8 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
         
         {/* Left Scene Badge */}
         <div className="flex items-center gap-2.5">
-          <div className="flex items-center gap-2 px-3 py-1 bg-slate-900/80 border border-[#00F2FF]/30 rounded-sm text-[10px] sm:text-xs font-mono text-[#00F2FF] backdrop-blur-md">
-            <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
+          <div className="flex items-center gap-2 px-3 py-1 bg-slate-900/80 border border-[#22D3EE]/30 rounded-sm text-[10px] sm:text-xs font-mono text-[#22D3EE] backdrop-blur-md">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
             <span className="font-bold">SCENE {scene < 10 ? `0${scene}` : scene} / 12</span>
             <span className="text-white/40">|</span>
             <span className="text-white/80 uppercase">{SCENE_NAMES[scene]}</span>
@@ -557,14 +479,14 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             className="flex items-center gap-1.5 px-2.5 py-1 bg-white/5 hover:bg-white/10 border border-white/20 text-[10px] font-mono text-slate-300 hover:text-white transition-all"
             title={isAudioMuted ? 'Sound is Muted (Click to Unmute)' : 'Sound is Active (Click to Mute)'}
           >
-            {isAudioMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-400" /> : <Volume2 className="w-3.5 h-3.5 text-[#00F2FF]" />}
+            {isAudioMuted ? <VolumeX className="w-3.5 h-3.5 text-slate-400" /> : <Volume2 className="w-3.5 h-3.5 text-[#22D3EE]" />}
             <span className="hidden sm:inline">{isAudioMuted ? 'SOUND OFF' : 'SOUND ON'}</span>
           </button>
 
           <button
             onClick={handleSkip}
             id="btn-intro-skip"
-            className="flex items-center gap-1 px-3 py-1 bg-[#00F2FF]/10 hover:bg-[#00F2FF] text-[#00F2FF] hover:text-black border border-[#00F2FF]/40 text-[10px] font-mono font-bold transition-all uppercase tracking-wider"
+            className="flex items-center gap-1 px-3 py-1 bg-[#22D3EE]/10 hover:bg-[#22D3EE] text-[#22D3EE] hover:text-black border border-[#22D3EE]/40 text-[10px] font-mono font-bold transition-all uppercase tracking-wider"
           >
             <span>SKIP INTRO</span>
             <FastForward className="w-3 h-3" />
@@ -581,7 +503,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 01: ENTER THE VOYAGE */}
           {scene === 1 && (
             <div className="space-y-2 animate-fadeIn max-w-3xl">
-              <div className="text-[11px] font-mono tracking-[0.3em] text-[#00F2FF] uppercase">
+              <div className="text-[11px] font-mono tracking-[0.3em] text-[#22D3EE] uppercase">
                 COMMERCIAL MARITIME TRANSIT • HIGH SEAS
               </div>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-white">
@@ -593,7 +515,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 02: MAKE THE SHIP FEEL ALIVE */}
           {scene === 2 && (
             <div className="space-y-2 animate-fadeIn max-w-3xl">
-              <div className="text-[11px] font-mono tracking-[0.3em] text-[#00F2FF] uppercase">
+              <div className="text-[11px] font-mono tracking-[0.3em] text-[#22D3EE] uppercase">
                 ACTIVE PROPULSION TELEMETRY
               </div>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-white">
@@ -609,7 +531,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {scene === 3 && (
             <div className="space-y-3 animate-fadeIn max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-amber-500/10 border border-amber-500/30 text-amber-400 font-mono text-xs">
-                <span className="w-2 h-2 rounded-full bg-amber-400 animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span>FUEL BURN CONTINUOUSLY INCREASING</span>
               </div>
               <h2 className="text-3xl sm:text-5xl font-black font-mono text-white tracking-tight">
@@ -635,7 +557,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 05: MAKE THE COST VISIBLE (MONETIZE) */}
           {scene === 5 && (
             <div className="space-y-3 animate-fadeIn max-w-4xl">
-              <div className="text-[11px] font-mono tracking-[0.25em] text-[#00F2FF] uppercase">
+              <div className="text-[11px] font-mono tracking-[0.25em] text-[#22D3EE] uppercase">
                 ILLUSTRATIVE COMMERCIAL BULK CARRIER DATA
               </div>
               
@@ -648,7 +570,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   <div className="text-[10px] text-white/40">VLSFO</div>
                   <div className="text-lg font-bold text-[#FFB347]">₹{fuelPrice.toLocaleString()} / MT</div>
                 </div>
-                <div className="p-3 bg-slate-900/90 border border-emerald-500/40 shadow-[0_0_15px_rgba(52,211,153,0.15)]">
+                <div className="p-3 bg-slate-900/90 border border-emerald-500/40">
                   <div className="text-[10px] text-emerald-400">ANNUAL FUEL EXPENSE</div>
                   <div className="text-lg font-black text-emerald-400">₹{annualCostCr} Cr / yr</div>
                 </div>
@@ -667,7 +589,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                 SO HOW DO WE REDUCE IT?
               </h2>
               {subStep >= 1 && (
-                <div className="inline-block px-5 py-2 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-mono text-lg sm:text-2xl font-bold tracking-wider animate-fadeIn shadow-[0_0_25px_rgba(52,211,153,0.25)]">
+                <div className="inline-block px-5 py-2 bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 font-mono text-lg sm:text-2xl font-bold tracking-wider animate-fadeIn">
                   ⚡ GREEN MARITIME TECHNOLOGY.
                 </div>
               )}
@@ -737,7 +659,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 10: THE REVEAL */}
           {scene === 10 && (
             <div className="space-y-4 animate-fadeIn max-w-3xl">
-              <p className="text-sm sm:text-base font-mono text-[#00F2FF] tracking-wider uppercase">
+              <p className="text-sm sm:text-base font-mono text-[#22D3EE] tracking-wider uppercase">
                 THE CORE ARCHITECTURAL BREAKTHROUGH
               </p>
               <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono text-white tracking-tight leading-tight">
@@ -745,11 +667,11 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               </h2>
               {subStep >= 1 && (
                 <div className="flex items-center justify-center gap-3 pt-2 animate-fadeIn">
-                  <div className="w-8 h-8 border border-[#00F2FF] rotate-45 flex items-center justify-center">
-                    <div className="w-3.5 h-3.5 bg-[#00F2FF] -rotate-45" />
+                  <div className="w-8 h-8 border border-[#22D3EE] rotate-45 flex items-center justify-center">
+                    <div className="w-3.5 h-3.5 bg-[#22D3EE] -rotate-45" />
                   </div>
                   <span className="text-2xl sm:text-3xl font-black font-mono text-white">
-                    THAT IS <span className="text-[#00F2FF]">SHIPLOOP</span>.
+                    THAT IS <span className="text-[#22D3EE]">SHIPLOOP</span>.
                   </span>
                 </div>
               )}
@@ -759,7 +681,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 11: THE SHIPLOOP LOOP */}
           {scene === 11 && (
             <div className="space-y-2 animate-fadeIn max-w-4xl">
-              <div className="text-[11px] font-mono tracking-[0.3em] text-[#00F2FF] uppercase">
+              <div className="text-[11px] font-mono tracking-[0.3em] text-[#22D3EE] uppercase">
                 THE CONTINUOUS CYBERNETIC FINANCING ARCHITECTURE
               </div>
               <h2 className="text-xl sm:text-3xl font-black font-mono text-white">
@@ -774,12 +696,12 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
           {/* SCENE 12: THE FINAL OPENING STATEMENT */}
           {scene === 12 && (
             <div className="space-y-4 animate-fadeIn max-w-3xl">
-              <div className="text-xs font-mono tracking-[0.3em] text-[#00F2FF] uppercase">
+              <div className="text-xs font-mono tracking-[0.3em] text-[#22D3EE] uppercase">
                 SHIPLOOP THESIS
               </div>
               <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black font-mono text-white tracking-tight leading-tight">
                 DON'T FINANCE THE PROMISE.<br />
-                <span className="text-[#00F2FF]">FINANCE THE SAVING.</span>
+                <span className="text-[#22D3EE]">FINANCE THE SAVING.</span>
               </h2>
               <p className="text-sm sm:text-base text-slate-300 font-sans max-w-2xl mx-auto font-light">
                 A proposed savings-linked financing architecture for maritime energy-efficiency retrofits in India and global trade lanes.
@@ -797,24 +719,24 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             <svg 
               viewBox="0 0 820 230" 
               overflow="visible"
-              className="w-full h-auto overflow-visible filter drop-shadow-[0_10px_30px_rgba(0,242,255,0.2)]"
+              className="w-full h-auto overflow-visible filter drop-shadow-[0_10px_30px_rgba(34,211,238,0.2)]"
             >
               <defs>
                 <linearGradient id="vesselHull" x1="0" y1="0" x2="0" y2="1">
                   <stop offset="0%" stopColor="#1e293b" />
                   <stop offset="50%" stopColor="#0f172a" />
-                  <stop offset="100%" stopColor="#020617" />
+                  <stop offset="100%" stopColor="#060E1B" />
                 </linearGradient>
 
                 <linearGradient id="glowStream" x1="0" y1="0" x2="1" y2="0">
-                  <stop offset="0%" stopColor="#00F2FF" stopOpacity="0.1" />
-                  <stop offset="50%" stopColor="#00F2FF" stopOpacity="0.9" />
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.1" />
+                  <stop offset="50%" stopColor="#22D3EE" stopOpacity="0.9" />
                   <stop offset="100%" stopColor="#34d399" stopOpacity="0.2" />
                 </linearGradient>
 
                 <linearGradient id="wakeFlow" x1="1" y1="0" x2="0" y2="0">
-                  <stop offset="0%" stopColor="#00F2FF" stopOpacity="0.6" />
-                  <stop offset="100%" stopColor="#00F2FF" stopOpacity="0" />
+                  <stop offset="0%" stopColor="#22D3EE" stopOpacity="0.6" />
+                  <stop offset="100%" stopColor="#22D3EE" stopOpacity="0" />
                 </linearGradient>
               </defs>
 
@@ -840,7 +762,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                 rotors={scene >= 7}
                 rotorsSpinning={scene >= 7}
                 smoke={scene >= 7 ? 0.15 : 0.85}
-                accent={scene >= 7 ? '#34D399' : '#00F2FF'}
+                accent={scene >= 7 ? '#34D399' : '#22D3EE'}
                 showReflection={false}
               />
 
@@ -855,7 +777,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                     strokeDasharray="4 4"
                     className="animate-[dash_4s_linear_infinite]"
                   />
-                  <circle cx="160" cy="80" r="4" fill="#FFB347" className="animate-ping" />
+                  <circle cx="160" cy="80" r="4" fill="#FFB347" className="" />
                 </>
               )}
 
@@ -885,7 +807,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
             {scene >= 2 && scene <= 6 && (
               <div className="absolute inset-0 pointer-events-none">
                 {/* Speed indicator at bow */}
-                <div className="absolute top-[18%] right-[5%] bg-black/80 border border-[#00F2FF]/60 px-2 py-1 text-[10px] font-mono text-[#00F2FF] backdrop-blur-md">
+                <div className="absolute top-[18%] right-[5%] bg-black/80 border border-[#22D3EE]/60 px-2 py-1 text-[10px] font-mono text-[#22D3EE] backdrop-blur-md">
                   SPEED: <span className="font-bold text-white">{speedJitter} kn</span>
                 </div>
 
@@ -901,7 +823,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
 
                 {/* Total Burn counter in Scene 3+ */}
                 {scene >= 3 && (
-                  <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-[#FFB347] px-4 py-1.5 text-xs font-mono text-white flex items-center gap-2 shadow-[0_0_20px_rgba(255,179,71,0.3)]">
+                  <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 bg-slate-900/95 border border-[#FFB347] px-4 py-1.5 text-xs font-mono text-white flex items-center gap-2">
                     <span className="text-[#FFB347] font-bold">FUEL CONSUMED:</span>
                     <span className="text-base font-black text-white">{fuelBurnTicker.toFixed(2)} tonnes</span>
                   </div>
@@ -935,7 +857,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               <button
                 id="btn-intro-explore-final"
                 onClick={handleComplete}
-                className="flex items-center gap-2 px-8 py-4 bg-[#00F2FF] text-black font-mono font-black text-sm tracking-[0.2em] uppercase hover:bg-white transition-all shadow-[0_0_30px_rgba(0,242,255,0.5)] cursor-pointer"
+                className="flex items-center gap-2 px-8 py-4 bg-[#22D3EE] text-black font-mono font-black text-sm tracking-[0.2em] uppercase hover:bg-white transition-all cursor-pointer"
               >
                 <span>EXPLORE THE MODEL</span>
                 <ArrowRight className="w-4 h-4" />
@@ -944,9 +866,9 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               <button
                 id="btn-intro-simulator-final"
                 onClick={onGoToSimulator}
-                className="flex items-center gap-2 px-6 py-4 bg-white/5 hover:bg-white/15 text-white font-mono font-bold text-xs tracking-wider uppercase border border-white/20 hover:border-[#00F2FF] transition-all cursor-pointer"
+                className="flex items-center gap-2 px-6 py-4 bg-white/5 hover:bg-white/15 text-white font-mono font-bold text-xs tracking-wider uppercase border border-white/20 hover:border-[#22D3EE] transition-all cursor-pointer"
               >
-                <Sliders className="w-4 h-4 text-[#00F2FF]" />
+                <Sliders className="w-4 h-4 text-[#22D3EE]" />
                 <span>RUN SIMULATOR</span>
               </button>
 
@@ -966,7 +888,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
       </div>
 
       {/* BOTTOM PRESENTER HUD & NAVIGATION CONTROLS */}
-      <div className="relative z-20 w-full bg-[#020617]/95 border-t border-white/10 backdrop-blur-lg py-3 px-4 sm:px-8">
+      <div className="relative z-20 w-full bg-[#060E1B]/95 border-t border-white/10 backdrop-blur-lg py-3 px-4 sm:px-8">
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
           
           {/* Live Vessel Telemetry Status Strip */}
@@ -976,7 +898,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               <span className="text-white font-bold">VESSEL 01</span>
             </div>
             <span className="text-slate-600">|</span>
-            <div>SPEED: <span className="text-[#00F2FF]">{speedJitter} kn</span></div>
+            <div>SPEED: <span className="text-[#22D3EE]">{speedJitter} kn</span></div>
             <span className="text-slate-600">|</span>
             <div>DIST: <span className="text-white">2,460 nm</span></div>
             <span className="text-slate-600">|</span>
@@ -998,7 +920,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
                   }}
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'w-8 bg-[#00F2FF] shadow-[0_0_8px_rgba(0,242,255,0.8)]'
+                      ? 'w-8 bg-[#22D3EE]'
                       : isPast
                       ? 'w-3 bg-cyan-700/60 hover:bg-cyan-500'
                       : 'w-2 bg-slate-800 hover:bg-slate-600'
@@ -1025,7 +947,7 @@ export const CinematicIntro: React.FC<CinematicIntroProps> = ({
               className="flex items-center gap-1.5 px-3 py-1.5 bg-white/10 hover:bg-white/20 text-white text-xs font-mono font-bold rounded-sm border border-white/20"
               title={isPlaying ? 'Pause Auto-Advance (Space)' : 'Resume Auto-Advance (Space)'}
             >
-              {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#00F2FF]" /> : <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />}
+              {isPlaying ? <Pause className="w-3.5 h-3.5 text-[#22D3EE]" /> : <Play className="w-3.5 h-3.5 text-emerald-400 fill-emerald-400" />}
               <span>{isPlaying ? 'PAUSE' : 'RESUME'}</span>
             </button>
 

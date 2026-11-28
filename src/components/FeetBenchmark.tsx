@@ -107,7 +107,7 @@ export const FeetBenchmark: React.FC<FeetBenchmarkProps> = ({
                   onClick={() => setPresentationStep(idx)}
                   className={`px-2 py-0.5 rounded text-[9px] font-mono transition-all ${
                     presentationStep === idx
-                      ? 'bg-emerald-500 text-slate-950 font-bold shadow-[0_0_8px_rgba(16,185,129,0.5)]'
+                      ? 'bg-emerald-500 text-slate-950 font-bold'
                       : presentationStep > idx
                       ? 'bg-white/10 text-white/70'
                       : 'text-white/40 hover:text-white'
@@ -295,7 +295,7 @@ export const FeetBenchmark: React.FC<FeetBenchmarkProps> = ({
         </div>
 
         <h2 className="text-3xl sm:text-5xl font-black font-mono tracking-tight text-white uppercase">
-          THE MODEL ALREADY EXISTS.
+          The model already exists.
         </h2>
         <p className="mt-3 text-base sm:text-lg text-slate-300 font-mono max-w-3xl leading-relaxed">
           FEET demonstrates that future fuel savings can be used to finance today's maritime retrofit.
@@ -303,7 +303,7 @@ export const FeetBenchmark: React.FC<FeetBenchmarkProps> = ({
 
         {/* Transition callout */}
         <div className="mt-4 p-3 rounded-lg bg-slate-900/80 border border-cyan-500/30 inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-cyan-300 font-semibold">
-          <Sparkles className="w-4 h-4 text-[#00F2FF]" />
+          <Sparkles className="w-4 h-4 text-[#22D3EE]" />
           <span>SO WHAT DOES SHIPLOOP ADD?</span>
           <span className="text-white/50 text-xs font-normal ml-1">
             (An India-focused deployment layer, live underwriting engine, and banking workflow)

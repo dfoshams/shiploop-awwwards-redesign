@@ -78,13 +78,13 @@ export const FeetPerformanceEvidence: React.FC = () => {
 
               {/* Mean Point Indicator (7.2% / 12% = 60.0% left) */}
               <div 
-                className="absolute w-1 h-7 bg-white rounded shadow-[0_0_10px_#00F2FF] z-10"
+                className="absolute w-1 h-7 bg-white rounded z-10"
                 style={{ left: '60.0%' }}
               />
 
               {/* Target callout diamond */}
               <div 
-                className="absolute -top-2 w-3 h-3 bg-emerald-400 rotate-45 shadow-[0_0_10px_rgba(16,185,129,0.8)] z-20"
+                className="absolute -top-2 w-3 h-3 bg-emerald-400 rotate-45 z-20"
                 style={{ left: 'calc(60.0% - 4px)' }}
               />
             </div>
@@ -96,7 +96,7 @@ export const FeetPerformanceEvidence: React.FC = () => {
                 <span className="text-white/60">Uncertainty Range (6.2% — 8.2%)</span>
               </div>
               <div className="flex items-center gap-1.5">
-                <div className="w-2 h-2 rounded-full bg-white shadow-[0_0_6px_#ffffff]" />
+                <div className="w-2 h-2 rounded-full bg-white" />
                 <span className="text-white font-bold">Mean: 7.2%</span>
               </div>
             </div>
@@ -161,7 +161,7 @@ export const FeetPerformanceEvidence: React.FC = () => {
             <div className="w-full h-8 bg-slate-800 rounded-md overflow-hidden border border-white/10 relative flex items-center">
               {/* Active fraction (<0.5%) */}
               <div 
-                className="h-full bg-cyan-400 relative z-10 flex items-center justify-center shadow-[0_0_12px_rgba(0,242,255,0.8)]"
+                className="h-full bg-cyan-400 relative z-10 flex items-center justify-center"
                 style={{ width: '4%' }} // visually bumped slightly for visibility, labeled clearly
               />
               

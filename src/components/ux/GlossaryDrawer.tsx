@@ -59,6 +59,7 @@ export const GlossaryDrawer: React.FC = () => {
           />,
           <motion.aside
             key="gloss-panel"
+            id="glossary-dialog"
             role="dialog"
             aria-modal="true"
             aria-label="Glossary of terms"
@@ -71,7 +72,7 @@ export const GlossaryDrawer: React.FC = () => {
             <div className="p-5 border-b border-white/10">
               <div className="flex items-center justify-between mb-1">
                 <div className="flex items-center gap-2 text-white">
-                  <BookOpen className="w-5 h-5 text-[#00F2FF]" />
+                  <BookOpen className="w-5 h-5 text-[#22D3EE]" />
                   <h2 className="text-lg font-semibold font-sans">Glossary</h2>
                 </div>
                 <button onClick={closeGlossary} aria-label="Close glossary" className="p-2 rounded-lg hover:bg-white/10 text-white/70">
@@ -88,7 +89,7 @@ export const GlossaryDrawer: React.FC = () => {
                   value={q}
                   onChange={e => setQ(e.target.value)}
                   placeholder="Search e.g. DSCR, charter, CII…"
-                  className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#00F2FF]/60 font-sans"
+                  className="w-full pl-9 pr-3 py-2.5 rounded-lg bg-white/5 border border-white/10 text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#22D3EE]/60 font-sans"
                 />
               </div>
               <div className="flex flex-wrap gap-1.5 mt-3">
@@ -131,7 +132,7 @@ export const GlossaryDrawer: React.FC = () => {
                   <p className="mt-1.5 text-[14px] leading-relaxed text-slate-300 font-sans">{g.plain}</p>
                   {g.example && (
                     <p className="mt-2 text-[13px] leading-relaxed text-slate-400 font-sans">
-                      <span className="text-[#00F2FF] font-medium">Example: </span>{g.example}
+                      <span className="text-[#22D3EE] font-medium">Example: </span>{g.example}
                     </p>
                   )}
                 </motion.div>

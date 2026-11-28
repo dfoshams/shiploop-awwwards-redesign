@@ -204,27 +204,27 @@ export const PresentationStage: React.FC<PresentationStageProps> = ({ onOpenSour
           nextScene();
         }
       }}
-      className="fixed inset-0 w-screen h-[100dvh] overflow-hidden select-none bg-[#020617] text-[#E2E8F0] font-sans z-50 flex flex-col justify-between"
+      className="fixed inset-0 w-screen h-[100dvh] overflow-hidden select-none bg-[#060E1B] text-[#E2E8F0] font-sans z-50 flex flex-col justify-between"
     >
       {/* Background Matrix Grid */}
       <div className="absolute inset-0 tech-grid-bg opacity-30 pointer-events-none" />
-      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#020617]/50 to-[#020617] pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-b from-transparent via-[#060E1B]/50 to-[#060E1B] pointer-events-none" />
 
       {/* Top Discreet HUD Bar */}
       <header 
         onClick={(e) => e.stopPropagation()} // Stop advance when clicking top HUD
-        className="relative z-30 w-full px-6 py-3 border-b border-white/10 bg-[#020617]/90 backdrop-blur-md flex items-center justify-between font-mono text-xs"
+        className="relative z-30 w-full px-6 py-3 border-b border-white/10 bg-[#060E1B]/90 backdrop-blur-md flex items-center justify-between font-mono text-xs"
       >
         {/* Brand & Stage Tag */}
         <div className="flex items-center gap-3">
-          <div className="w-6 h-6 border border-[#00F2FF] rotate-45 flex items-center justify-center">
-            <div className="w-2 h-2 bg-[#00F2FF]" />
+          <div className="w-6 h-6 border border-[#22D3EE] rotate-45 flex items-center justify-center">
+            <div className="w-2 h-2 bg-[#22D3EE]" />
           </div>
           <div className="flex items-center gap-2">
             <span className="font-bold tracking-widest text-white text-sm">
-              SHIP<span className="text-[#00F2FF]">LOOP</span>
+              SHIP<span className="text-[#22D3EE]">LOOP</span>
             </span>
-            <span className="hidden sm:inline-block px-1.5 py-0.5 bg-[#00F2FF]/10 text-[#00F2FF] text-[9px] font-bold border border-[#00F2FF]/40 uppercase tracking-widest">
+            <span className="hidden sm:inline-block px-1.5 py-0.5 bg-[#22D3EE]/10 text-[#22D3EE] text-[9px] font-bold border border-[#22D3EE]/40 uppercase tracking-widest">
               STAGE
             </span>
           </div>
@@ -232,7 +232,7 @@ export const PresentationStage: React.FC<PresentationStageProps> = ({ onOpenSour
 
         {/* Center: Current Chapter & Scene Tag */}
         <div className="hidden md:flex items-center gap-2 text-white/60">
-          <span className="text-[#00F2FF] font-bold uppercase">
+          <span className="text-[#22D3EE] font-bold uppercase">
             CH {currentScene.chapterNumber}
           </span>
           <span className="text-white/30">•</span>
@@ -251,16 +251,16 @@ export const PresentationStage: React.FC<PresentationStageProps> = ({ onOpenSour
 
           <button
             onClick={() => onOpenSources?.()}
-            className="hidden sm:flex items-center gap-1.5 px-2 py-1 bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#00F2FF] border border-white/20 text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer"
+            className="hidden sm:flex items-center gap-1.5 px-2 py-1 bg-white/5 hover:bg-white/10 text-white/80 hover:text-[#22D3EE] border border-white/20 text-[10px] font-bold tracking-wider uppercase transition-all cursor-pointer"
             title="Open Evidence & Sources Drawer"
           >
-            <BookOpen className="w-3 h-3 text-[#00F2FF]" />
+            <BookOpen className="w-3 h-3 text-[#22D3EE]" />
             <span>SOURCES</span>
           </button>
 
           <button
             onClick={toggleFullscreen}
-            className="p-1.5 text-white/60 hover:text-[#00F2FF] transition-colors"
+            className="p-1.5 text-white/60 hover:text-[#22D3EE] transition-colors"
             title="Toggle Fullscreen (F)"
           >
             {isFullscreen ? <Minimize className="w-3.5 h-3.5" /> : <Maximize className="w-3.5 h-3.5" />}
@@ -271,7 +271,7 @@ export const PresentationStage: React.FC<PresentationStageProps> = ({ onOpenSour
             className="flex items-center gap-1.5 px-2.5 py-1 bg-white/5 hover:bg-white/10 text-white/80 hover:text-white border border-white/20 text-[10px] font-bold tracking-wider uppercase transition-all"
             title="Switch to Exploration Mode (Esc)"
           >
-            <Compass className="w-3 h-3 text-[#00F2FF]" />
+            <Compass className="w-3 h-3 text-[#22D3EE]" />
             <span className="hidden sm:inline">EXPLORATION</span>
           </button>
         </div>

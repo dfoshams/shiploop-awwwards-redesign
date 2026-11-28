@@ -72,25 +72,25 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative overflow-hidden'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative overflow-hidden'
       }`}
     >
       
       {/* Subtle Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#00F2FF]/5 rounded-full blur-[140px] pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#22D3EE]/5 rounded-full blur-[140px] pointer-events-none" />
 
       <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
         
         {/* Section Header */}
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
-            <TrendingUp className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
+            <TrendingUp className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>10 · MACRO SCALE & PORTFOLIO SECURITIZATION</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            ONE SHIP IS A PILOT.{' '}
-            <span className="text-[#00F2FF] underline decoration-[#00F2FF]/40">
-              A FLEET IS AN ASSET CLASS.
+            One ship is a pilot.{' '}
+            <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">
+              A fleet is an asset class.
             </span>
           </h2>
           <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
@@ -112,8 +112,8 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
                 onClick={() => setFleetCount(m.count)}
                 className={`px-3.5 py-2 text-xs font-mono transition-all uppercase tracking-wider ${
                   isSelected
-                    ? 'bg-[#00F2FF] text-[#020617] font-black shadow-[0_0_15px_rgba(0,242,255,0.4)]'
-                    : 'bg-[#020617] text-white/80 hover:bg-white/10 border border-white/10'
+                    ? 'bg-[#22D3EE] text-[#060E1B] font-black'
+                    : 'bg-[#060E1B] text-white/80 hover:bg-white/10 border border-white/10'
                 }`}
               >
                 {m.count} {m.count === 1 ? 'Vessel' : 'Vessels'} ({m.label})
@@ -126,7 +126,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
         <div className="p-8 bg-white/[0.02] border border-white/10 shadow-2xl mb-12 space-y-6 tech-corner-accent">
           <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
             <div>
-              <span className="text-xs font-mono text-[#00F2FF] font-bold uppercase tracking-wider">
+              <span className="text-xs font-mono text-[#22D3EE] font-bold uppercase tracking-wider">
                 FLEET DEPLOYMENT VOLUME
               </span>
               <div className="text-3xl sm:text-4xl font-mono font-black text-white mt-0.5">
@@ -149,7 +149,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
             step="1"
             value={fleetCount}
             onChange={(e) => setFleetCount(Number(e.target.value))}
-            className="w-full h-2 bg-white/10 appearance-none cursor-pointer accent-[#00F2FF]"
+            className="w-full h-2 bg-white/10 appearance-none cursor-pointer accent-[#22D3EE]"
           />
 
           <div className="flex justify-between text-xs font-mono text-white/40">
@@ -170,7 +170,7 @@ export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider">TOTAL RETROFIT CAPITAL</span>
                 <SourceButton evidenceId="FIN-001" />
               </div>
-              <DollarSign className="w-4 h-4 text-[#00F2FF]" />
+              <DollarSign className="w-4 h-4 text-[#22D3EE]" />
             </div>
             <div className="text-3xl font-mono font-black text-white">
               ₹<AnimatedNumber value={totalCapexINRCr} format={(n) => n.toLocaleString()} />{' '}

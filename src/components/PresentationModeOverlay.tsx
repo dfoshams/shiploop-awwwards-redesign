@@ -43,11 +43,11 @@ export const PresentationModeOverlay: React.FC<PresentationModeOverlayProps> = (
   const nextSection = currentIndex < sections.length - 1 ? sections[currentIndex + 1] : null;
 
   return (
-    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 p-2 bg-[#020617] border border-[#00F2FF]/40 backdrop-blur-xl shadow-[0_0_40px_rgba(0,242,255,0.3)] animate-fadeIn tech-corner-accent">
+    <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 flex items-center gap-3 p-2 bg-[#060E1B] border border-[#22D3EE]/40 backdrop-blur-xl animate-fadeIn tech-corner-accent">
       
       {/* HUD Label */}
-      <div className="hidden sm:flex items-center gap-2 pl-3 pr-2 font-mono text-xs text-[#00F2FF] font-black border-r border-white/10 uppercase tracking-wider">
-        <Sparkles className="w-3.5 h-3.5 text-[#00F2FF]" />
+      <div className="hidden sm:flex items-center gap-2 pl-3 pr-2 font-mono text-xs text-[#22D3EE] font-black border-r border-white/10 uppercase tracking-wider">
+        <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" />
         <span>STAGE CONTROLLER</span>
       </div>
 
@@ -71,7 +71,7 @@ export const PresentationModeOverlay: React.FC<PresentationModeOverlayProps> = (
               onClick={() => onNavigate(sec.id)}
               className={`px-2.5 py-1.5 text-xs font-mono font-bold transition-all uppercase ${
                 isActive
-                  ? 'bg-[#00F2FF] text-[#020617] font-black shadow-[0_0_12px_rgba(0,242,255,0.4)]'
+                  ? 'bg-[#22D3EE] text-[#060E1B] font-black'
                   : 'text-white/60 hover:text-white hover:bg-white/10'
               }`}
             >

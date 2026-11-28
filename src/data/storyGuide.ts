@@ -29,7 +29,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'Ships burn huge amounts of fuel. Cleaner technology exists, but owners struggle to pay for it upfront.',
     doThis: 'Watch the short animated film, or skip straight to the story.',
     terms: [],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'how-it-works',
@@ -40,7 +40,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'Once you understand this loop, every other chapter is just detail on one step of it.',
     doThis: 'Scroll slowly — each step of the loop lights up as you go.',
     terms: ['retrofit', 'verification', 'pay-as-you-save'],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'problem',
@@ -62,7 +62,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'The owner no longer has to risk their own cash — the upgrade pays for itself out of money that would otherwise be spent on fuel.',
     doThis: 'Follow the three boxes left to right: fuel not burned → cash saved → loan repaid.',
     terms: ['spv', 'amortization', 'bunker'],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'engine',
@@ -73,7 +73,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'Each stage has a clear owner (bank, shipyard, ship, verifier, smart contract, owner) so nobody has to trust a promise.',
     doThis: 'Press “Play cash flow loop” to animate money moving through all six stages.',
     terms: ['escrow', 'telemetry', 'senior-debt', 'trl'],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'simulator',
@@ -161,7 +161,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'A system only works if every participant gains. This map shows each one’s role and reward.',
     doThis: 'Click any partner to see what they do, what they get, and why they would sign up.',
     terms: ['oem', 'saas'],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'scale',
@@ -172,7 +172,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'Big investors buy large, steady pools of repayments. A fleet turns small loans into a green bond market.',
     doThis: 'Pick a fleet size (1 → 1,000 ships) and watch capital, savings and CO₂ avoided grow.',
     terms: ['securitization', 'green-bond', 'co2e'],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'aha-cta',
@@ -183,7 +183,7 @@ export const CHAPTERS: Chapter[] = [
     why: 'This is the single sentence to remember.',
     doThis: 'Run another simulation, revisit the engine, or open the sources.',
     terms: [],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
   {
     id: 'scan-qr',
@@ -194,7 +194,7 @@ export const CHAPTERS: Chapter[] = [
     why: '',
     doThis: '',
     terms: [],
-    accent: '#00F2FF',
+    accent: '#22D3EE',
   },
 ];
 

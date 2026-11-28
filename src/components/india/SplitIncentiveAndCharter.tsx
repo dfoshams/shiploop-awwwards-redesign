@@ -32,13 +32,13 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
   };
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* Header */}
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
-            <Scale className="w-3 h-3 text-[#00F2FF]" />
+          <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest flex items-center gap-1.5">
+            <Scale className="w-3 h-3 text-[#22D3EE]" />
             <span>CONTRACTUAL ARCHITECTURE & MARITIME INCENTIVES</span>
           </span>
           <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
@@ -52,7 +52,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
             onClick={() => handleToggle('VOYAGE')}
             className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs uppercase font-bold transition-all cursor-pointer text-center ${
               charterMode === 'VOYAGE'
-                ? 'bg-[#00F2FF] text-black shadow-[0_0_12px_rgba(0,242,255,0.4)]'
+                ? 'bg-[#22D3EE] text-black'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -62,7 +62,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
             onClick={() => handleToggle('TIME_CHARTER')}
             className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs uppercase font-bold transition-all cursor-pointer text-center ${
               charterMode === 'TIME_CHARTER'
-                ? 'bg-emerald-400 text-black shadow-[0_0_12px_rgba(52,211,153,0.4)]'
+                ? 'bg-emerald-400 text-black'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -72,7 +72,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
             onClick={() => handleToggle('BAREBOAT')}
             className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs uppercase font-bold transition-all cursor-pointer text-center ${
               charterMode === 'BAREBOAT'
-                ? 'bg-[#FFB347] text-black shadow-[0_0_12px_rgba(255,179,71,0.4)]'
+                ? 'bg-[#FFB347] text-black'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -82,7 +82,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
             onClick={() => handleToggle('COA')}
             className={`px-2.5 sm:px-3 py-1.5 text-[11px] sm:text-xs uppercase font-bold transition-all cursor-pointer text-center ${
               charterMode === 'COA'
-                ? 'bg-sky-400 text-black shadow-[0_0_12px_rgba(56,189,248,0.4)]'
+                ? 'bg-sky-400 text-black'
                 : 'text-white/60 hover:text-white'
             }`}
           >
@@ -142,8 +142,8 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
       </div>
 
       {/* Central Breakthrough Banner */}
-      <div className="p-4 bg-[#00F2FF]/10 border border-[#00F2FF]/40 text-center space-y-1">
-        <div className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+      <div className="p-4 bg-[#22D3EE]/10 border border-[#22D3EE]/40 text-center space-y-1">
+        <div className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
           THE COORDINATION BREAKTHROUGH
         </div>
         <div className="text-base sm:text-lg font-black text-white tracking-wide uppercase">
@@ -166,7 +166,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
             </span>
             <EvidenceMarker type="PROPOSED" label="PROPOSED CONTRACT STRUCTURE" />
           </div>
-          <span className="text-[10px] text-[#00F2FF] font-bold">
+          <span className="text-[10px] text-[#22D3EE] font-bold">
             {
               charterMode === 'VOYAGE' ? 'DIRECT OWNER FUEL SAVINGS' :
               charterMode === 'TIME_CHARTER' ? 'GAIN-SHARE RIDER CLAUSE' :
@@ -180,25 +180,25 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
         {charterMode === 'VOYAGE' && (
           <div className="space-y-4">
             <p className="text-xs text-white/70 leading-relaxed font-normal">
-              In a <span className="text-[#00F2FF] font-bold">Voyage Charter</span>, the <span className="text-purple-400 font-bold">Shipowner</span> purchases fuel directly. Fuel savings directly reduce owner operating expenditures, creating an uncomplicated, direct repayment stream.
+              In a <span className="text-[#22D3EE] font-bold">Voyage Charter</span>, the <span className="text-purple-400 font-bold">Shipowner</span> purchases fuel directly. Fuel savings directly reduce owner operating expenditures, creating an uncomplicated, direct repayment stream.
             </p>
 
-            <div className="p-4 bg-[#020617] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+            <div className="p-4 bg-[#060E1B] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
               <div className="p-3 bg-purple-950/30 border border-purple-500/40 rounded-sm w-full md:w-1/4">
                 <span className="text-xs font-bold text-white block uppercase">SHIPOWNER</span>
                 <span className="text-[10px] text-purple-300">Bears direct fuel cost</span>
               </div>
-              <ArrowRight className="w-5 h-5 text-[#00F2FF] hidden md:block" />
+              <ArrowRight className="w-5 h-5 text-[#22D3EE] hidden md:block" />
               <div className="p-3 bg-emerald-950/30 border border-emerald-500/40 rounded-sm w-full md:w-1/4">
                 <span className="text-xs font-bold text-white block uppercase">FUEL SAVINGS</span>
                 <span className="text-[10px] text-emerald-300">Directly benefits owner P&L</span>
               </div>
-              <ArrowRight className="w-5 h-5 text-[#00F2FF] hidden md:block" />
-              <div className="p-3 bg-[#00F2FF]/15 border border-[#00F2FF]/50 rounded-sm w-full md:w-1/4">
-                <span className="text-xs font-bold text-[#00F2FF] block uppercase">ESCROW REPAYMENT</span>
+              <ArrowRight className="w-5 h-5 text-[#22D3EE] hidden md:block" />
+              <div className="p-3 bg-[#22D3EE]/15 border border-[#22D3EE]/50 rounded-sm w-full md:w-1/4">
+                <span className="text-xs font-bold text-[#22D3EE] block uppercase">ESCROW REPAYMENT</span>
                 <span className="text-[10px] text-white/70">Sweeps debt service</span>
               </div>
-              <ArrowRight className="w-5 h-5 text-[#00F2FF] hidden md:block" />
+              <ArrowRight className="w-5 h-5 text-[#22D3EE] hidden md:block" />
               <div className="p-3 bg-sky-950/30 border border-sky-500/40 rounded-sm w-full md:w-1/4">
                 <span className="text-xs font-bold text-white block uppercase">BANK AMORTIZED</span>
                 <span className="text-[10px] text-sky-300">Scheduled principal + interest</span>
@@ -214,27 +214,27 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
               In a <span className="text-emerald-400 font-bold">Time Charter</span>, the <span className="text-amber-400 font-bold">Charterer</span> pays fuel bills. SHIPLOOP introduces a standardized savings-sharing clause: charterer passes through an agreed fraction of fuel savings to service the retrofit debt, keeping the remainder as net operational gain.
             </p>
 
-            <div className="p-4 bg-[#020617] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+            <div className="p-4 bg-[#060E1B] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
               <div className="p-3 bg-amber-950/30 border border-amber-500/40 rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-bold text-white block uppercase">CHARTERER</span>
                 <span className="text-[10px] text-amber-300">Purchases bunker fuel</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#00F2FF] hidden md:block" />
+              <ArrowRight className="w-4 h-4 text-[#22D3EE] hidden md:block" />
               <div className="p-3 bg-emerald-950/30 border border-emerald-500/40 rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-bold text-white block uppercase">FUEL SAVINGS</span>
                 <span className="text-[10px] text-emerald-300">Lower bunker burn</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#00F2FF] hidden md:block" />
-              <div className="p-3 bg-amber-500/15 border-2 border-amber-400 rounded-sm w-full md:w-1/5 shadow-[0_0_15px_rgba(245,158,11,0.2)]">
+              <ArrowRight className="w-4 h-4 text-[#22D3EE] hidden md:block" />
+              <div className="p-3 bg-amber-500/15 border-2 border-amber-400 rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-black text-amber-300 block uppercase">GAIN-SHARE RIDER</span>
                 <span className="text-[9px] text-white/80">BIMCO Transition Standard</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#00F2FF] hidden md:block" />
-              <div className="p-3 bg-[#00F2FF]/15 border border-[#00F2FF]/50 rounded-sm w-full md:w-1/5">
-                <span className="text-xs font-bold text-[#00F2FF] block uppercase">SHIPLOOP REPAYMENT</span>
+              <ArrowRight className="w-4 h-4 text-[#22D3EE] hidden md:block" />
+              <div className="p-3 bg-[#22D3EE]/15 border border-[#22D3EE]/50 rounded-sm w-full md:w-1/5">
+                <span className="text-xs font-bold text-[#22D3EE] block uppercase">SHIPLOOP REPAYMENT</span>
                 <span className="text-[10px] text-white/70">Verified debt share</span>
               </div>
-              <ArrowRight className="w-4 h-4 text-[#00F2FF] hidden md:block" />
+              <ArrowRight className="w-4 h-4 text-[#22D3EE] hidden md:block" />
               <div className="p-3 bg-sky-950/30 border border-sky-500/40 rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-bold text-white block uppercase">BANK AMORTIZED</span>
                 <span className="text-[10px] text-sky-300">Zero default risk</span>
@@ -255,7 +255,7 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
               In a <span className="text-[#FFB347] font-bold">Bareboat Charter</span>, the <span className="text-[#FFB347] font-bold">Charterer</span> takes operational control and pays all vessel operating expenses, including bunker fuel. Default savings belong to the charterer. The SHIPLOOP <span className="text-white font-bold">Bareboat Green Retrofit Savings Rider</span> directs an agreed share of verified fuel savings to support retrofit debt service while preserving bareboat economics.
             </p>
 
-            <div className="p-4 bg-[#020617] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
+            <div className="p-4 bg-[#060E1B] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-3 text-center">
               <div className="p-3 bg-[#FFB347]/15 border border-[#FFB347]/40 rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-bold text-white block uppercase">CHARTERER (OPEX)</span>
                 <span className="text-[10px] text-[#FFB347]">Full operating control</span>
@@ -266,13 +266,13 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
                 <span className="text-[10px] text-emerald-300">Benefits charterer by default</span>
               </div>
               <ArrowRight className="w-4 h-4 text-[#FFB347] hidden md:block" />
-              <div className="p-3 bg-[#FFB347]/20 border-2 border-[#FFB347] rounded-sm w-full md:w-1/5 shadow-[0_0_15px_rgba(255,179,71,0.25)]">
+              <div className="p-3 bg-[#FFB347]/20 border-2 border-[#FFB347] rounded-sm w-full md:w-1/5">
                 <span className="text-xs font-black text-[#FFB347] block uppercase">BAREBOAT RIDER</span>
                 <span className="text-[9px] text-white/80">Contractual Savings Share</span>
               </div>
               <ArrowRight className="w-4 h-4 text-[#FFB347] hidden md:block" />
-              <div className="p-3 bg-[#00F2FF]/15 border border-[#00F2FF]/50 rounded-sm w-full md:w-1/5">
-                <span className="text-xs font-bold text-[#00F2FF] block uppercase">DEBT SERVICE POOL</span>
+              <div className="p-3 bg-[#22D3EE]/15 border border-[#22D3EE]/50 rounded-sm w-full md:w-1/5">
+                <span className="text-xs font-bold text-[#22D3EE] block uppercase">DEBT SERVICE POOL</span>
                 <span className="text-[10px] text-white/70">Agreed share swept</span>
               </div>
               <ArrowRight className="w-4 h-4 text-[#FFB347] hidden md:block" />
@@ -293,10 +293,10 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
         {charterMode === 'COA' && (
           <div className="space-y-4">
             <p className="text-xs text-white/70 leading-relaxed font-normal">
-              In a <span className="text-sky-400 font-bold">Contract of Affreightment (COA)</span>, the <span className="text-[#00F2FF] font-bold">Shipowner</span> commits to transport an agreed volume of cargo over multiple voyages across a defined multi-year period. The owner operates the vessel and pays voyage fuel. Verified fuel savings accrue directly to the owner under COA freight adjustment clauses, effortlessly funding debt service.
+              In a <span className="text-sky-400 font-bold">Contract of Affreightment (COA)</span>, the <span className="text-[#22D3EE] font-bold">Shipowner</span> commits to transport an agreed volume of cargo over multiple voyages across a defined multi-year period. The owner operates the vessel and pays voyage fuel. Verified fuel savings accrue directly to the owner under COA freight adjustment clauses, effortlessly funding debt service.
             </p>
 
-            <div className="p-4 bg-[#020617] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
+            <div className="p-4 bg-[#060E1B] border border-white/15 flex flex-col md:flex-row items-center justify-between gap-4 text-center">
               <div className="p-3 bg-sky-950/30 border border-sky-500/40 rounded-sm w-full md:w-1/4">
                 <span className="text-xs font-bold text-white block uppercase">OWNER (COA FLEET)</span>
                 <span className="text-[10px] text-sky-300">Operates volume voyages</span>
@@ -307,8 +307,8 @@ export const SplitIncentiveAndCharter: React.FC<SplitIncentiveAndCharterProps> =
                 <span className="text-[10px] text-emerald-300">Accrue to owner's ledger</span>
               </div>
               <ArrowRight className="w-5 h-5 text-sky-400 hidden md:block" />
-              <div className="p-3 bg-[#00F2FF]/15 border border-[#00F2FF]/50 rounded-sm w-full md:w-1/4">
-                <span className="text-xs font-bold text-[#00F2FF] block uppercase">DEBT SERVICE SWEEP</span>
+              <div className="p-3 bg-[#22D3EE]/15 border border-[#22D3EE]/50 rounded-sm w-full md:w-1/4">
+                <span className="text-xs font-bold text-[#22D3EE] block uppercase">DEBT SERVICE SWEEP</span>
                 <span className="text-[10px] text-white/70">Covers principal + interest</span>
               </div>
               <ArrowRight className="w-5 h-5 text-sky-400 hidden md:block" />

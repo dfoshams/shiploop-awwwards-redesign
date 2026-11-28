@@ -126,19 +126,19 @@ export const EcosystemAndBusiness: React.FC = () => {
   ];
 
   return (
-    <section id="ecosystem" className="py-24 bg-[#020617] border-t border-white/10 relative">
+    <section id="ecosystem" className="py-24 bg-[#060E1B] border-t border-white/10 relative">
       
       <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 space-y-20">
         
         {/* PART 1: THE ECOSYSTEM NETWORK */}
         <div>
           <div className="max-w-3xl mb-12">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-3 tracking-widest uppercase">
-              <Network className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-3 tracking-widest uppercase">
+              <Network className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>09A · MULTI-STAKEHOLDER TOPOLOGY</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight uppercase">
-              THE SHIPLOOP ECOSYSTEM MAP
+              The SHIPLOOP ecosystem map
             </h2>
             <p className="text-white/60 font-mono mt-2 text-sm tracking-wide">
               SHIPLOOP acts as the central orchestration and settlement hub aligning incentives across finance, engineering, and operations.
@@ -159,12 +159,12 @@ export const EcosystemAndBusiness: React.FC = () => {
                     onClick={() => setSelectedNodeId(node.id)}
                     className={`p-4 bg-white/[0.02] border transition-all duration-200 cursor-pointer text-left ${
                       isSelected
-                        ? `border-[#00F2FF] bg-[#00F2FF]/10 shadow-[0_0_15px_rgba(0,242,255,0.2)]`
+                        ? `border-[#22D3EE] bg-[#22D3EE]/10`
                         : 'border-white/10 hover:border-white/30 opacity-80 hover:opacity-100'
                     }`}
                   >
-                    <div className="p-2 w-fit bg-[#020617] border border-white/10 mb-3">
-                      <Icon className="w-5 h-5 text-[#00F2FF]" />
+                    <div className="p-2 w-fit bg-[#060E1B] border border-white/10 mb-3">
+                      <Icon className="w-5 h-5 text-[#22D3EE]" />
                     </div>
                     <div className="flex items-center justify-between">
                       <div className="text-xs font-mono font-bold text-white mb-0.5">{node.label}</div>
@@ -180,42 +180,42 @@ export const EcosystemAndBusiness: React.FC = () => {
               })}
 
               {/* Central SHIPLOOP Hub Card in the Grid */}
-              <div className="col-span-2 sm:col-span-3 p-4 bg-[#00F2FF]/10 border border-[#00F2FF]/40 text-center font-mono">
-                <span className="text-xs text-[#00F2FF] font-bold uppercase tracking-widest">
+              <div className="col-span-2 sm:col-span-3 p-4 bg-[#22D3EE]/10 border border-[#22D3EE]/40 text-center font-mono">
+                <span className="text-xs text-[#22D3EE] font-bold uppercase tracking-widest">
                   ★ CENTRAL ORCHESTRATION LAYER: SHIPLOOP PROTOCOL
                 </span>
               </div>
             </div>
 
             {/* Selected Node Details Panel (5 Cols) */}
-            <div className="lg:col-span-5 p-7 bg-white/[0.02] border border-[#00F2FF]/40 shadow-2xl space-y-4 tech-corner-accent">
+            <div className="lg:col-span-5 p-7 bg-white/[0.02] border border-[#22D3EE]/40 shadow-2xl space-y-4 tech-corner-accent">
               <div className="flex items-center justify-between pb-3 border-b border-white/10">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-[10px] font-mono text-[#00F2FF] uppercase font-bold tracking-wider">STAKEHOLDER DETAIL</span>
+                    <span className="text-[10px] font-mono text-[#22D3EE] uppercase font-bold tracking-wider">STAKEHOLDER DETAIL</span>
                     {activeNode.evidenceId && <SourceButton evidenceId={activeNode.evidenceId} />}
                   </div>
                   <h3 className="text-xl font-mono font-bold text-white mt-0.5 uppercase">{activeNode.label}</h3>
                 </div>
-                <div className="p-2.5 bg-[#020617] border border-[#00F2FF]/40">
-                  <activeNode.icon className="w-5 h-5 text-[#00F2FF]" />
+                <div className="p-2.5 bg-[#060E1B] border border-[#22D3EE]/40">
+                  <activeNode.icon className="w-5 h-5 text-[#22D3EE]" />
                 </div>
               </div>
 
               <div className="space-y-3 font-mono text-xs">
                 <div>
                   <span className="text-white/40 font-bold block mb-1 uppercase text-[10px] tracking-wider">CORE FUNCTION:</span>
-                  <p className="text-white/80 bg-[#020617] p-3 border border-white/10">{activeNode.role}</p>
+                  <p className="text-white/80 bg-[#060E1B] p-3 border border-white/10">{activeNode.role}</p>
                 </div>
 
                 <div>
                   <span className="text-emerald-400 font-bold block mb-1 uppercase text-[10px] tracking-wider">VALUE PROPOSITION:</span>
-                  <p className="text-white bg-[#020617] p-3 border border-emerald-500/40">{activeNode.valueProp}</p>
+                  <p className="text-white bg-[#060E1B] p-3 border border-emerald-500/40">{activeNode.valueProp}</p>
                 </div>
 
                 <div>
                   <span className="text-[#FFB347] font-bold block mb-1 uppercase text-[10px] tracking-wider">FINANCIAL INCENTIVE:</span>
-                  <p className="text-white/80 bg-[#020617] p-3 border border-[#FFB347]/40">{activeNode.incentive}</p>
+                  <p className="text-white/80 bg-[#060E1B] p-3 border border-[#FFB347]/40">{activeNode.incentive}</p>
                 </div>
               </div>
             </div>
@@ -231,7 +231,7 @@ export const EcosystemAndBusiness: React.FC = () => {
               <span>09B · UNIT ECONOMICS & PROTOCOL REVENUE</span>
             </div>
             <h2 className="text-3xl sm:text-5xl font-black text-white font-mono tracking-tight leading-tight uppercase">
-              MONETIZATION ARCHITECTURE
+              Monetization architecture
             </h2>
             <p className="text-white/60 font-mono mt-2 text-sm tracking-wide">
               A diversified fee structure combining capital origination, continuous verification take-rates, and SaaS telemetry subscriptions.
@@ -243,7 +243,7 @@ export const EcosystemAndBusiness: React.FC = () => {
               <div key={rev.name} className="p-6 bg-white/[0.02] border border-white/10 space-y-3 tech-corner-accent">
                 <div className="flex justify-between items-center">
                   <span className={`text-[10px] font-mono font-bold px-2 py-0.5 ${
-                    rev.status === 'PROPOSED' ? 'bg-[#00F2FF]/10 text-[#00F2FF] border border-[#00F2FF]/40' : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
+                    rev.status === 'PROPOSED' ? 'bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/40' : 'bg-emerald-950 text-emerald-300 border border-emerald-800'
                   }`}>
                     {rev.status}
                   </span>

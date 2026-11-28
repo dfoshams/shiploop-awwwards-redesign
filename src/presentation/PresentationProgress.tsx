@@ -9,7 +9,7 @@ export const PresentationProgress: React.FC = () => {
     <div className="flex items-center gap-3 font-mono text-xs select-none">
       {/* Numeric Indicator */}
       <div className="flex items-center gap-1 text-white/50 tracking-widest font-bold">
-        <span className="text-[#00F2FF] font-black text-sm">
+        <span className="text-[#22D3EE] font-black text-sm">
           {String(currentSceneIndex + 1).padStart(2, '0')}
         </span>
         <span className="text-white/30">/</span>
@@ -37,7 +37,7 @@ export const PresentationProgress: React.FC = () => {
               <span
                 className={`block rounded-full transition-all duration-300 ${
                   isCurrent
-                    ? 'w-4 h-1.5 bg-[#00F2FF] shadow-[0_0_8px_rgba(0,242,255,0.8)]'
+                    ? 'w-4 h-1.5 bg-[#22D3EE]'
                     : isPast
                     ? 'w-1.5 h-1.5 bg-white/40 group-hover:bg-white/70'
                     : 'w-1.5 h-1.5 bg-white/15 group-hover:bg-white/40'

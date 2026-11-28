@@ -48,7 +48,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
   return (
     <div 
       key={`feet-chart-${replayTrigger}`}
-      className={`w-full rounded-xl bg-[#020817]/95 border border-cyan-500/30 backdrop-blur-md relative overflow-hidden shadow-[0_0_40px_rgba(0,242,255,0.08)] font-sans select-none ${
+      className={`w-full rounded-xl bg-[#020817]/95 border border-cyan-500/30 backdrop-blur-md relative overflow-hidden font-sans select-none ${
         isPresentationMode ? 'p-2.5 sm:p-4 max-w-6xl mx-auto my-auto' : 'p-4 sm:p-7'
       }`}
     >
@@ -97,7 +97,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           transition={{ delay: anim.source.delay, duration: anim.source.duration }}
           className="shrink-0 self-start mt-1 sm:mt-0 flex items-center gap-2"
         >
-          <div className="px-2.5 py-1 rounded bg-[#031d24]/90 border border-teal-400/50 shadow-[0_0_12px_rgba(20,184,166,0.25)] text-right">
+          <div className="px-2.5 py-1 rounded bg-[#031d24]/90 border border-teal-400/50 text-right">
             <div className="text-[8px] sm:text-[9px] font-mono font-bold text-teal-300 tracking-wider uppercase flex items-center justify-end gap-1">
               <span className="w-1.5 h-1.5 rounded-full bg-teal-400 animate-pulse" />
               REAL-WORLD REFERENCE
@@ -126,7 +126,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           isPresentationMode ? 'py-1 mb-1.5' : 'py-1.5 mb-2'
         }`}>
           <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-cyan-400/80 to-transparent" />
-          <span className="text-cyan-200 font-mono font-bold uppercase tracking-widest text-[10px] sm:text-xs drop-shadow-[0_0_8px_rgba(0,242,255,0.3)]">
+          <span className="text-cyan-200 font-mono font-bold uppercase tracking-widest text-[10px] sm:text-xs">
             Capital contributors
           </span>
         </div>
@@ -243,7 +243,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           }`}>
             Blended financing balances risk while keeping financing costs competitive
           </div>
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-cyan-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shadow-[0_0_12px_rgba(0,242,255,0.6)] shrink-0 border border-cyan-300">
+          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-cyan-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shrink-0 border border-cyan-300">
             1
           </div>
           <div className="flex flex-col items-center">
@@ -262,7 +262,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
               isPresentationMode ? 'h-3.5 sm:h-5' : 'h-5 sm:h-6'
             }`} />
           </div>
-          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-indigo-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shadow-[0_0_12px_rgba(129,140,248,0.5)] shrink-0 border border-indigo-300">
+          <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-indigo-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shrink-0 border border-indigo-300">
             4
           </div>
           <div className={`font-mono text-slate-300 leading-tight max-w-[210px] ${
@@ -331,7 +331,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
             transition={{ delay: anim.arrows.delay, duration: anim.arrows.duration }}
             className="absolute -left-2.5 top-1/2 -translate-y-1/2 hidden md:flex items-center gap-0.5 z-20"
           >
-            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shadow-[0_0_12px_rgba(56,189,248,0.7)] border border-sky-300">
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-sky-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center border border-sky-300">
               2
             </div>
             <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-sky-400" />
@@ -345,7 +345,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
             className="absolute -right-2.5 top-1/2 -translate-y-1/2 hidden md:flex items-center gap-0.5 z-20"
           >
             <ArrowLeft className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-400" />
-            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center shadow-[0_0_12px_rgba(52,211,153,0.7)] border border-emerald-300">
+            <div className="w-5 h-5 sm:w-6 sm:h-6 rounded-full bg-emerald-400 text-slate-950 font-mono font-black text-[10px] sm:text-xs flex items-center justify-center border border-emerald-300">
               3
             </div>
           </motion.div>
@@ -355,7 +355,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ delay: anim.centralFeet.delay, duration: anim.centralFeet.duration }}
-            className={`w-full rounded-xl bg-gradient-to-b from-[#0e315d] via-[#092244] to-[#041226] border-2 border-cyan-400 shadow-[0_0_35px_rgba(0,242,255,0.3),inset_0_0_25px_rgba(0,242,255,0.12)] text-center relative ${
+            className={`w-full rounded-xl bg-gradient-to-b from-[#0e315d] via-[#092244] to-[#041226] border-2 border-cyan-400 text-center relative ${
               isPresentationMode ? 'py-3 sm:py-4 px-3' : 'py-4 sm:py-6 px-4'
             }`}
           >
@@ -365,7 +365,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
             <div className="absolute bottom-1 left-1 w-2 h-2 border-b-2 border-l-2 border-cyan-300" />
             <div className="absolute bottom-1 right-1 w-2 h-2 border-b-2 border-r-2 border-cyan-300" />
 
-            <div className={`font-black font-mono tracking-widest text-white drop-shadow-[0_0_16px_rgba(0,242,255,0.5)] ${
+            <div className={`font-black font-mono tracking-widest text-white ${
               isPresentationMode ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-4xl'
             }`}>
               FEET
@@ -532,7 +532,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           initial={{ opacity: 0, scale: 0.95 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ delay: anim.savings.delay, duration: anim.savings.duration }}
-          className={`md:col-span-4 rounded-lg bg-gradient-to-br from-[#062624]/90 via-[#031719]/95 to-[#020b10] border border-emerald-400/40 flex flex-col justify-center relative shadow-[0_0_20px_rgba(16,185,129,0.15)] ${
+          className={`md:col-span-4 rounded-lg bg-gradient-to-br from-[#062624]/90 via-[#031719]/95 to-[#020b10] border border-emerald-400/40 flex flex-col justify-center relative ${
             isPresentationMode ? 'p-2 sm:p-2.5' : 'p-3 sm:p-3.5'
           }`}
         >
@@ -601,7 +601,7 @@ export const OriginalFeetMechanismChart: React.FC<OriginalFeetMechanismChartProp
           href={GCMD_FEET_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 hover:text-white border border-cyan-500/40 hover:border-cyan-400 transition-all font-mono font-bold text-[11px] shadow-[0_0_15px_rgba(0,242,255,0.15)] group shrink-0"
+          className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-300 hover:text-white border border-cyan-500/40 hover:border-cyan-400 transition-all font-mono font-bold text-[11px] group shrink-0"
         >
           <span>VIEW ORIGINAL SOURCE</span>
           <ExternalLink className="w-3.5 h-3.5 text-cyan-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />

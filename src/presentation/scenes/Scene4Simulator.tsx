@@ -47,10 +47,10 @@ export const Scene4Simulator: React.FC = () => {
       <div>
         <div className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-white/10 pb-4 gap-4">
           <div className="flex items-center gap-3">
-            <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+            <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+                <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
                   CHAPTER 04 // LIVE FINANCIAL CALCULUS
                 </span>
                 <span className="px-2 py-0.5 rounded bg-amber-500/10 border border-amber-500/30 text-[#FFB347] text-[10px] font-bold uppercase tracking-wider">
@@ -77,7 +77,7 @@ export const Scene4Simulator: React.FC = () => {
                   onClick={() => applyPreset(key)}
                   className={`px-3 py-1.5 text-xs font-bold uppercase tracking-wider border transition-all cursor-pointer ${
                     isSelected
-                      ? 'bg-[#00F2FF] text-black border-[#00F2FF] shadow-[0_0_15px_rgba(0,242,255,0.4)]'
+                      ? 'bg-[#22D3EE] text-black border-[#22D3EE]'
                       : 'bg-white/5 hover:bg-white/10 text-white/70 hover:text-white border-white/10'
                   }`}
                   title={p.description}
@@ -92,7 +92,7 @@ export const Scene4Simulator: React.FC = () => {
         {/* Current Preset Active Description */}
         <div className="mt-2 text-xs text-white/50 flex items-center justify-between">
           <span>{PRESENTER_PRESETS[currentPreset]?.description}</span>
-          <span className="text-[#00F2FF] text-[11px] hidden sm:inline uppercase">
+          <span className="text-[#22D3EE] text-[11px] hidden sm:inline uppercase">
             {PRESENTER_PRESETS[currentPreset]?.tag}
           </span>
         </div>
@@ -105,14 +105,14 @@ export const Scene4Simulator: React.FC = () => {
         <div className="lg:col-span-7 grid grid-cols-2 gap-4">
           
           {/* Card 1: Gross Annual Fuel Savings */}
-          <div className="p-6 bg-white/[0.03] border border-[#00F2FF]/40 tech-corner-accent shadow-[0_0_25px_rgba(0,242,255,0.15)] col-span-2 sm:col-span-1">
-            <div className="text-[10px] text-[#00F2FF] uppercase font-bold tracking-wider mb-1 flex items-center gap-1.5">
+          <div className="p-6 bg-white/[0.03] border border-[#22D3EE]/40 tech-corner-accent col-span-2 sm:col-span-1">
+            <div className="text-[10px] text-[#22D3EE] uppercase font-bold tracking-wider mb-1 flex items-center gap-1.5">
               <Fuel className="w-3.5 h-3.5" />
               <span>GROSS ANNUAL SAVINGS</span>
             </div>
             <div className="text-4xl sm:text-5xl font-black text-white tracking-tight">
               ₹{simResult.grossAnnualSavingsINR.toFixed(2)}{' '}
-              <span className="text-xl text-[#00F2FF]">Cr</span>
+              <span className="text-xl text-[#22D3EE]">Cr</span>
             </div>
             <div className="text-xs text-white/50 mt-1">
               {simResult.annualFuelSavedTonnes.toLocaleString()} MT bunker unburned
@@ -178,7 +178,7 @@ export const Scene4Simulator: React.FC = () => {
 
         {/* Right: Presenter Live Calibrator Sliders */}
         <div className="lg:col-span-5 p-6 bg-white/[0.02] border border-white/10 tech-corner-accent space-y-5">
-          <div className="text-xs text-[#00F2FF] font-bold uppercase tracking-wider flex items-center justify-between">
+          <div className="text-xs text-[#22D3EE] font-bold uppercase tracking-wider flex items-center justify-between">
             <span className="flex items-center gap-1.5">
               <Sliders className="w-3.5 h-3.5" />
               <span>PRESENTER REAL-TIME CALIBRATOR</span>
@@ -190,7 +190,7 @@ export const Scene4Simulator: React.FC = () => {
           <div className="space-y-1.5">
             <div className="flex justify-between text-xs">
               <span className="text-white/70">Efficiency Gain:</span>
-              <span className="text-[#00F2FF] font-bold text-sm">
+              <span className="text-[#22D3EE] font-bold text-sm">
                 {simParams.efficiencyImprovementPercent}%
               </span>
             </div>
@@ -201,7 +201,7 @@ export const Scene4Simulator: React.FC = () => {
               step={0.5}
               value={simParams.efficiencyImprovementPercent}
               onChange={(e) => handleEfficiencyChange(parseFloat(e.target.value))}
-              className="w-full accent-[#00F2FF] h-1.5 bg-white/10 rounded-none cursor-pointer"
+              className="w-full accent-[#22D3EE] h-1.5 bg-white/10 rounded-none cursor-pointer"
             />
             <div className="flex justify-between text-[9px] text-white/30">
               <span>5% (Conservative)</span>

@@ -22,10 +22,10 @@ export const ChapterTransitionBadge: React.FC = () => {
 
   return (
     <div className="fixed top-20 left-1/2 -translate-x-1/2 z-30 pointer-events-none transition-all duration-500 ease-out animate-fadeIn">
-      <div className="flex items-center gap-3 px-4 py-2 bg-[#020617]/95 border border-[#00F2FF]/50 shadow-[0_0_30px_rgba(0,242,255,0.4)] backdrop-blur-md tech-corner-accent">
-        <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
+      <div className="flex items-center gap-3 px-4 py-2 bg-[#060E1B]/95 border border-[#22D3EE]/50 backdrop-blur-md tech-corner-accent">
+        <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
         <div className="font-mono text-xs">
-          <span className="text-[#00F2FF] font-black tracking-widest uppercase">
+          <span className="text-[#22D3EE] font-black tracking-widest uppercase">
             CHAPTER {currentScene.chapterNumber}
           </span>
           <span className="text-white/40 mx-2">//</span>

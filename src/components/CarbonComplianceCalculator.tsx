@@ -60,17 +60,17 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
           id="btn-carbon-compliance-trigger"
           type="button"
           onClick={() => setIsExpanded(true)}
-          className="group w-full flex items-center justify-between p-3.5 sm:p-4 bg-[#020b14]/90 hover:bg-[#031526] border border-cyan-500/25 hover:border-[#00F2FF]/60 transition-all duration-200 cursor-pointer shadow-sm text-left"
+          className="group w-full flex items-center justify-between p-3.5 sm:p-4 bg-[#020b14]/90 hover:bg-[#031526] border border-cyan-500/25 hover:border-[#22D3EE]/60 transition-all duration-200 cursor-pointer shadow-sm text-left"
         >
           <div className="flex items-center gap-3">
             {/* Minimalist icon with subtle glow */}
-            <div className="w-8 h-8 rounded-none bg-[#00F2FF]/10 border border-[#00F2FF]/40 flex items-center justify-center text-[#00F2FF] group-hover:scale-105 group-hover:border-[#00F2FF] transition-all">
+            <div className="w-8 h-8 rounded-none bg-[#22D3EE]/10 border border-[#22D3EE]/40 flex items-center justify-center text-[#22D3EE] group-hover:scale-105 group-hover:border-[#22D3EE] transition-all">
               <Leaf className="w-4 h-4" />
             </div>
 
             <div>
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold text-white group-hover:text-[#00F2FF] tracking-wider uppercase transition-colors">
+                <span className="text-xs font-mono font-bold text-white group-hover:text-[#22D3EE] tracking-wider uppercase transition-colors">
                   CARBON & COMPLIANCE COST SAVINGS
                 </span>
                 <span className="hidden sm:inline-flex items-center gap-1 px-1.5 py-0.5 text-[9px] font-mono font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 uppercase">
@@ -89,12 +89,12 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               <span className="text-[10px] font-mono text-white/40 block uppercase tracking-wider">
                 POTENTIAL ADDED BENEFIT
               </span>
-              <span className="text-xs font-mono font-bold text-[#00F2FF]">
+              <span className="text-xs font-mono font-bold text-[#22D3EE]">
                 +{calcResult.economicBoostPercentage.toFixed(1)}% OVER FUEL ALONE
               </span>
             </div>
 
-            <div className="flex items-center gap-1 px-2.5 py-1 bg-white/5 group-hover:bg-[#00F2FF]/20 border border-white/10 group-hover:border-[#00F2FF]/40 text-xs font-mono text-[#00F2FF] uppercase tracking-wider">
+            <div className="flex items-center gap-1 px-2.5 py-1 bg-white/5 group-hover:bg-[#22D3EE]/20 border border-white/10 group-hover:border-[#22D3EE]/40 text-xs font-mono text-[#22D3EE] uppercase tracking-wider">
               <span>EXPAND</span>
               <ChevronDown className="w-3.5 h-3.5 group-hover:translate-y-0.5 transition-transform" />
             </div>
@@ -122,19 +122,19 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
         />
       ) : (
         /* EXPANDED CALCULATOR WINDOW */
-        <div className="w-full bg-[#020b14]/95 border border-[#00F2FF]/40 p-4 sm:p-6 lg:p-7 relative shadow-[0_0_35px_rgba(0,242,255,0.08)]">
+        <div className="w-full bg-[#020b14]/95 border border-[#22D3EE]/40 p-4 sm:p-6 lg:p-7 relative">
           {/* Decorative Corner Accents */}
-          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#00F2FF]" />
-          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#00F2FF]" />
-          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#00F2FF]" />
-          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#00F2FF]" />
+          <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-[#22D3EE]" />
+          <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-[#22D3EE]" />
+          <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-[#22D3EE]" />
+          <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-[#22D3EE]" />
 
           {/* Window Header */}
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10 mb-5">
             <div>
               <div className="flex items-center gap-2 mb-1">
-                <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-pulse" />
-                <span className="text-xs font-bold text-[#00F2FF] tracking-wider uppercase">
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE] animate-pulse" />
+                <span className="text-xs font-bold text-[#22D3EE] tracking-wider uppercase">
                   INDEPENDENT FINANCIAL LAYER
                 </span>
                 <span className="px-2 py-0.2 bg-white/5 border border-white/15 text-[10px] text-white/70">
@@ -154,7 +154,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               <button
                 id="btn-view-carbon-savings-impact"
                 onClick={() => setViewMode('GRAPH')}
-                className="flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#00F2FF] hover:bg-cyan-300 text-[#020617] text-xs font-bold uppercase tracking-wider transition-all shadow-[0_0_15px_rgba(0,242,255,0.3)] cursor-pointer"
+                className="flex items-center gap-2 px-3.5 sm:px-4 py-2 bg-[#22D3EE] hover:bg-cyan-300 text-[#060E1B] text-xs font-bold uppercase tracking-wider transition-all cursor-pointer"
                 title="View animated cumulative savings graph"
               >
                 <TrendingUp className="w-3.5 h-3.5" />
@@ -166,7 +166,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
                 className="flex items-center gap-1 px-3 py-2 bg-white/5 hover:bg-white/10 border border-white/20 text-white/70 hover:text-white text-xs uppercase tracking-wider transition-all cursor-pointer"
                 title="Minimize calculator"
               >
-                <ChevronUp className="w-3.5 h-3.5 text-[#00F2FF]" />
+                <ChevronUp className="w-3.5 h-3.5 text-[#22D3EE]" />
                 <span className="hidden sm:inline">MINIMIZE</span>
               </button>
             </div>
@@ -181,7 +181,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               <span className="text-sm font-bold text-white">
                 {params.annualFuelConsumption.toLocaleString()} t VLSFO/yr
               </span>
-              <span className="text-[9px] text-[#00F2FF]/70 block mt-0.5">
+              <span className="text-[9px] text-[#22D3EE]/70 block mt-0.5">
                 Linked to vessel inputs
               </span>
             </div>
@@ -193,7 +193,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               <span className="text-sm font-bold text-white">
                 {params.efficiencyImprovementPercent.toFixed(1)}% Net Gain
               </span>
-              <span className="text-[9px] text-[#00F2FF]/70 block mt-0.5">
+              <span className="text-[9px] text-[#22D3EE]/70 block mt-0.5">
                 From selected technology
               </span>
             </div>
@@ -202,7 +202,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               <span className="text-[10px] text-white/40 uppercase tracking-wider block">
                 ANNUAL FUEL SAVED
               </span>
-              <span className="text-sm font-bold text-[#00F2FF]">
+              <span className="text-sm font-bold text-[#22D3EE]">
                 {calcResult.annualFuelSavedTonnes.toLocaleString(undefined, { maximumFractionDigits: 1 })} tonnes/yr
               </span>
               <span className="text-[9px] text-white/50 block mt-0.5">
@@ -639,10 +639,10 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
           </div>
 
           {/* Section 13: MAIN RESULTS & FINANCIAL CONCILIATION */}
-          <div className="p-4 sm:p-5 bg-[#031120] border border-[#00F2FF]/50 shadow-[0_0_20px_rgba(0,242,255,0.1)]">
+          <div className="p-4 sm:p-5 bg-[#031120] border border-[#22D3EE]/50">
             <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-white/15">
               <div>
-                <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-wider">
+                <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-wider">
                   COMBINED ECONOMIC VALUE WATERFALL
                 </span>
                 <h4 className="text-lg sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
@@ -652,7 +652,7 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
 
               <div className="text-right">
                 <span className="text-[10px] text-white/50 uppercase block">ECONOMIC VALUE BOOST</span>
-                <span className="text-lg sm:text-2xl font-black text-[#00F2FF]">
+                <span className="text-lg sm:text-2xl font-black text-[#22D3EE]">
                   +{calcResult.economicBoostPercentage.toFixed(1)}% ADDITIONAL BENEFIT
                 </span>
               </div>
@@ -713,11 +713,11 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
               </div>
 
               {/* CURRENT CARBON / COMPLIANCE SAVING SUB-TOTAL */}
-              <div className="p-3 bg-white/[0.06] border border-[#00F2FF]/40 col-span-2 sm:col-span-1">
-                <span className="text-[10px] text-[#00F2FF] uppercase block font-bold">
+              <div className="p-3 bg-white/[0.06] border border-[#22D3EE]/40 col-span-2 sm:col-span-1">
+                <span className="text-[10px] text-[#22D3EE] uppercase block font-bold">
                   CURRENT CARBON BENEFIT
                 </span>
-                <span className="text-base sm:text-lg font-black text-[#00F2FF] mt-1 block">
+                <span className="text-base sm:text-lg font-black text-[#22D3EE] mt-1 block">
                   {formatINR(calcResult.currentCarbonComplianceSavingsINRCrore)} / yr
                 </span>
                 <span className="text-[10px] text-white/60">
@@ -727,10 +727,10 @@ export const CarbonComplianceCalculator: React.FC<CarbonComplianceCalculatorProp
             </div>
 
             {/* GRAND TOTAL ROW */}
-            <div className="p-3.5 bg-[#00F2FF]/15 border border-[#00F2FF] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div className="p-3.5 bg-[#22D3EE]/15 border border-[#22D3EE] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
               <div>
                 <span className="text-xs font-bold text-white uppercase tracking-wider flex items-center gap-1.5">
-                  <Sparkles className="w-4 h-4 text-[#00F2FF]" />
+                  <Sparkles className="w-4 h-4 text-[#22D3EE]" />
                   TOTAL ANNUAL ECONOMIC BENEFIT
                 </span>
                 <span className="text-[11px] text-white/70 block mt-0.5">

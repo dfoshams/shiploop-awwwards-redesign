@@ -4,13 +4,13 @@ import { EvidenceMarker } from './EvidenceMarker';
 
 export const IndianPolicyLayer: React.FC = () => {
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4">
         <div>
-          <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest flex items-center gap-1.5">
+            <Compass className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>POLICY ANCHORAGE & STATUTORY ALIGNMENT</span>
           </span>
           <h3 className="text-base sm:text-xl font-black text-white uppercase tracking-tight mt-0.5">
@@ -88,10 +88,10 @@ export const IndianPolicyLayer: React.FC = () => {
         </div>
 
         {/* Tier 4: SHIPLOOP Execution */}
-        <div className="p-4 bg-[#00F2FF]/10 border-2 border-[#00F2FF] rounded-sm space-y-2 flex flex-col justify-between shadow-[0_0_15px_rgba(0,242,255,0.2)]">
+        <div className="p-4 bg-[#22D3EE]/10 border-2 border-[#22D3EE] rounded-sm space-y-2 flex flex-col justify-between">
           <div className="space-y-1.5">
             <div className="flex items-center justify-between">
-              <span className="text-[10px] text-[#00F2FF] font-black">LEVEL 04</span>
+              <span className="text-[10px] text-[#22D3EE] font-black">LEVEL 04</span>
               <EvidenceMarker type="PROPOSED" inline={true} />
             </div>
             <h4 className="text-xs font-black text-white uppercase tracking-wider">
@@ -101,7 +101,7 @@ export const IndianPolicyLayer: React.FC = () => {
               Provides the technological oracle, continuous fuel telemetry, SPV escrow mechanics, and independent Class verification to make the savings bankable.
             </p>
           </div>
-          <div className="pt-2 border-t border-white/10 text-[10px] text-[#00F2FF] font-bold">
+          <div className="pt-2 border-t border-white/10 text-[10px] text-[#22D3EE] font-bold">
             Execution Platform
           </div>
         </div>

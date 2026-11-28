@@ -19,14 +19,14 @@ import { EvidenceMarker } from './EvidenceMarker';
 
 export const IndiaFinancingEnablers: React.FC = () => {
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* 1. Header Section: Visually secondary to the main India Chapter title */}
       <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-3 border-b border-white/10 pb-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest flex items-center gap-1.5">
-              <Compass className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest flex items-center gap-1.5">
+              <Compass className="w-3.5 h-3.5 text-[#22D3EE]" />
               <span>ECOSYSTEM ENABLERS · WHY THIS CAN BECOME BANKABLE</span>
             </span>
           </div>
@@ -55,7 +55,7 @@ export const IndiaFinancingEnablers: React.FC = () => {
 
       {/* 2. Compact Visual Flow Ribbon: INDIA POLICY -> MARITIME CAPITAL -> FINANCING CHANNEL -> SHIPLOOP -> VERIFIED SAVINGS -> REPAYMENT */}
       <div className="p-3 bg-white/[0.02] border border-white/10 rounded-sm">
-        <div className="text-[9px] text-[#00F2FF] font-bold uppercase tracking-widest mb-2 flex items-center justify-between">
+        <div className="text-[9px] text-[#22D3EE] font-bold uppercase tracking-widest mb-2 flex items-center justify-between">
           <span>ECOSYSTEM CAPITAL CONDUIT</span>
           <span className="text-white/40 text-[9px]">END-TO-END DEPLOYMENT ARCHITECTURE</span>
         </div>
@@ -83,9 +83,9 @@ export const IndiaFinancingEnablers: React.FC = () => {
           </div>
 
           {/* Step 4: SHIPLOOP */}
-          <div className="p-2 bg-[#00F2FF]/15 border-2 border-[#00F2FF] rounded-sm shadow-[0_0_12px_rgba(0,242,255,0.2)] flex flex-col justify-between">
-            <span className="text-[9px] text-[#00F2FF] font-black block">04 · VEHICLE</span>
-            <span className="text-[#00F2FF] font-black text-[11px] leading-tight mt-0.5">SHIPLOOP RETROFIT</span>
+          <div className="p-2 bg-[#22D3EE]/15 border-2 border-[#22D3EE] rounded-sm flex flex-col justify-between">
+            <span className="text-[9px] text-[#22D3EE] font-black block">04 · VEHICLE</span>
+            <span className="text-[#22D3EE] font-black text-[11px] leading-tight mt-0.5">SHIPLOOP RETROFIT</span>
             <span className="text-[9px] text-white/80 mt-1">Drydock SPV</span>
           </div>
 
@@ -150,10 +150,10 @@ export const IndiaFinancingEnablers: React.FC = () => {
         </div>
 
         {/* PILLAR 2: MARITIME DEVELOPMENT FUND (MDF / MIF) — PROMINENT CARD (5 Cols) */}
-        <div className="lg:col-span-5 p-4 sm:p-5 bg-[#00F2FF]/[0.03] border-2 border-[#00F2FF]/40 rounded-sm flex flex-col justify-between space-y-3 shadow-[0_0_20px_rgba(0,242,255,0.08)]">
+        <div className="lg:col-span-5 p-4 sm:p-5 bg-[#22D3EE]/[0.03] border-2 border-[#22D3EE]/40 rounded-sm flex flex-col justify-between space-y-3">
           <div className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-[9px] px-2 py-0.5 bg-[#00F2FF]/10 border border-[#00F2FF]/50 text-[#00F2FF] font-bold uppercase tracking-wider">
+              <span className="text-[9px] px-2 py-0.5 bg-[#22D3EE]/10 border border-[#22D3EE]/50 text-[#22D3EE] font-bold uppercase tracking-wider">
                 POTENTIAL CAPITAL ECOSYSTEM
               </span>
               <div className="flex items-center gap-1">
@@ -163,21 +163,21 @@ export const IndiaFinancingEnablers: React.FC = () => {
             </div>
 
             <div>
-              <div className="text-[10px] text-[#00F2FF] font-bold tracking-wider uppercase">
+              <div className="text-[10px] text-[#22D3EE] font-bold tracking-wider uppercase">
                 LONG-TERM MARITIME CAPITAL
               </div>
               <div className="flex items-baseline justify-between gap-2 flex-wrap mt-0.5">
                 <h4 className="text-base sm:text-xl font-black text-white uppercase tracking-tight">
                   MARITIME DEVELOPMENT FUND
                 </h4>
-                <span className="text-base sm:text-xl font-black text-[#00F2FF] tracking-tight">
+                <span className="text-base sm:text-xl font-black text-[#22D3EE] tracking-tight">
                   ₹25,000 Cr
                 </span>
               </div>
             </div>
 
             {/* Nested Sub-Fund Box: Maritime Investment Fund (MIF) */}
-            <div className="p-3 bg-white/[0.03] border border-[#00F2FF]/30 rounded-sm space-y-1">
+            <div className="p-3 bg-white/[0.03] border border-[#22D3EE]/30 rounded-sm space-y-1">
               <div className="flex items-center justify-between">
                 <span className="text-[11px] font-bold text-white uppercase tracking-wide">
                   MARITIME INVESTMENT FUND (MIF)
@@ -357,9 +357,9 @@ export const IndiaFinancingEnablers: React.FC = () => {
       </div>
 
       {/* 5. Convergence into SHIPLOOP: Visualizing the Transaction Architecture */}
-      <div className="p-4 sm:p-5 bg-gradient-to-r from-cyan-950/20 via-[#00F2FF]/[0.05] to-emerald-950/20 border border-[#00F2FF]/30 rounded-sm space-y-3">
+      <div className="p-4 sm:p-5 bg-gradient-to-r from-cyan-950/20 via-[#22D3EE]/[0.05] to-emerald-950/20 border border-[#22D3EE]/30 rounded-sm space-y-3">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2">
-          <span className="text-[10px] font-black text-[#00F2FF] uppercase tracking-widest flex items-center gap-1.5">
+          <span className="text-[10px] font-black text-[#22D3EE] uppercase tracking-widest flex items-center gap-1.5">
             <Layers className="w-3.5 h-3.5" />
             <span>TRANSACTION LAYER CONVERGENCE</span>
           </span>
@@ -369,7 +369,7 @@ export const IndiaFinancingEnablers: React.FC = () => {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-4 gap-3 text-xs">
-          <div className="p-3 bg-[#020617] border border-white/10 rounded-sm space-y-1">
+          <div className="p-3 bg-[#060E1B] border border-white/10 rounded-sm space-y-1">
             <span className="text-[9px] text-white/50 font-bold uppercase block">INPUT LAYER</span>
             <div className="text-white font-bold text-xs uppercase">ECOSYSTEM ENABLERS</div>
             <p className="text-[11px] text-white/60 font-normal">
@@ -377,15 +377,15 @@ export const IndiaFinancingEnablers: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3 bg-[#00F2FF]/10 border border-[#00F2FF]/50 rounded-sm space-y-1 shadow-[0_0_10px_rgba(0,242,255,0.15)]">
-            <span className="text-[9px] text-[#00F2FF] font-black uppercase block">DEPLOYMENT CONDUIT</span>
-            <div className="text-[#00F2FF] font-black text-xs uppercase">SHIPLOOP RETROFIT</div>
+          <div className="p-3 bg-[#22D3EE]/10 border border-[#22D3EE]/50 rounded-sm space-y-1">
+            <span className="text-[9px] text-[#22D3EE] font-black uppercase block">DEPLOYMENT CONDUIT</span>
+            <div className="text-[#22D3EE] font-black text-xs uppercase">SHIPLOOP RETROFIT</div>
             <p className="text-[11px] text-white/80 font-normal">
               Structures bilateral SPV, coordinates Indian shipyard drydock (CSL/Mazagon), and funds equipment upfront.
             </p>
           </div>
 
-          <div className="p-3 bg-[#020617] border border-amber-500/30 rounded-sm space-y-1">
+          <div className="p-3 bg-[#060E1B] border border-amber-500/30 rounded-sm space-y-1">
             <span className="text-[9px] text-amber-400 font-bold uppercase block">ASSURANCE LAYER</span>
             <div className="text-white font-bold text-xs uppercase">VERIFIED SAVINGS</div>
             <p className="text-[11px] text-white/60 font-normal">
@@ -393,7 +393,7 @@ export const IndiaFinancingEnablers: React.FC = () => {
             </p>
           </div>
 
-          <div className="p-3 bg-[#020617] border border-emerald-500/40 rounded-sm space-y-1">
+          <div className="p-3 bg-[#060E1B] border border-emerald-500/40 rounded-sm space-y-1">
             <span className="text-[9px] text-emerald-400 font-bold uppercase block">CLOSING CIRCUIT</span>
             <div className="text-emerald-400 font-bold text-xs uppercase">SECURE REPAYMENT</div>
             <p className="text-[11px] text-white/60 font-normal">
@@ -404,10 +404,10 @@ export const IndiaFinancingEnablers: React.FC = () => {
       </div>
 
       {/* 6. Bankability Takeaway Message */}
-      <div className="p-4 sm:p-5 bg-white/[0.02] border border-[#00F2FF]/40 rounded-sm relative overflow-hidden">
+      <div className="p-4 sm:p-5 bg-white/[0.02] border border-[#22D3EE]/40 rounded-sm relative overflow-hidden">
         <div className="relative z-10 space-y-2 text-center sm:text-left">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-            <span className="text-[10px] text-[#00F2FF] font-black uppercase tracking-widest">
+            <span className="text-[10px] text-[#22D3EE] font-black uppercase tracking-widest">
               THE CORE BANKABILITY TAKEAWAY
             </span>
             <div className="text-[10px] font-bold text-cyan-300 tracking-wider">

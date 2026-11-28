@@ -56,7 +56,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
       }`}
     >
       
@@ -64,14 +64,14 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
         
         {/* Section Header */}
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>06 · TRUST & ORACLE LAYER</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            DON'T FINANCE THE PROMISE.{' '}
-            <span className="text-[#00F2FF] underline decoration-[#00F2FF]/40">
-              FINANCE THE VERIFIED SAVING.
+            Don't finance the promise.{' '}
+            <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">
+              Finance the verified saving.
             </span>
           </h2>
           <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
@@ -100,12 +100,12 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
             ].map((p, idx) => {
               const Icon = p.icon;
               return (
-                <div key={p.name} className="p-3 bg-[#020617] border border-white/10 space-y-1">
+                <div key={p.name} className="p-3 bg-[#060E1B] border border-white/10 space-y-1">
                   <div className="flex justify-between items-center text-[10px] font-mono text-white/40">
                     <span>{p.step}</span>
                     <div className="flex items-center gap-1">
                       {p.evidenceId && <SourceButton evidenceId={p.evidenceId} />}
-                      <Icon className="w-3.5 h-3.5 text-[#00F2FF]" />
+                      <Icon className="w-3.5 h-3.5 text-[#22D3EE]" />
                     </div>
                   </div>
                   <div className="text-xs font-mono font-bold text-white">{p.name}</div>
@@ -139,7 +139,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
             </div>
 
             {/* SVG Interactive Chart */}
-            <div className="relative h-64 w-full bg-[#020617] p-4 border border-white/10 flex items-end">
+            <div className="relative h-64 w-full bg-[#060E1B] p-4 border border-white/10 flex items-end">
               
               {/* Background Grid Lines */}
               <div className="absolute inset-4 flex flex-col justify-between pointer-events-none opacity-20">
@@ -154,7 +154,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
                 <defs>
                   <linearGradient id="savingZoneGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#10b981" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="#00F2FF" stopOpacity="0.05" />
+                    <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.05" />
                   </linearGradient>
                 </defs>
 
@@ -193,7 +193,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
                       <circle cx={x} cy={baselineY} r={isHovered ? 5 : 3} fill="#f43f5e" />
                       <circle cx={x} cy={postY} r={isHovered ? 6 : 4} fill="#10b981" />
                       {isHovered && (
-                        <line x1={x} y1="10" x2={x} y2="190" stroke="#00F2FF" strokeWidth="1.5" strokeDasharray="3 3" />
+                        <line x1={x} y1="10" x2={x} y2="190" stroke="#22D3EE" strokeWidth="1.5" strokeDasharray="3 3" />
                       )}
                     </g>
                   );
@@ -209,7 +209,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
             </div>
 
             {/* Live Hover Telemetry Inspection Box */}
-            <div className="p-4 bg-[#020617] border border-[#00F2FF]/30 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
+            <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/30 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
               <div>
                 <span className="text-white/40">INSPECTED POINT:</span>{' '}
                 <span className="text-white font-bold">Voyage Day {currentHoveredPoint.day}</span>
@@ -219,7 +219,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
                 <span className="text-white/20 mx-2">|</span>
                 <span className="text-emerald-400 font-bold">Actual: {currentHoveredPoint.postRetrofitTonnes} t/day</span>
               </div>
-              <div className="text-[#00F2FF] font-bold">
+              <div className="text-[#22D3EE] font-bold">
                 Delta: -{(currentHoveredPoint.baselineTonnes - currentHoveredPoint.postRetrofitTonnes).toFixed(1)} t/day (-{(((currentHoveredPoint.baselineTonnes - currentHoveredPoint.postRetrofitTonnes) / currentHoveredPoint.baselineTonnes) * 100).toFixed(1)}%)
               </div>
             </div>
@@ -240,10 +240,10 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
             </div>
 
             {/* Institutional Certificate Card */}
-            <div className="p-5 bg-[#020617] border border-white/10 font-mono space-y-3.5 text-xs">
+            <div className="p-5 bg-[#060E1B] border border-white/10 font-mono space-y-3.5 text-xs">
               <div className="flex justify-between items-center text-white/50 border-b border-white/10 pb-2">
                 <span>CERTIFICATE ID:</span>
-                <span className="text-[#00F2FF] font-bold">SL-VER-849201</span>
+                <span className="text-[#22D3EE] font-bold">SL-VER-849201</span>
               </div>
 
               <div className="flex justify-between items-center text-white/50">
@@ -278,7 +278,7 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({
 
               <div className="pt-2 flex items-center justify-between text-[10px] text-white/50 border-t border-white/10">
                 <span>AUDITING CLASSIFIER:</span>
-                <span className="text-[#00F2FF]">IRClass / DNV Maritime (Demo)</span>
+                <span className="text-[#22D3EE]">IRClass / DNV Maritime (Demo)</span>
               </div>
             </div>
 

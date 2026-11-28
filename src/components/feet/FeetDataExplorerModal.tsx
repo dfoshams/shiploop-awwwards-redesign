@@ -60,7 +60,7 @@ export const FeetDataExplorerModal: React.FC<FeetDataExplorerModalProps> = ({
               onClick={() => setActiveRecordId(qm.id)}
               className={`text-left p-2.5 rounded-lg border transition-all cursor-pointer ${
                 isSelected
-                  ? 'bg-emerald-950/70 border-emerald-400 ring-1 ring-emerald-400/50 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                  ? 'bg-emerald-950/70 border-emerald-400 ring-1 ring-emerald-400/50'
                   : 'bg-slate-900/60 border-white/10 hover:border-white/25 hover:bg-slate-900/90'
               }`}
             >
@@ -104,10 +104,10 @@ export const FeetDataExplorerModal: React.FC<FeetDataExplorerModalProps> = ({
           )}
         </div>
 
-        <div className="sm:border-l sm:border-white/10 sm:pl-4 text-[10px] text-white/50 shrink-0">
+        <div className="sm:border-l sm:border-white/10 sm:pl-4 text-[10px] text-white/50 min-w-0 sm:max-w-[260px]">
           <div className="font-bold text-white/70">SOURCE ATTRIBUTION</div>
           <div className="text-slate-400 max-w-[200px] truncate">{currentRecord.sourceName}</div>
-          <div className="text-amber-400 font-semibold">{currentRecord.sourceUrl}</div>
+          <div className="text-amber-400 font-semibold break-all">{currentRecord.sourceUrl}</div>
         </div>
       </div>
     </div>

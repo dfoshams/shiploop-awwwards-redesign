@@ -104,7 +104,7 @@ export const FeetStrategicTransition: React.FC<FeetStrategicTransitionProps> = (
           </div>
 
           {/* Evolution Flow Visual: FEET -> SHIPLOOP */}
-          <div className="w-full max-w-3xl p-5 rounded-xl bg-slate-950/90 border border-[#00F2FF]/40 shadow-[0_0_30px_rgba(0,242,255,0.15)] flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
+          <div className="w-full max-w-3xl p-5 rounded-xl bg-slate-950/90 border border-[#22D3EE]/40 flex flex-col sm:flex-row items-center justify-between gap-4 text-left">
             
             {/* FEET Box */}
             <div className="flex-1 p-4 rounded-lg bg-emerald-950/40 border border-emerald-500/30">
@@ -121,7 +121,7 @@ export const FeetStrategicTransition: React.FC<FeetStrategicTransitionProps> = (
             </div>
 
             {/* Connecting Arrow */}
-            <div className="flex flex-col items-center text-[#00F2FF] shrink-0">
+            <div className="flex flex-col items-center text-[#22D3EE] shrink-0">
               <span className="text-[10px] font-mono font-bold uppercase tracking-wider mb-1">BUILDS ON</span>
               <ArrowDown className="w-5 h-5 sm:-rotate-90 animate-pulse" />
             </div>
@@ -133,8 +133,8 @@ export const FeetStrategicTransition: React.FC<FeetStrategicTransitionProps> = (
                 <span className="px-1.5 py-0.5 rounded bg-cyan-500/20 border border-cyan-400/40">PROPOSED</span>
               </div>
               <div className="text-lg font-black font-mono text-white flex items-center gap-1.5">
-                <span>SHIP<span className="text-[#00F2FF]">LOOP</span></span>
-                <Sparkles className="w-4 h-4 text-[#00F2FF]" />
+                <span>SHIP<span className="text-[#22D3EE]">LOOP</span></span>
+                <Sparkles className="w-4 h-4 text-[#22D3EE]" />
               </div>
               <div className="text-xs text-cyan-200 font-mono mt-1 leading-snug">
                 Financing + Verification + Simulation + Monitoring + India Deployment

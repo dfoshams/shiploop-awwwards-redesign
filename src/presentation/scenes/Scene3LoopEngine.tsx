@@ -69,9 +69,9 @@ export const Scene3LoopEngine: React.FC = () => {
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 03 // THE PROTOCOL ARCHITECTURE
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
@@ -100,17 +100,17 @@ export const Scene3LoopEngine: React.FC = () => {
               }}
               className={`p-4 bg-white/[0.02] border transition-all duration-200 cursor-pointer tech-corner-accent flex flex-col justify-between ${
                 isSelected 
-                  ? 'border-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.3)] bg-[#00F2FF]/10' 
+                  ? 'border-[#22D3EE] bg-[#22D3EE]/10' 
                   : 'border-white/10 hover:border-white/30'
               }`}
             >
               <div>
                 <div className="flex items-center justify-between mb-3">
-                  <span className="text-xs font-bold text-[#00F2FF]">
+                  <span className="text-xs font-bold text-[#22D3EE]">
                     {s.num}
                   </span>
-                  <div className="p-1.5 bg-[#020617] border border-white/10">
-                    <Icon className="w-3.5 h-3.5 text-[#00F2FF]" />
+                  <div className="p-1.5 bg-[#060E1B] border border-white/10">
+                    <Icon className="w-3.5 h-3.5 text-[#22D3EE]" />
                   </div>
                 </div>
 
@@ -118,7 +118,7 @@ export const Scene3LoopEngine: React.FC = () => {
                   {s.title}
                 </div>
 
-                <div className="text-[9px] text-[#00F2FF] font-bold uppercase mb-2 line-clamp-1">
+                <div className="text-[9px] text-[#22D3EE] font-bold uppercase mb-2 line-clamp-1">
                   {s.actor}
                 </div>
 
@@ -138,13 +138,13 @@ export const Scene3LoopEngine: React.FC = () => {
       {/* Detail Showcase of the currently highlighted step */}
       <div className="p-4 bg-white/[0.03] border border-white/10 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-3">
-          <span className="text-xs font-bold px-2 py-0.5 bg-[#00F2FF] text-black">
+          <span className="text-xs font-bold px-2 py-0.5 bg-[#22D3EE] text-black">
             STAGE {steps[selectedStep].num} FOCUS
           </span>
           <span className="text-white font-bold uppercase">
             {steps[selectedStep].title}: {steps[selectedStep].actor}
           </span>
-          <span className="text-[#00F2FF] hidden md:inline">
+          <span className="text-[#22D3EE] hidden md:inline">
             // {steps[selectedStep].capitalFlow}
           </span>
         </div>

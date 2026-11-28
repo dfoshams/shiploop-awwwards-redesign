@@ -59,19 +59,19 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-3 sm:py-5 px-3 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-20 sm:py-24 bg-[#020617] border-t border-white/10 relative'
+          : 'py-20 sm:py-24 bg-[#060E1B] border-t border-white/10 relative'
       }`}
     >
       <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
         
         {/* Section Header */}
         <div className={`max-w-3xl ${isPresentationMode ? 'mb-3' : 'mb-10'}`}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
             <Users className="w-3.5 h-3.5" />
             <span>05 · CONTRACTUAL ARCHITECTURE</span>
           </div>
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-3xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            FOUR CHARTER STRUCTURES & SAVINGS FLOW
+            Four charter structures & savings flow
           </h2>
           <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
             Maritime shipping operates under four primary commercial structures. SHIPLOOP aligns fuel responsibilities, verified savings ownership, and debt service across Voyage, Time, Bareboat, and COA contracts.
@@ -87,25 +87,25 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             onClick={() => handleCharterTypeSelect('VOYAGE')}
             className={`p-5 sm:p-6 bg-white/[0.02] border transition-all duration-300 cursor-pointer relative overflow-hidden tech-corner-accent ${
               isVoyage 
-                ? 'border-[#00F2FF] shadow-[0_0_25px_rgba(0,242,255,0.18)] bg-white/5' 
+                ? 'border-[#22D3EE] bg-white/5' 
                 : 'border-white/10 hover:border-white/20 opacity-70 hover:opacity-100'
             }`}
           >
             <div className="flex items-center justify-between mb-3">
               <div className="flex items-center gap-2.5">
-                <div className={`p-2 bg-black border ${isVoyage ? 'border-[#00F2FF]' : 'border-white/20'}`}>
-                  <User className="w-4 h-4 text-[#00F2FF]" />
+                <div className={`p-2 bg-black border ${isVoyage ? 'border-[#22D3EE]' : 'border-white/20'}`}>
+                  <User className="w-4 h-4 text-[#22D3EE]" />
                 </div>
                 <div>
                   <div className="flex items-center gap-1.5">
                     <h3 className="text-sm sm:text-base font-mono font-bold text-white tracking-wider">VOYAGE CHARTER</h3>
                     <SourceButton evidenceId="CHARTER-001" />
                   </div>
-                  <span className="text-[10px] font-mono text-[#00F2FF]">Owner Purchases Fuel</span>
+                  <span className="text-[10px] font-mono text-[#22D3EE]">Owner Purchases Fuel</span>
                 </div>
               </div>
               {isVoyage && (
-                <div className="w-5 h-5 bg-[#00F2FF] text-black flex items-center justify-center font-black text-xs font-mono">
+                <div className="w-5 h-5 bg-[#22D3EE] text-black flex items-center justify-center font-black text-xs font-mono">
                   ✓
                 </div>
               )}
@@ -133,7 +133,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             onClick={() => handleCharterTypeSelect('TIME_CHARTER')}
             className={`p-5 sm:p-6 bg-white/[0.02] border transition-all duration-300 cursor-pointer relative overflow-hidden tech-corner-accent ${
               isTime 
-                ? 'border-emerald-400 shadow-[0_0_25px_rgba(52,211,153,0.18)] bg-white/5' 
+                ? 'border-emerald-400 bg-white/5' 
                 : 'border-white/10 hover:border-white/20 opacity-70 hover:opacity-100'
             }`}
           >
@@ -179,7 +179,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             onClick={() => handleCharterTypeSelect('BAREBOAT')}
             className={`p-5 sm:p-6 bg-white/[0.02] border transition-all duration-300 cursor-pointer relative overflow-hidden tech-corner-accent ${
               isBareboat 
-                ? 'border-[#FFB347] shadow-[0_0_25px_rgba(255,179,71,0.22)] bg-white/5' 
+                ? 'border-[#FFB347] bg-white/5' 
                 : 'border-white/10 hover:border-white/20 opacity-70 hover:opacity-100'
             }`}
           >
@@ -225,7 +225,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             onClick={() => handleCharterTypeSelect('COA')}
             className={`p-5 sm:p-6 bg-white/[0.02] border transition-all duration-300 cursor-pointer relative overflow-hidden tech-corner-accent ${
               isCOA 
-                ? 'border-sky-400 shadow-[0_0_25px_rgba(56,189,248,0.22)] bg-white/5' 
+                ? 'border-sky-400 bg-white/5' 
                 : 'border-white/10 hover:border-white/20 opacity-70 hover:opacity-100'
             }`}
           >
@@ -321,9 +321,9 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                     <span className="text-white font-bold block">Retrofit Savings Rider</span>
                     <span className="text-[9px] text-[#FFB347]">Contractual Clause</span>
                   </div>
-                  <div className="p-2.5 bg-cyan-950/40 border border-[#00F2FF]/40">
-                    <span className="text-[10px] text-[#00F2FF] block">STEP 5</span>
-                    <span className="text-[#00F2FF] font-bold block">Debt Service Swept</span>
+                  <div className="p-2.5 bg-cyan-950/40 border border-[#22D3EE]/40">
+                    <span className="text-[10px] text-[#22D3EE] block">STEP 5</span>
+                    <span className="text-[#22D3EE] font-bold block">Debt Service Swept</span>
                     <span className="text-[9px] text-white/40">₹{result.annualRepaymentINR.toFixed(2)} Cr Amortized</span>
                   </div>
                   <div className="p-2.5 bg-emerald-950/40 border border-emerald-500/40">
@@ -338,7 +338,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 
                 {/* Ledger 1: Charterer Side */}
-                <div className="p-5 bg-[#020617] border border-[#FFB347]/40 space-y-3">
+                <div className="p-5 bg-[#060E1B] border border-[#FFB347]/40 space-y-3">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
                     <span className="text-xs font-mono font-bold text-[#FFB347] uppercase">
                       CHARTERER'S FUEL COST & SAVING LEDGER
@@ -369,9 +369,9 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                 </div>
 
                 {/* Ledger 2: Shipowner & Bank Side */}
-                <div className="p-5 bg-[#020617] border border-[#00F2FF]/40 space-y-3">
+                <div className="p-5 bg-[#060E1B] border border-[#22D3EE]/40 space-y-3">
                   <div className="flex items-center justify-between border-b border-white/10 pb-2">
-                    <span className="text-xs font-mono font-bold text-[#00F2FF] uppercase">
+                    <span className="text-xs font-mono font-bold text-[#22D3EE] uppercase">
                       SHIPOWNER'S FINANCING & BANK REPAYMENT
                     </span>
                     <span className="text-[10px] text-white/40 font-mono">FINANCING POOL</span>
@@ -382,14 +382,14 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                       <span className="text-emerald-400 font-bold">₹0.00 (100% Non-Recourse)</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-white/5">
-                      <span className="text-[#00F2FF]">Contractual Escrow Inflow:</span>
-                      <span className="text-[#00F2FF] font-bold">+₹{result.availableVerifiedSavingsINR.toFixed(2)} Cr/yr</span>
+                      <span className="text-[#22D3EE]">Contractual Escrow Inflow:</span>
+                      <span className="text-[#22D3EE] font-bold">+₹{result.availableVerifiedSavingsINR.toFixed(2)} Cr/yr</span>
                     </div>
                     <div className="flex justify-between py-1 border-b border-white/5">
                       <span className="text-[#FFB347]">Senior Bank Debt Service:</span>
                       <span className="text-[#FFB347] font-bold">-₹{result.annualRepaymentINR.toFixed(2)} Cr/yr</span>
                     </div>
-                    <div className="flex justify-between py-1.5 bg-[#00F2FF]/10 px-2 border border-[#00F2FF]/30">
+                    <div className="flex justify-between py-1.5 bg-[#22D3EE]/10 px-2 border border-[#22D3EE]/30">
                       <span className="text-white font-bold">Shipowner Annual Operational Surplus:</span>
                       <span className="text-emerald-300 font-black">+₹{result.ownerBaseTermAnnualSurplusINR.toFixed(2)} Cr/yr</span>
                     </div>
@@ -404,7 +404,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Slider for Bareboat Contractual Split */}
               <div className="space-y-3 pt-2">
                 <div className="flex justify-between text-xs font-mono">
-                  <span className="text-[#00F2FF] font-bold">
+                  <span className="text-[#22D3EE] font-bold">
                     Financing & Debt Support Share: {100 - params.chartererSavingsSharePercent}%
                   </span>
                   <span className="text-[#FFB347] font-bold">
@@ -485,9 +485,9 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                     <span className="text-white font-bold block">Savings-Sharing Mechanism</span>
                     <span className="text-[9px] text-emerald-400">BIMCO Green Rider</span>
                   </div>
-                  <div className="p-2.5 bg-cyan-950/40 border border-[#00F2FF]/40">
-                    <span className="text-[10px] text-[#00F2FF] block">PHASE 4</span>
-                    <span className="text-[#00F2FF] font-bold block">Portion Supports Financing</span>
+                  <div className="p-2.5 bg-cyan-950/40 border border-[#22D3EE]/40">
+                    <span className="text-[10px] text-[#22D3EE] block">PHASE 4</span>
+                    <span className="text-[#22D3EE] font-bold block">Portion Supports Financing</span>
                     <span className="text-[9px] text-white/40">Swept into Senior Escrow</span>
                   </div>
                 </div>
@@ -496,7 +496,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               {/* Split Slider */}
               <div className="space-y-3">
                 <div className="flex justify-between text-xs font-mono">
-                  <span className="text-[#00F2FF] font-bold">
+                  <span className="text-[#22D3EE] font-bold">
                     Shipowner & Debt Pool: {100 - params.chartererSavingsSharePercent}%
                   </span>
                   <span className="text-emerald-300 font-bold">
@@ -525,8 +525,8 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
 
               {/* Split Breakdown Result Tiles */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-4 bg-[#020617] border border-[#00F2FF]/30 space-y-1.5">
-                  <div className="text-[10px] font-mono text-[#00F2FF] uppercase tracking-wider">SHIPOWNER & FINANCING POOL</div>
+                <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/30 space-y-1.5">
+                  <div className="text-[10px] font-mono text-[#22D3EE] uppercase tracking-wider">SHIPOWNER & FINANCING POOL</div>
                   <div className="text-xl font-mono font-bold text-white">
                     ₹{result.availableVerifiedSavingsINR.toFixed(2)} Cr / yr
                   </div>
@@ -537,7 +537,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                   </div>
                 </div>
 
-                <div className="p-4 bg-[#020617] border border-emerald-500/30 space-y-1.5">
+                <div className="p-4 bg-[#060E1B] border border-emerald-500/30 space-y-1.5">
                   <div className="text-[10px] font-mono text-emerald-400 uppercase tracking-wider">TIME CHARTERER DIRECT DISCOUNT</div>
                   <div className="text-xl font-mono font-bold text-emerald-300">
                     +₹{result.chartererRetainedINR.toFixed(2)} Cr / yr
@@ -558,15 +558,15 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
 
           {/* VOYAGE CHARTER PANEL */}
           {isVoyage && (
-            <div className="p-6 sm:p-8 bg-white/[0.02] border border-[#00F2FF]/50 shadow-2xl backdrop-blur-md space-y-6 tech-corner-accent">
+            <div className="p-6 sm:p-8 bg-white/[0.02] border border-[#22D3EE]/50 shadow-2xl backdrop-blur-md space-y-6 tech-corner-accent">
               
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-white/10">
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs font-mono font-bold text-[#00F2FF] uppercase tracking-wider">
+                    <span className="text-xs font-mono font-bold text-[#22D3EE] uppercase tracking-wider">
                       VOYAGE CHARTER · DIRECT REPAYMENT SWEEP
                     </span>
-                    <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-[#00F2FF]/20 text-[#00F2FF] border border-[#00F2FF]/40">
+                    <span className="px-2 py-0.5 text-[9px] font-mono uppercase bg-[#22D3EE]/20 text-[#22D3EE] border border-[#22D3EE]/40">
                       NATURAL INCENTIVE ALIGNMENT
                     </span>
                   </div>
@@ -577,19 +577,19 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
 
                 <div className="flex items-center gap-2 font-mono text-xs text-white/80 bg-black/60 px-3 py-1.5 border border-white/10 self-start sm:self-auto shrink-0">
                   <span>Gross & Escrow Pool:</span>
-                  <span className="text-[#00F2FF] font-bold">₹{result.grossAnnualSavingsINR.toFixed(2)} Cr/yr</span>
+                  <span className="text-[#22D3EE] font-bold">₹{result.grossAnnualSavingsINR.toFixed(2)} Cr/yr</span>
                 </div>
               </div>
 
               {/* Conceptual Flow Diagram for Voyage Charter */}
               <div className="p-4 bg-black/50 border border-white/10 space-y-2">
-                <div className="text-[10px] font-mono text-[#00F2FF] uppercase font-bold tracking-wider">
+                <div className="text-[10px] font-mono text-[#22D3EE] uppercase font-bold tracking-wider">
                   CONCEPTUAL SAVINGS FLOW · VOYAGE CHARTER
                 </div>
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-xs font-mono">
                   <div className="p-2.5 bg-white/5 border border-white/10">
                     <span className="text-[10px] text-white/50 block">PHASE 1</span>
-                    <span className="text-[#00F2FF] font-bold block">Owner Pays Fuel</span>
+                    <span className="text-[#22D3EE] font-bold block">Owner Pays Fuel</span>
                     <span className="text-[9px] text-white/40">Buys Bunker Directly</span>
                   </div>
                   <div className="p-2.5 bg-white/5 border border-white/10">
@@ -597,8 +597,8 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                     <span className="text-emerald-400 font-bold block">Owner Receives Savings</span>
                     <span className="text-[9px] text-white/40">100% Retained on Ledger</span>
                   </div>
-                  <div className="p-2.5 bg-cyan-950/40 border border-[#00F2FF]/40">
-                    <span className="text-[10px] text-[#00F2FF] block">PHASE 3</span>
+                  <div className="p-2.5 bg-cyan-950/40 border border-[#22D3EE]/40">
+                    <span className="text-[10px] text-[#22D3EE] block">PHASE 3</span>
                     <span className="text-white font-bold block">Debt Service Sweep</span>
                     <span className="text-[9px] text-cyan-300">₹{result.annualRepaymentINR.toFixed(2)} Cr/yr</span>
                   </div>
@@ -611,19 +611,19 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 bg-[#020617] border border-white/10 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-white/10 space-y-1">
                   <span className="text-[10px] text-white/50 uppercase">CHARTERER DEDUCTION</span>
                   <div className="text-xl font-mono font-bold text-white">₹0.00 Cr/yr</div>
                   <p className="text-[11px] text-white/50">Charterer buys cargo transport, not fuel.</p>
                 </div>
 
-                <div className="p-4 bg-[#020617] border border-[#FFB347]/40 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-[#FFB347]/40 space-y-1">
                   <span className="text-[10px] text-[#FFB347] uppercase">SCHEDULED DEBT SERVICE</span>
                   <div className="text-xl font-mono font-bold text-[#FFB347]">₹{result.annualRepaymentINR.toFixed(2)} Cr/yr</div>
                   <p className="text-[11px] text-white/50">Amortizes ₹{result.financedAmountINR.toFixed(2)} Cr principal over {result.baseTenureYears} yrs.</p>
                 </div>
 
-                <div className="p-4 bg-[#020617] border border-emerald-500/40 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-emerald-500/40 space-y-1">
                   <span className="text-[10px] text-emerald-400 uppercase">OWNER BASE SURPLUS</span>
                   <div className="text-xl font-mono font-bold text-emerald-300">+₹{result.ownerBaseTermAnnualSurplusINR.toFixed(2)} Cr/yr</div>
                   <p className="text-[11px] text-white/50">Free operational cashflow above debt coverage (DSCR {result.debtServiceCoverageRatio.toFixed(2)}x).</p>
@@ -684,9 +684,9 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                     <span className="text-white font-bold block">Savings Accrue to Owner</span>
                     <span className="text-[9px] text-sky-300">Under COA Freight Terms</span>
                   </div>
-                  <div className="p-2.5 bg-cyan-950/40 border border-[#00F2FF]/40">
-                    <span className="text-[10px] text-[#00F2FF] block">STEP 4</span>
-                    <span className="text-[#00F2FF] font-bold block">Debt Service Swept</span>
+                  <div className="p-2.5 bg-cyan-950/40 border border-[#22D3EE]/40">
+                    <span className="text-[10px] text-[#22D3EE] block">STEP 4</span>
+                    <span className="text-[#22D3EE] font-bold block">Debt Service Swept</span>
                     <span className="text-[9px] text-white/40">₹{result.annualRepaymentINR.toFixed(2)} Cr/yr</span>
                   </div>
                   <div className="p-2.5 bg-emerald-950/40 border border-emerald-500/40">
@@ -698,19 +698,19 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <div className="p-4 bg-[#020617] border border-sky-400/30 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-sky-400/30 space-y-1">
                   <span className="text-[10px] text-sky-300 uppercase">CARGO COMMITMENT EFFICIENCY</span>
                   <div className="text-xl font-mono font-bold text-white">7.5% Fuel Saved</div>
                   <p className="text-[11px] text-white/60">Delivers {result.annualFuelSavedTonnes.toLocaleString()} MT bunker reduction across fleet voyages.</p>
                 </div>
 
-                <div className="p-4 bg-[#020617] border border-[#FFB347]/40 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-[#FFB347]/40 space-y-1">
                   <span className="text-[10px] text-[#FFB347] uppercase">ANNUAL DEBT SERVICE</span>
                   <div className="text-xl font-mono font-bold text-[#FFB347]">₹{result.annualRepaymentINR.toFixed(2)} Cr/yr</div>
                   <p className="text-[11px] text-white/60">Fully serviced from verified fuel reductions without impacting charterer freight rates.</p>
                 </div>
 
-                <div className="p-4 bg-[#020617] border border-emerald-500/40 space-y-1">
+                <div className="p-4 bg-[#060E1B] border border-emerald-500/40 space-y-1">
                   <span className="text-[10px] text-emerald-400 uppercase">OWNER FREE SURPLUS</span>
                   <div className="text-xl font-mono font-bold text-emerald-300">+₹{result.ownerBaseTermAnnualSurplusINR.toFixed(2)} Cr/yr</div>
                   <p className="text-[11px] text-white/60">Retained entirely by owner. 10-Year cumulative net benefit: ₹{result.tenYearCumulativeNetOwnerBenefitINR.toFixed(2)} Cr.</p>
@@ -732,8 +732,8 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-white/10">
             <div>
-              <span className="text-xs font-mono font-bold text-[#00F2FF] uppercase tracking-wider flex items-center gap-1.5">
-                <Scale className="w-3.5 h-3.5 text-[#00F2FF]" />
+              <span className="text-xs font-mono font-bold text-[#22D3EE] uppercase tracking-wider flex items-center gap-1.5">
+                <Scale className="w-3.5 h-3.5 text-[#22D3EE]" />
                 <span>CROSS-CHARTER COMPARISON · HOW SAVINGS MOVE</span>
               </span>
               <h3 className="text-lg font-mono font-black text-white uppercase mt-0.5">
@@ -748,10 +748,10 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
             
             {/* Column 1: VOYAGE CHARTER */}
-            <div className={`p-4 bg-[#020617] border ${isVoyage ? 'border-[#00F2FF] bg-[#00F2FF]/5' : 'border-white/10'} space-y-3`}>
+            <div className={`p-4 bg-[#060E1B] border ${isVoyage ? 'border-[#22D3EE] bg-[#22D3EE]/5' : 'border-white/10'} space-y-3`}>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white uppercase">VOYAGE CHARTER</span>
-                <span className="text-[9px] font-mono text-[#00F2FF] border border-[#00F2FF]/40 px-1.5 py-0.5">SPOT TRADE</span>
+                <span className="text-[9px] font-mono text-[#22D3EE] border border-[#22D3EE]/40 px-1.5 py-0.5">SPOT TRADE</span>
               </div>
 
               {/* Sequential Path */}
@@ -766,7 +766,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                   Owner receives fuel savings
                 </div>
                 <div className="text-center text-white/30 text-[10px]">↓</div>
-                <div className="p-2 bg-cyan-950/20 border border-[#00F2FF]/30 text-[#00F2FF]">
+                <div className="p-2 bg-cyan-950/20 border border-[#22D3EE]/30 text-[#22D3EE]">
                   <span className="text-[9px] text-white/40 block">3. DEBT SERVICE</span>
                   Senior debt service swept
                 </div>
@@ -784,7 +784,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             </div>
 
             {/* Column 2: TIME CHARTER */}
-            <div className={`p-4 bg-[#020617] border ${isTime ? 'border-emerald-400 bg-emerald-950/10' : 'border-white/10'} space-y-3`}>
+            <div className={`p-4 bg-[#060E1B] border ${isTime ? 'border-emerald-400 bg-emerald-950/10' : 'border-white/10'} space-y-3`}>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white uppercase">TIME CHARTER</span>
                 <span className="text-[9px] font-mono text-emerald-400 border border-emerald-500/40 px-1.5 py-0.5">BIMCO GREEN</span>
@@ -807,7 +807,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                   Savings-sharing mechanism
                 </div>
                 <div className="text-center text-white/30 text-[10px]">↓</div>
-                <div className="p-2 bg-cyan-950/20 border border-[#00F2FF]/30 text-[#00F2FF] font-bold">
+                <div className="p-2 bg-cyan-950/20 border border-[#22D3EE]/30 text-[#22D3EE] font-bold">
                   <span className="text-[9px] text-white/40 block">4. FINANCING ALLOCATION</span>
                   Agreed portion supports financing
                 </div>
@@ -820,7 +820,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             </div>
 
             {/* Column 3: BAREBOAT CHARTER */}
-            <div className={`p-4 bg-[#020617] border ${isBareboat ? 'border-[#FFB347] bg-[#FFB347]/10' : 'border-white/10'} space-y-3`}>
+            <div className={`p-4 bg-[#060E1B] border ${isBareboat ? 'border-[#FFB347] bg-[#FFB347]/10' : 'border-white/10'} space-y-3`}>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white uppercase">BAREBOAT CHARTER</span>
                 <span className="text-[9px] font-mono text-[#FFB347] border border-[#FFB347]/40 px-1.5 py-0.5">FULL OPEX</span>
@@ -843,7 +843,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                   Retrofit savings rider
                 </div>
                 <div className="text-center text-white/30 text-[10px]">↓</div>
-                <div className="p-2 bg-cyan-950/20 border border-[#00F2FF]/30 text-[#00F2FF] font-bold">
+                <div className="p-2 bg-cyan-950/20 border border-[#22D3EE]/30 text-[#22D3EE] font-bold">
                   <span className="text-[9px] text-white/40 block">4. FINANCING SUPPORT</span>
                   Agreed portion supports financing
                 </div>
@@ -856,7 +856,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
             </div>
 
             {/* Column 4: CONTRACT OF AFFREIGHTMENT */}
-            <div className={`p-4 bg-[#020617] border ${isCOA ? 'border-sky-400 bg-sky-950/10' : 'border-white/10'} space-y-3`}>
+            <div className={`p-4 bg-[#060E1B] border ${isCOA ? 'border-sky-400 bg-sky-950/10' : 'border-white/10'} space-y-3`}>
               <div className="flex items-center justify-between">
                 <span className="text-xs font-mono font-bold text-white uppercase">COA</span>
                 <span className="text-[9px] font-mono text-sky-400 border border-sky-500/40 px-1.5 py-0.5">VOLUME BASIS</span>
@@ -874,7 +874,7 @@ export const CharterSimulator: React.FC<CharterSimulatorProps> = ({
                   Owner receives verified fuel savings
                 </div>
                 <div className="text-center text-white/30 text-[10px]">↓</div>
-                <div className="p-2 bg-cyan-950/20 border border-[#00F2FF]/30 text-[#00F2FF]">
+                <div className="p-2 bg-cyan-950/20 border border-[#22D3EE]/30 text-[#22D3EE]">
                   <span className="text-[9px] text-white/40 block">3. DEBT SERVICE</span>
                   Debt service swept from savings
                 </div>

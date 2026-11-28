@@ -47,23 +47,23 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
   }, [phase, isPaused, isPresentationMode, onSequenceComplete]);
 
   return (
-    <div className="relative w-full rounded-xl overflow-hidden border border-white/10 bg-[#020617] p-6 sm:p-8 lg:p-10 shadow-2xl">
+    <div className="relative w-full rounded-xl overflow-hidden border border-white/10 bg-[#060E1B] p-6 sm:p-8 lg:p-10 shadow-2xl">
       {/* Dynamic Deep Ocean Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#020617] via-[#030d22] to-[#020617] opacity-90" />
+      <div className="absolute inset-0 bg-gradient-to-b from-[#060E1B] via-[#030d22] to-[#060E1B] opacity-90" />
       
       {/* Tech Grid Underlay */}
       <div className="absolute inset-0 tech-grid-dense opacity-20 pointer-events-none" />
 
       {/* Atmospheric Radar Scan Line */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none opacity-25">
-        <div className="w-full h-1 bg-gradient-to-r from-transparent via-[#00F2FF] to-transparent animate-pulse" />
+        <div className="w-full h-1 bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent animate-pulse" />
       </div>
 
       <div className="relative z-10 flex flex-col items-center text-center">
         
         {/* Real-World Benchmark Badge */}
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[11px] font-mono font-bold tracking-wider mb-6 uppercase">
-          <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
+          <span className="w-2 h-2 rounded-full bg-emerald-400" />
           <span>REAL-WORLD BENCHMARK</span>
           <span className="text-white/40">|</span>
           <span className="text-white/70">PROVEN FINANCING LOGIC</span>
@@ -75,7 +75,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
           {/* Wave & Sea Baseline Line */}
           <div className="absolute bottom-12 left-8 right-8 h-[2px] bg-gradient-to-r from-transparent via-cyan-500/30 to-transparent">
             <div className="w-full h-full relative overflow-hidden">
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#00F2FF] to-transparent opacity-50 animate-[dash_4s_linear_infinite]" />
+              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent opacity-50 animate-[dash_4s_linear_infinite]" />
             </div>
           </div>
 
@@ -91,7 +91,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
             className="relative flex flex-col items-center"
           >
             {/* Vessel Silhouette Card */}
-            <div className="relative w-64 sm:w-80 h-32 bg-slate-900/90 border border-cyan-500/30 rounded-lg p-3 backdrop-blur-md flex flex-col justify-between shadow-[0_0_30px_rgba(0,242,255,0.15)]">
+            <div className="relative w-64 sm:w-80 h-32 bg-slate-900/90 border border-cyan-500/30 rounded-lg p-3 backdrop-blur-md flex flex-col justify-between">
               
               {/* Vessel Header */}
               <div className="flex items-center justify-between text-[10px] font-mono border-b border-white/10 pb-1.5">
@@ -167,7 +167,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
                     exit={{ opacity: 0 }}
                     className="flex items-center gap-2 px-3 py-1 bg-cyan-500/20 border border-cyan-500/40 rounded-full text-cyan-300 text-xs font-mono"
                   >
-                    <Zap className="w-3.5 h-3.5 text-[#00F2FF]" />
+                    <Zap className="w-3.5 h-3.5 text-[#22D3EE]" />
                     <span>AIR LUBRICATION & EFFICIENCY DEVICES INSTALLED</span>
                   </motion.div>
                 )}
@@ -178,7 +178,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 text-xs font-mono font-bold shadow-[0_0_15px_rgba(16,185,129,0.3)]"
+                    className="flex items-center gap-2 px-3 py-1 bg-emerald-500/20 border border-emerald-500/40 rounded-full text-emerald-300 text-xs font-mono font-bold"
                   >
                     <TrendingDown className="w-3.5 h-3.5 text-emerald-400" />
                     <span>FUEL BURNING REDUCED BY 10%–20% • SURPLUS CASH GENERATED</span>
@@ -191,7 +191,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
                     initial={{ opacity: 0, scale: 0.9 }}
                     animate={{ opacity: 1, scale: 1 }}
                     exit={{ opacity: 0 }}
-                    className="flex items-center gap-2 px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs font-mono font-bold shadow-[0_0_20px_rgba(99,102,241,0.3)]"
+                    className="flex items-center gap-2 px-3 py-1 bg-indigo-500/20 border border-indigo-500/40 rounded-full text-indigo-300 text-xs font-mono font-bold"
                   >
                     <ArrowRight className="w-3.5 h-3.5 text-indigo-400" />
                     <span>SAVINGS BECOME REPAYMENT STREAM • AMORTIZING DEBT OFF-BALANCE-SHEET</span>
@@ -205,7 +205,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
                     animate={{ opacity: 1, scale: 1 }}
                     className="flex flex-col items-center gap-1"
                   >
-                    <div className="flex items-center gap-2 px-4 py-1.5 bg-emerald-950/80 border border-emerald-400/60 rounded-full text-emerald-300 text-xs sm:text-sm font-mono font-extrabold tracking-wider shadow-[0_0_25px_rgba(16,185,129,0.4)]">
+                    <div className="flex items-center gap-2 px-4 py-1.5 bg-emerald-950/80 border border-emerald-400/60 rounded-full text-emerald-300 text-xs sm:text-sm font-mono font-extrabold tracking-wider">
                       <ShieldCheck className="w-4 h-4 text-emerald-400" />
                       <span>THE FEET FINANCING REVOLUTION</span>
                     </div>
@@ -231,7 +231,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
               onClick={() => setPhase(idx)}
               className={`px-2 py-1 rounded text-[10px] font-mono transition-all ${
                 phase === idx 
-                  ? 'bg-emerald-500 text-slate-950 font-bold shadow-[0_0_10px_rgba(16,185,129,0.5)]' 
+                  ? 'bg-emerald-500 text-slate-950 font-bold' 
                   : phase > idx
                   ? 'bg-emerald-950/60 text-emerald-400/80 border border-emerald-800/50'
                   : 'bg-white/5 text-white/40 border border-white/10'
@@ -255,7 +255,7 @@ export const FeetCinematicIntro: React.FC<FeetCinematicIntroProps> = ({
           </div>
 
           {/* Central Strategic Statement (HOLD) */}
-          <div className="relative p-4 sm:p-5 rounded-lg bg-slate-900/90 border border-emerald-500/40 shadow-[0_0_30px_rgba(16,185,129,0.2)]">
+          <div className="relative p-4 sm:p-5 rounded-lg bg-slate-900/90 border border-emerald-500/40">
             <div className="text-lg sm:text-2xl font-bold text-white font-mono tracking-tight">
               "FEET PROVES THE MECHANISM."
             </div>

@@ -71,7 +71,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       status: 'VERIFIED',
       channelType: 'POTENTIAL CHANNEL',
       icon: Sparkles,
-      accentColor: '#00F2FF', // Cyan
+      accentColor: '#22D3EE', // Cyan
       description: 'Potential allocation through ESG lending mandates and multilateral climate transition facilities.',
     },
     {
@@ -92,7 +92,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       sublabel: 'Structuring Platform • Underwriting • Oracle Escrow',
       status: 'PROPOSED',
       icon: Layers,
-      accentColor: '#00F2FF', // Cyan
+      accentColor: '#22D3EE', // Cyan
       description: 'Closed-loop financial orchestration: models baselines, structures SPV escrow, monitors telemetry, and triggers amortization.',
     },
     {
@@ -132,7 +132,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       sublabel: 'Cochin Shipyard / Indian Drydock Installation',
       status: 'PROPOSED',
       icon: Zap,
-      accentColor: '#00F2FF',
+      accentColor: '#22D3EE',
       description: 'Hardware integrated during routine special survey drydock without off-hire trade disruption.',
     },
     {
@@ -162,7 +162,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       sublabel: 'Automated Escrow Waterfall Settlement',
       status: 'PROPOSED',
       icon: Coins,
-      accentColor: '#00F2FF',
+      accentColor: '#22D3EE',
       description: 'Platform sweeps verified savings directly from fuel account to service debt before distributing owner dividend.',
     },
     {
@@ -196,7 +196,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
   const selectedNode = nodes.find((n) => n.id === selectedNodeId) || nodes[3];
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-4 sm:p-6 space-y-6 font-mono relative overflow-hidden">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-4 sm:p-6 space-y-6 font-mono relative overflow-hidden">
       
       {/* Background Subtle Waveform Grid */}
       <div className="absolute inset-0 tech-grid-dense opacity-20 pointer-events-none" />
@@ -205,8 +205,8 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-white/10 pb-4 relative z-10">
         <div>
           <div className="flex items-center gap-2">
-            <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
-            <span className="text-xs font-bold uppercase tracking-widest text-[#00F2FF]">
+            <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
+            <span className="text-xs font-bold uppercase tracking-widest text-[#22D3EE]">
               FINANCIAL ARCHITECTURE · CLOSED-LOOP DEPLOYMENT
             </span>
           </div>
@@ -216,7 +216,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
         </div>
 
         <div className="flex flex-wrap items-center gap-2 text-[10px]">
-          <div className="px-2.5 py-1 bg-white/5 border border-[#00F2FF]/40 text-[#00F2FF] font-bold uppercase">
+          <div className="px-2.5 py-1 bg-white/5 border border-[#22D3EE]/40 text-[#22D3EE] font-bold uppercase">
             PROPOSED INDIA MODEL
           </div>
           <span className="text-white/40 hidden md:inline">
@@ -244,7 +244,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                   onClick={() => handleNodeClick(node)}
                   className={`p-3.5 border transition-all cursor-pointer relative overflow-hidden ${
                     isSelected
-                      ? 'border-[#10B981] bg-[#10B981]/15 shadow-[0_0_20px_rgba(16,185,129,0.3)]'
+                      ? 'border-[#10B981] bg-[#10B981]/15'
                       : isLit
                       ? 'border-emerald-500/40 bg-emerald-500/5 hover:border-emerald-400'
                       : 'border-white/10 bg-white/[0.02] opacity-40'
@@ -273,10 +273,10 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
 
             {/* Vertical Flow Vector 1 */}
             <div className="flex justify-center my-0.5">
-              <div className="h-6 w-0.5 bg-gradient-to-b from-[#10B981] to-[#00F2FF] relative">
+              <div className="h-6 w-0.5 bg-gradient-to-b from-[#10B981] to-[#22D3EE] relative">
                 {activeStep >= 1 && (
                   <span 
-                    className="absolute w-2 h-2 rounded-full bg-[#00F2FF] -left-[3px] shadow-[0_0_8px_#00F2FF]"
+                    className="absolute w-2 h-2 rounded-full bg-[#22D3EE] -left-[3px]"
                     style={{ top: `${particleOffset}%` }}
                   />
                 )}
@@ -293,15 +293,15 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                   onClick={() => handleNodeClick(node)}
                   className={`p-3.5 border transition-all cursor-pointer relative ${
                     isSelected
-                      ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_20px_rgba(0,242,255,0.3)]'
+                      ? 'border-[#22D3EE] bg-[#22D3EE]/15'
                       : isLit
-                      ? 'border-[#00F2FF]/40 bg-[#00F2FF]/5 hover:border-[#00F2FF]'
+                      ? 'border-[#22D3EE]/40 bg-[#22D3EE]/5 hover:border-[#22D3EE]'
                       : 'border-white/10 bg-white/[0.02] opacity-40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <div className="p-1.5 bg-[#00F2FF]/20 text-[#00F2FF] border border-[#00F2FF]/40 rounded-sm">
+                      <div className="p-1.5 bg-[#22D3EE]/20 text-[#22D3EE] border border-[#22D3EE]/40 rounded-sm">
                         <node.icon className="w-4 h-4" />
                       </div>
                       <div>
@@ -312,7 +312,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                         <span className="text-[11px] text-white/60 block">{node.sublabel}</span>
                       </div>
                     </div>
-                    <span className="text-[9px] px-1.5 py-0.5 bg-white/5 border border-white/20 text-[#00F2FF] uppercase font-bold">
+                    <span className="text-[9px] px-1.5 py-0.5 bg-white/5 border border-white/20 text-[#22D3EE] uppercase font-bold">
                       POTENTIAL CHANNEL
                     </span>
                   </div>
@@ -322,10 +322,10 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
 
             {/* Vertical Flow Vector 2 */}
             <div className="flex justify-center my-0.5">
-              <div className="h-6 w-0.5 bg-gradient-to-b from-[#00F2FF] to-[#38BDF8] relative">
+              <div className="h-6 w-0.5 bg-gradient-to-b from-[#22D3EE] to-[#38BDF8] relative">
                 {activeStep >= 2 && (
                   <span 
-                    className="absolute w-2 h-2 rounded-full bg-[#38BDF8] -left-[3px] shadow-[0_0_8px_#38BDF8]"
+                    className="absolute w-2 h-2 rounded-full bg-[#38BDF8] -left-[3px]"
                     style={{ top: `${particleOffset}%` }}
                   />
                 )}
@@ -342,7 +342,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                   onClick={() => handleNodeClick(node)}
                   className={`p-3.5 border transition-all cursor-pointer relative ${
                     isSelected
-                      ? 'border-[#38BDF8] bg-[#38BDF8]/15 shadow-[0_0_20px_rgba(56,189,248,0.3)]'
+                      ? 'border-[#38BDF8] bg-[#38BDF8]/15'
                       : isLit
                       ? 'border-[#38BDF8]/40 bg-[#38BDF8]/5 hover:border-[#38BDF8]'
                       : 'border-white/10 bg-white/[0.02] opacity-40'
@@ -370,12 +370,12 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
             })()}
 
             {/* Vertical Flow Vector 3 (Capital Influx to SHIPLOOP) */}
-            <div className="flex justify-center items-center gap-2 my-0.5 text-[10px] text-[#00F2FF]">
+            <div className="flex justify-center items-center gap-2 my-0.5 text-[10px] text-[#22D3EE]">
               <span className="tracking-widest">₹ 100% NON-RECOURSE FINANCING</span>
-              <div className="h-6 w-0.5 bg-gradient-to-b from-[#38BDF8] to-[#00F2FF] relative">
+              <div className="h-6 w-0.5 bg-gradient-to-b from-[#38BDF8] to-[#22D3EE] relative">
                 {activeStep >= 3 && (
                   <span 
-                    className="absolute w-2 h-2 rounded-full bg-[#00F2FF] -left-[3px] shadow-[0_0_8px_#00F2FF]"
+                    className="absolute w-2 h-2 rounded-full bg-[#22D3EE] -left-[3px]"
                     style={{ top: `${particleOffset}%` }}
                   />
                 )}
@@ -392,15 +392,15 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                   onClick={() => handleNodeClick(node)}
                   className={`p-4 border-2 transition-all cursor-pointer relative tech-corner-accent ${
                     isSelected
-                      ? 'border-[#00F2FF] bg-[#00F2FF]/20 shadow-[0_0_30px_rgba(0,242,255,0.45)]'
+                      ? 'border-[#22D3EE] bg-[#22D3EE]/20'
                       : isLit
-                      ? 'border-[#00F2FF]/60 bg-[#00F2FF]/10 hover:border-[#00F2FF]'
+                      ? 'border-[#22D3EE]/60 bg-[#22D3EE]/10 hover:border-[#22D3EE]'
                       : 'border-white/15 bg-white/[0.03] opacity-40'
                   }`}
                 >
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-3">
-                      <div className="p-2 bg-[#00F2FF] text-black rounded-sm shadow-[0_0_15px_rgba(0,242,255,0.7)]">
+                      <div className="p-2 bg-[#22D3EE] text-black rounded-sm">
                         <node.icon className="w-5 h-5 font-black" />
                       </div>
                       <div>
@@ -408,11 +408,11 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                           <span className="text-sm sm:text-base font-black text-white uppercase tracking-wider">
                             {node.label}
                           </span>
-                          <span className="text-[9px] px-2 py-0.5 bg-[#00F2FF] text-black font-black uppercase rounded-xs">
+                          <span className="text-[9px] px-2 py-0.5 bg-[#22D3EE] text-black font-black uppercase rounded-xs">
                             CORE ORCHESTRATOR
                           </span>
                         </div>
-                        <span className="text-xs text-[#00F2FF] block mt-0.5">{node.sublabel}</span>
+                        <span className="text-xs text-[#22D3EE] block mt-0.5">{node.sublabel}</span>
                       </div>
                     </div>
                     <EvidenceMarker type="PROPOSED" id="IND-CORE" inline={true} />
@@ -436,14 +436,14 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                       onClick={() => handleNodeClick(node)}
                       className={`p-3 border transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-[#00F2FF] bg-white/10 shadow-[0_0_15px_rgba(0,242,255,0.25)]'
+                          ? 'border-[#22D3EE] bg-white/10'
                           : isLit
                           ? 'border-white/20 bg-white/[0.03] hover:border-white/40'
                           : 'border-white/10 bg-white/[0.01] opacity-40'
                       }`}
                     >
                       <div className="flex items-center gap-2 mb-1">
-                        <node.icon className="w-3.5 h-3.5 text-[#00F2FF]" />
+                        <node.icon className="w-3.5 h-3.5 text-[#22D3EE]" />
                         <span className="text-xs font-bold text-white uppercase truncate">{node.label}</span>
                       </div>
                       <span className="text-[10px] text-white/60 block line-clamp-2 leading-tight">
@@ -460,10 +460,10 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
 
             {/* Convergence to Retrofit -> Fuel Savings -> Verified Savings */}
             <div className="flex justify-center my-0.5">
-              <div className="h-6 w-0.5 bg-gradient-to-b from-[#00F2FF] to-[#F59E0B] relative">
+              <div className="h-6 w-0.5 bg-gradient-to-b from-[#22D3EE] to-[#F59E0B] relative">
                 {activeStep >= 5 && (
                   <span 
-                    className="absolute w-2 h-2 rounded-full bg-[#F59E0B] -left-[3px] shadow-[0_0_8px_#F59E0B]"
+                    className="absolute w-2 h-2 rounded-full bg-[#F59E0B] -left-[3px]"
                     style={{ top: `${particleOffset}%` }}
                   />
                 )}
@@ -480,7 +480,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                   onClick={() => handleNodeClick(node)}
                   className={`p-3 border transition-all cursor-pointer ${
                     isSelected
-                      ? 'border-[#F59E0B] bg-[#F59E0B]/15 shadow-[0_0_20px_rgba(245,158,11,0.3)]'
+                      ? 'border-[#F59E0B] bg-[#F59E0B]/15'
                       : isLit
                       ? 'border-[#F59E0B]/40 bg-[#F59E0B]/5 hover:border-[#F59E0B]'
                       : 'border-white/10 bg-white/[0.02] opacity-40'
@@ -508,7 +508,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                     onClick={() => handleNodeClick(node)}
                     className={`p-3 border transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#10B981] bg-[#10B981]/15 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                        ? 'border-[#10B981] bg-[#10B981]/15'
                         : isLit
                         ? 'border-emerald-500/40 bg-emerald-500/5 hover:border-emerald-400'
                         : 'border-white/10 bg-white/[0.02] opacity-40'
@@ -543,18 +543,18 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                     onClick={() => handleNodeClick(node)}
                     className={`p-3 border transition-all cursor-pointer ${
                       isSelected
-                        ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_15px_rgba(0,242,255,0.3)]'
+                        ? 'border-[#22D3EE] bg-[#22D3EE]/15'
                         : isLit
-                        ? 'border-[#00F2FF]/40 bg-[#00F2FF]/5'
+                        ? 'border-[#22D3EE]/40 bg-[#22D3EE]/5'
                         : 'border-white/10 bg-white/[0.02] opacity-40'
                     }`}
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex items-center gap-2">
-                        <node.icon className="w-4 h-4 text-[#00F2FF]" />
+                        <node.icon className="w-4 h-4 text-[#22D3EE]" />
                         <span className="text-xs font-bold text-white uppercase">{node.label}</span>
                       </div>
-                      <span className="text-[10px] text-[#00F2FF]">{node.sublabel}</span>
+                      <span className="text-[10px] text-[#22D3EE]">{node.sublabel}</span>
                     </div>
                   </div>
                 );
@@ -571,7 +571,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
                       onClick={() => handleNodeClick(node)}
                       className={`p-3.5 border transition-all cursor-pointer ${
                         isSelected
-                          ? 'border-emerald-400 bg-emerald-500/15 shadow-[0_0_15px_rgba(16,185,129,0.3)]'
+                          ? 'border-emerald-400 bg-emerald-500/15'
                           : isLit
                           ? 'border-emerald-500/40 bg-emerald-500/5'
                           : 'border-white/10 bg-white/[0.02] opacity-40'
@@ -608,7 +608,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
             </div>
 
             <div>
-              <div className="flex items-center gap-2 text-[#00F2FF] mb-1">
+              <div className="flex items-center gap-2 text-[#22D3EE] mb-1">
                 <selectedNode.icon className="w-4 h-4" />
                 <span className="text-sm font-bold text-white uppercase">{selectedNode.label}</span>
               </div>
@@ -629,7 +629,7 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
 
           {/* Quick Flow Summary Card */}
           <div className="p-4 bg-white/[0.02] border border-white/10 space-y-2 text-xs">
-            <div className="flex items-center gap-2 text-[#00F2FF] font-bold uppercase text-[11px]">
+            <div className="flex items-center gap-2 text-[#22D3EE] font-bold uppercase text-[11px]">
               <Lock className="w-3.5 h-3.5" />
               <span>THE SHIPLOOP ADVANTAGE</span>
             </div>
@@ -639,9 +639,9 @@ export const FinancingFlowVisual: React.FC<FinancingFlowVisualProps> = ({
           </div>
 
           {/* Money Flow Indicator Pill */}
-          <div className="p-3 bg-[#020617] border border-[#00F2FF]/30 flex items-center justify-between text-[11px]">
+          <div className="p-3 bg-[#060E1B] border border-[#22D3EE]/30 flex items-center justify-between text-[11px]">
             <span className="text-white/50 uppercase">MONEY FLOW:</span>
-            <span className="text-[#00F2FF] font-bold animate-pulse">
+            <span className="text-[#22D3EE] font-bold animate-pulse">
               ₹ CAPEX → OPERATING SAVINGS → ESCROW AMORTIZATION
             </span>
           </div>

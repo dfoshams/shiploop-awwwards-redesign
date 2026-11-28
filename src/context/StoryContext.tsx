@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
+import { isInteractiveTarget, otherDialogOpen } from '../components/ux/keyboard';
 
 interface StoryContextValue {
   glossaryOpen: boolean;
@@ -23,8 +24,7 @@ export const StoryProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       if (e.key === 'Escape') { setOpen(false); return; }
-      const tag = (e.target as HTMLElement)?.tagName;
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
+      if (isInteractiveTarget(e) || otherDialogOpen(document.getElementById('glossary-dialog'))) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'g' || e.key === 'G') {
         setFocus(null);

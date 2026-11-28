@@ -54,7 +54,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
       }`}
     >
       
@@ -63,12 +63,12 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
         {/* Section Header & Scenario Toggles */}
         <div className={`flex flex-col md:flex-row md:items-end justify-between ${isPresentationMode ? 'mb-4' : 'mb-12'} gap-4`}>
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono mb-2 tracking-widest uppercase">
+            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
               <GitBranch className="w-3.5 h-3.5" />
               <span>04 · CAPITAL WATERFALL</span>
             </div>
             <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-              ANNUAL SAVINGS DISTRIBUTION
+              Annual savings distribution
             </h2>
             <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
               Verified bunker savings flow sequentially from voyage economics through senior repayment to live Bank/Shipowner distribution.
@@ -86,7 +86,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
                   onClick={() => handleScenarioChange(sc)}
                   className={`px-3.5 py-1 text-xs font-mono uppercase tracking-wider transition-all ${
                     isActive
-                      ? 'bg-[#00F2FF] text-black font-black shadow-[0_0_12px_rgba(0,242,255,0.4)]'
+                      ? 'bg-[#22D3EE] text-black font-black'
                       : 'text-white/60 hover:text-white hover:bg-white/5'
                   }`}
                 >
@@ -116,7 +116,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
               <div className="px-3 py-1 bg-[#FFB347]/10 border border-[#FFB347]/30 text-[#FFB347]">
                 <span>Base Term: {result.baseTenureYears} yrs ({result.baseTenureMonths} mo)</span>
               </div>
-              <div className="px-3 py-1 bg-cyan-950/40 border border-[#00F2FF]/30 text-[#00F2FF]">
+              <div className="px-3 py-1 bg-cyan-950/40 border border-[#22D3EE]/30 text-[#22D3EE]">
                 <span>Profit Period: {result.additionalProfitPeriodMonths} mo (Bank {result.bankSharePercent}% / Owner {result.ownerSharePercent}%)</span>
               </div>
             </div>
@@ -126,8 +126,8 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 relative">
             
             {/* Stage 1: Charter / Voyage Economics */}
-            <div className="p-4 bg-[#020617] border border-[#00F2FF]/40 space-y-2 relative">
-              <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">
+            <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/40 space-y-2 relative">
+              <div className="text-[10px] font-mono text-[#22D3EE] font-bold uppercase tracking-wider">
                 01 · {params.charterType === 'COA' ? 'COA VOLUME ECONOMICS' : params.charterType === 'BAREBOAT' ? 'BAREBOAT OPEX SAVINGS' : params.charterType === 'TIME_CHARTER' ? 'TIME CHARTER SAVINGS' : 'VOYAGE ECONOMICS'}
               </div>
               <div className="text-xl sm:text-2xl font-mono font-black text-white">
@@ -137,13 +137,13 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
               <p className="text-[11px] text-white/60 font-sans leading-relaxed">
                 Total gross bunker avoided via rotor sails at ₹{params.fuelPricePerTonneINR.toLocaleString()}/MT.
               </p>
-              <div className="pt-1 text-[10px] font-mono text-[#00F2FF]">
+              <div className="pt-1 text-[10px] font-mono text-[#22D3EE]">
                 100% Gross Baseline
               </div>
             </div>
 
             {/* Stage 2: Charter Component Deducted */}
-            <div className="p-4 bg-[#020617] border border-purple-400/40 space-y-2 relative">
+            <div className="p-4 bg-[#060E1B] border border-purple-400/40 space-y-2 relative">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider">02 · CHARTER COMPONENT</span>
                 <SourceButton evidenceId="CHARTER-003" />
@@ -167,7 +167,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             </div>
 
             {/* Stage 3: Available Verified Savings */}
-            <div className="p-4 bg-[#020617] border border-cyan-400/40 space-y-2 relative">
+            <div className="p-4 bg-[#060E1B] border border-cyan-400/40 space-y-2 relative">
               <div className="flex items-center justify-between">
                 <span className="text-[10px] font-mono text-cyan-300 font-bold uppercase tracking-wider">03 · VERIFIED SAVINGS</span>
                 <SourceButton evidenceId="VERIFICATION-002" />
@@ -185,7 +185,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             </div>
 
             {/* Stage 4: Base Loan Repayment */}
-            <div className="p-4 bg-[#020617] border border-[#FFB347]/60 space-y-2 relative">
+            <div className="p-4 bg-[#060E1B] border border-[#FFB347]/60 space-y-2 relative">
               <div className="text-[10px] font-mono text-[#FFB347] font-bold uppercase tracking-wider">04 · BASE REPAYMENT</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-[#FFB347]">
                 -₹<AnimatedNumber value={debt} />{' '}
@@ -200,7 +200,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             </div>
 
             {/* Stage 5: Loan Completion Boundary (100% Repaid) */}
-            <div className="p-4 bg-[#020617] border border-emerald-500/50 space-y-2 relative">
+            <div className="p-4 bg-[#060E1B] border border-emerald-500/50 space-y-2 relative">
               <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">05 · LOAN REPAID 100%</div>
               <div className="text-xl sm:text-2xl font-mono font-black text-emerald-300">
                 ₹<AnimatedNumber value={result.bankPrincipalRecoveredINR} />{' '}
@@ -215,12 +215,12 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             </div>
 
             {/* Stage 6: Additional Profit Period Distribution */}
-            <div className={`p-4 bg-[#020617] space-y-2 relative ${result.additionalProfitPeriodMonths > 0 ? 'border border-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.15)]' : 'border border-dashed border-white/20'}`}>
-              <div className="text-[10px] font-mono text-[#00F2FF] font-bold uppercase tracking-wider">06 · PROFIT PERIOD</div>
+            <div className={`p-4 bg-[#060E1B] space-y-2 relative ${result.additionalProfitPeriodMonths > 0 ? 'border border-[#22D3EE]' : 'border border-dashed border-white/20'}`}>
+              <div className="text-[10px] font-mono text-[#22D3EE] font-bold uppercase tracking-wider">06 · PROFIT PERIOD</div>
               {result.additionalProfitPeriodMonths > 0 ? (
                 <div className="space-y-1 font-mono">
                   <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#00F2FF]">Bank ({result.bankSharePercent}%):</span>
+                    <span className="text-[#22D3EE]">Bank ({result.bankSharePercent}%):</span>
                     <span className="text-white font-bold">+₹{result.additionalBankProfitINR.toFixed(2)} Cr</span>
                   </div>
                   <div className="flex justify-between items-center text-xs">
@@ -238,7 +238,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
                   ? `Post-repayment distribution across ${result.additionalProfitPeriodMonths} months.` 
                   : 'Adjust slider above to add post-repayment profit period.'}
               </p>
-              <div className="pt-1 text-[10px] font-mono text-[#00F2FF] font-bold">
+              <div className="pt-1 text-[10px] font-mono text-[#22D3EE] font-bold">
                 {result.additionalProfitPeriodMonths > 0 ? `+₹${result.additionalProfitTotalSavingsINR.toFixed(2)} Cr Distributed` : '0 Cr Distributed'}
               </div>
             </div>
@@ -274,7 +274,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
               {Number(bankSharePercentOfGross) > 0 && (
                 <div 
                   style={{ width: `${bankSharePercentOfGross}%` }} 
-                  className="bg-[#00F2FF] h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
+                  className="bg-[#22D3EE] h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
                   title={`Bank Share: ₹${bankAnnualShare.toFixed(2)} Cr (${bankSharePercentOfGross}%)`}
                 >
                   {Number(bankSharePercentOfGross) > 10 ? `Bank ${bankSharePercentOfGross}%` : ''}
@@ -299,7 +299,7 @@ export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
             </div>
             {result.additionalProfitPeriodMonths > 0 && (
               <div>
-                <span className="text-[#00F2FF] font-bold">STAGE 2 ({result.additionalProfitPeriodMonths} MO):</span> Profit period split: Bank ({result.bankSharePercent}%, +₹{result.additionalBankProfitINR.toFixed(2)} Cr) / Owner ({result.ownerSharePercent}%, +₹{result.additionalOwnerProfitINR.toFixed(2)} Cr).
+                <span className="text-[#22D3EE] font-bold">STAGE 2 ({result.additionalProfitPeriodMonths} MO):</span> Profit period split: Bank ({result.bankSharePercent}%, +₹{result.additionalBankProfitINR.toFixed(2)} Cr) / Owner ({result.ownerSharePercent}%, +₹{result.additionalOwnerProfitINR.toFixed(2)} Cr).
               </div>
             )}
             <div>

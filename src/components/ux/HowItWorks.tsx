@@ -51,7 +51,7 @@ const STEPS = [
     stat: `${sim.baseTenureYears} years`, n: sim.baseTenureYears, f: (v: number) => `${v} years`, statLabel: 'to repay the loan in full', owner: `Coverage ${sim.debtServiceCoverageRatio.toFixed(2)}× (savings ÷ repayment)`,
   },
   {
-    key: 'retain', actor: 'Shipowner', icon: TrendingUp, color: '#00F2FF',
+    key: 'retain', actor: 'Shipowner', icon: TrendingUp, color: '#22D3EE',
     title: 'The owner keeps the savings — forever',
     body: `Once the loan is paid off, every rupee saved belongs to the owner: ₹${fmt(sim.postDebtAnnualOwnerINR)} Crore a year. The ship is cleaner, cheaper to run, and never cost the owner cash upfront.`,
     stat: `₹${fmt(sim.tenYearCumulativeNetOwnerBenefitINR)} Cr`, n: sim.tenYearCumulativeNetOwnerBenefitINR, f: (v: number) => `₹${fmt(v)} Cr`, statLabel: 'owner benefit over 10 years', owner: `CII rating ${sim.ciiRatingImprovement.before} → ${sim.ciiRatingImprovement.after}`,
@@ -109,7 +109,7 @@ export const HowItWorks: React.FC = () => {
           {/* ── Left: narrative ── */}
           <div className="order-2 lg:order-1">
             <div className="flex items-center gap-2 mb-3">
-              <span className="text-[13px] font-semibold text-[#00F2FF] font-sans">The idea in 60 seconds</span>
+              <span className="text-[13px] font-semibold text-[#22D3EE] font-sans">The idea in 60 seconds</span>
               <span className="text-[13px] text-white/40 font-sans">· step {active + 1} of {N}<span className="hidden sm:inline"> · example: Panamax bulk carrier</span></span>
             </div>
 
@@ -201,8 +201,8 @@ export const HowItWorks: React.FC = () => {
               </g>
               {/* sea surface */}
               <g transform="translate(250 270)">
-                <path d="M-130 4 Q-110 -3 -90 4 T-50 4 T-10 4 T30 4 T70 4 T110 4 T150 4" fill="none" stroke="rgba(0,242,255,0.45)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave'} />
-                <path d="M-150 16 Q-130 9 -110 16 T-70 16 T-30 16 T10 16 T50 16 T90 16 T130 16" fill="none" stroke="rgba(0,242,255,0.2)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave2'} />
+                <path d="M-130 4 Q-110 -3 -90 4 T-50 4 T-10 4 T30 4 T70 4 T110 4 T150 4" fill="none" stroke="rgba(34,211,238,0.45)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave'} />
+                <path d="M-150 16 Q-130 9 -110 16 T-70 16 T-30 16 T10 16 T50 16 T90 16 T130 16" fill="none" stroke="rgba(34,211,238,0.2)" strokeWidth="1.5" className={reduce ? '' : 'hiw-wave2'} />
               </g>
 
               {/* nodes */}
@@ -230,7 +230,7 @@ export const HowItWorks: React.FC = () => {
                       filter={isActive ? 'url(#hiw-glow)' : undefined}
                     />
                     <foreignObject x={x - 11} y={y - 11} width="22" height="22" style={{ pointerEvents: 'none' }}>
-                      <Icon width={22} height={22} color={isActive ? '#020617' : done ? s.color : 'rgba(255,255,255,0.55)'} />
+                      <Icon width={22} height={22} color={isActive ? '#060E1B' : done ? s.color : 'rgba(255,255,255,0.55)'} />
                     </foreignObject>
                     <text
                       x={lx} y={ly} textAnchor={labelX}

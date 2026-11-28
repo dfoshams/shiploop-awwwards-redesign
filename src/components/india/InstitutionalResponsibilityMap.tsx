@@ -129,15 +129,15 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
   const activeRole = roles[activeRoleIndex];
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono">
       
       {/* Central Hero Statement (Requirement 14) */}
-      <div className="p-6 bg-gradient-to-r from-sky-950/30 via-[#00F2FF]/10 to-emerald-950/30 border-2 border-[#00F2FF]/50 rounded-sm text-center space-y-3">
-        <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest block">
+      <div className="p-6 bg-gradient-to-r from-sky-950/30 via-[#22D3EE]/10 to-emerald-950/30 border-2 border-[#22D3EE]/50 rounded-sm text-center space-y-3">
+        <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest block">
           SHIPLOOP’S UNIQUE ECOSYSTEM POSITION
         </span>
         <h2 className="text-xl sm:text-3xl font-black text-white uppercase tracking-tight">
-          "SHIPLOOP DOES NOT NEED TO REPLACE THE BANK."
+          “SHIPLOOP does not need to replace the bank.”
         </h2>
         <p className="text-xs sm:text-sm text-white/70 max-w-3xl mx-auto font-normal leading-relaxed">
           Traditional banks have massive low-cost capital, but lack maritime sensor telemetry to underwrite fuel savings. SHIPLOOP orchestrates the missing data and contractual trust.
@@ -149,8 +149,8 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
             <span className="text-[10px] text-sky-400 font-bold block uppercase">BANK</span>
             <span className="text-xs font-black text-white">PROVIDES CAPITAL</span>
           </div>
-          <div className="p-2.5 bg-[#00F2FF]/20 border border-[#00F2FF] rounded-sm shadow-[0_0_12px_rgba(0,242,255,0.3)]">
-            <span className="text-[10px] text-[#00F2FF] font-black block uppercase">SHIPLOOP</span>
+          <div className="p-2.5 bg-[#22D3EE]/20 border border-[#22D3EE] rounded-sm">
+            <span className="text-[10px] text-[#22D3EE] font-black block uppercase">SHIPLOOP</span>
             <span className="text-xs font-black text-white">MAKES SAVINGS BANKABLE</span>
           </div>
           <div className="p-2.5 bg-white/5 border border-white/15 rounded-sm">
@@ -171,7 +171,7 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
       {/* Institutional Responsibility Map Header (Requirement 13) */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
         <div>
-          <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest">
+          <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest">
             STAKEHOLDER GOVERNANCE MATRIX
           </span>
           <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-tight">
@@ -194,13 +194,13 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
               onClick={() => setActiveRoleIndex(idx)}
               className={`p-2.5 text-left border transition-all cursor-pointer flex flex-col justify-between ${
                 isSelected
-                  ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_12px_rgba(0,242,255,0.3)]'
+                  ? 'border-[#22D3EE] bg-[#22D3EE]/15'
                   : 'border-white/10 bg-white/[0.02] hover:border-white/30'
               }`}
             >
               <div className="flex items-center justify-between mb-1">
-                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#00F2FF]' : 'text-white/40'}`} />
-                <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#00F2FF]' : 'bg-white/20'}`} />
+                <Icon className={`w-3.5 h-3.5 ${isSelected ? 'text-[#22D3EE]' : 'text-white/40'}`} />
+                <span className={`w-1.5 h-1.5 rounded-full ${isSelected ? 'bg-[#22D3EE]' : 'bg-white/20'}`} />
               </div>
               <div className="text-[11px] font-bold text-white uppercase truncate">{r.title.split('/')[0]}</div>
               <div className="text-[9px] text-white/50 truncate mt-0.5">{r.coreRole.split(' ')[0]}</div>
@@ -213,7 +213,7 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
       <div className="p-5 bg-white/[0.02] border border-white/10 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-white/10">
           <div className="flex items-center gap-3">
-            <div className="p-2 bg-[#00F2FF]/10 text-[#00F2FF] border border-[#00F2FF]/30 rounded-sm">
+            <div className="p-2 bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/30 rounded-sm">
               <activeRole.icon className="w-5 h-5" />
             </div>
             <div>
@@ -221,7 +221,7 @@ export const InstitutionalResponsibilityMap: React.FC = () => {
                 <span className="text-sm font-black text-white uppercase">{activeRole.title}</span>
                 <EvidenceMarker type={activeRole.status} id={activeRole.evidenceId} inline={true} />
               </div>
-              <span className="text-xs text-[#00F2FF] font-bold block">{activeRole.coreRole}</span>
+              <span className="text-xs text-[#22D3EE] font-bold block">{activeRole.coreRole}</span>
             </div>
           </div>
 

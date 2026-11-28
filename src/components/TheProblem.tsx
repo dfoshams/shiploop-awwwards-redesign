@@ -73,7 +73,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative overflow-hidden'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative overflow-hidden'
       }`}
     >
       <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
@@ -86,11 +86,11 @@ export const TheProblem: React.FC<TheProblemProps> = ({
           </div>
 
           <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            SHIPPING HAS A GREEN CAPITAL BOTTLENECK.
+            Shipping has a green capital bottleneck.
           </h2>
 
           <p className={`${isPresentationMode ? 'text-xs sm:text-sm mt-2' : 'text-base sm:text-lg mt-4'} text-white/60 font-mono font-normal`}>
-            The engineering solutions already exist. Rotor sails, air lubrication, and high-efficiency hydrodynamics are proven <SourceButton evidenceId="TECH-001" className="ml-1" />. The failure is <span className="text-[#00F2FF] underline decoration-[#00F2FF]/40">how maritime retrofits are underwritten and financed</span>.
+            The engineering solutions already exist. Rotor sails, air lubrication, and high-efficiency hydrodynamics are proven <SourceButton evidenceId="TECH-001" className="ml-1" />. The failure is <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">how maritime retrofits are underwritten and financed</span>.
           </p>
         </div>
 
@@ -104,7 +104,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                 key={b.title || b.metric}
                 onClick={() => setActiveBarrier(idx)}
                 className={`p-4 sm:p-6 bg-white/[0.02] border ${
-                  isSelected ? `border-[#00F2FF] shadow-[0_0_15px_rgba(0,242,255,0.2)] bg-[#00F2FF]/5` : 'border-white/10'
+                  isSelected ? `border-[#22D3EE] bg-[#22D3EE]/5` : 'border-white/10'
                 } cursor-pointer transition-all duration-200 tech-corner-accent`}
               >
                 <div className="flex items-center justify-between mb-2 sm:mb-4">
@@ -114,7 +114,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                     </span>
                     <SourceButton evidenceId={b.evidenceId} />
                   </div>
-                  <div className="p-1.5 sm:p-2 bg-[#020617] border border-white/10">
+                  <div className="p-1.5 sm:p-2 bg-[#060E1B] border border-white/10">
                     <Icon className={`w-3.5 h-3.5 sm:w-4 sm:h-4 ${b.accentColor}`} />
                   </div>
                 </div>
@@ -154,8 +154,8 @@ export const TheProblem: React.FC<TheProblemProps> = ({
             
             {/* The Linear Cash Drainage Flow */}
             <div className="lg:col-span-7 space-y-4">
-              <div className="flex items-center gap-4 p-3.5 bg-[#020617] border border-white/10">
-                <div className="w-8 h-8 bg-white/5 border border-[#00F2FF]/40 flex items-center justify-center font-mono text-xs font-bold text-[#00F2FF]">
+              <div className="flex items-center gap-4 p-3.5 bg-[#060E1B] border border-white/10">
+                <div className="w-8 h-8 bg-white/5 border border-[#22D3EE]/40 flex items-center justify-center font-mono text-xs font-bold text-[#22D3EE]">
                   01
                 </div>
                 <div>
@@ -168,7 +168,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="flex items-center gap-4 p-3.5 bg-[#020617] border border-white/10">
+              <div className="flex items-center gap-4 p-3.5 bg-[#060E1B] border border-white/10">
                 <div className="w-8 h-8 bg-white/5 border border-[#FFB347]/40 flex items-center justify-center font-mono text-xs font-bold text-[#FFB347]">
                   02
                 </div>
@@ -187,7 +187,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                 <ArrowDown className="w-4 h-4" />
               </div>
 
-              <div className="flex items-center gap-4 p-3.5 bg-[#020617] border border-white/10">
+              <div className="flex items-center gap-4 p-3.5 bg-[#060E1B] border border-white/10">
                 <div className="w-8 h-8 bg-white/5 border border-rose-500/40 flex items-center justify-center font-mono text-xs font-bold text-rose-300">
                   03
                 </div>
@@ -216,8 +216,8 @@ export const TheProblem: React.FC<TheProblemProps> = ({
             </div>
 
             {/* The Tension Callout Box */}
-            <div className="lg:col-span-5 p-6 sm:p-8 bg-[#020617] border border-rose-500/30 relative tech-corner-accent flex flex-col justify-between">
-              <div className="absolute -top-3 left-6 px-2.5 py-0.5 bg-rose-500 text-[#020617] font-mono font-black text-[10px] uppercase tracking-widest">
+            <div className="lg:col-span-5 p-6 sm:p-8 bg-[#060E1B] border border-rose-500/30 relative tech-corner-accent flex flex-col justify-between">
+              <div className="absolute -top-3 left-6 px-2.5 py-0.5 bg-rose-500 text-[#060E1B] font-mono font-black text-[10px] uppercase tracking-widest">
                 THE STRUCTURAL TENSION
               </div>
 

@@ -25,11 +25,11 @@ export const BankingModelPanel: React.FC = () => {
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
         
         {/* LEFT COLUMN: HOW THE BANK PARTICIPATES (7 Cols) */}
-        <div className="lg:col-span-7 bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-6 space-y-5">
+        <div className="lg:col-span-7 bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-6 space-y-5">
           
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
             <div>
-              <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest">
+              <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest">
                 INSTITUTIONAL INTEGRATION MODEL
               </span>
               <h3 className="text-base sm:text-lg font-black text-white uppercase tracking-tight">
@@ -79,34 +79,34 @@ export const BankingModelPanel: React.FC = () => {
             </div>
 
             {/* 2. SHIPLOOP Node */}
-            <div className="p-4 bg-[#00F2FF]/5 border border-[#00F2FF]/40 rounded-sm space-y-2">
+            <div className="p-4 bg-[#22D3EE]/5 border border-[#22D3EE]/40 rounded-sm space-y-2">
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-2 text-[#00F2FF] font-bold text-sm">
+                <div className="flex items-center gap-2 text-[#22D3EE] font-bold text-sm">
                   <Layers className="w-4 h-4" />
                   <span>SHIPLOOP (ORCHESTRATION & TELEMETRY LAYER)</span>
                 </div>
                 <EvidenceMarker type="PROPOSED" inline={true} />
               </div>
 
-              <div className="pl-6 border-l-2 border-[#00F2FF]/30 space-y-1.5 text-xs text-white/80 font-normal">
+              <div className="pl-6 border-l-2 border-[#22D3EE]/30 space-y-1.5 text-xs text-white/80 font-normal">
                 <div className="flex items-start gap-2">
-                  <span className="text-[#00F2FF] font-bold">├──</span>
+                  <span className="text-[#22D3EE] font-bold">├──</span>
                   <span>Structures SPV transaction & bilateral green-charter covenants</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-[#00F2FF] font-bold">├──</span>
+                  <span className="text-[#22D3EE] font-bold">├──</span>
                   <span>Calculates projected baseline savings via hydrodynamic models</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-[#00F2FF] font-bold">├──</span>
+                  <span className="text-[#22D3EE] font-bold">├──</span>
                   <span>Tracks continuous IoT sensor performance (shaft power & fuel mass flow)</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-[#00F2FF] font-bold">├──</span>
+                  <span className="text-[#22D3EE] font-bold">├──</span>
                   <span>Coordinates independent Class verification (ISO 19030)</span>
                 </div>
                 <div className="flex items-start gap-2">
-                  <span className="text-[#00F2FF] font-bold">└──</span>
+                  <span className="text-[#22D3EE] font-bold">└──</span>
                   <span>Calculates & executes automated escrow debt repayment</span>
                 </div>
               </div>
@@ -173,12 +173,12 @@ export const BankingModelPanel: React.FC = () => {
         </div>
 
         {/* RIGHT COLUMN: PROPOSED FINANCING STACK (5 Cols) */}
-        <div className="lg:col-span-5 bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-6 space-y-5 flex flex-col justify-between">
+        <div className="lg:col-span-5 bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-6 space-y-5 flex flex-col justify-between">
           
           <div>
             <div className="flex items-center justify-between border-b border-white/10 pb-3 mb-4">
               <div>
-                <span className="text-[10px] text-[#00F2FF] font-bold uppercase tracking-widest">
+                <span className="text-[10px] text-[#22D3EE] font-bold uppercase tracking-widest">
                   DEBT TRANCHE ARCHITECTURE
                 </span>
                 <h3 className="text-base font-black text-white uppercase tracking-tight">
@@ -212,8 +212,8 @@ export const BankingModelPanel: React.FC = () => {
               </div>
 
               {/* 2. SHIPLOOP Structuring SPV */}
-              <div className="p-3 bg-[#00F2FF]/15 border-2 border-[#00F2FF] rounded-sm shadow-[0_0_15px_rgba(0,242,255,0.2)]">
-                <div className="text-xs font-black text-[#00F2FF] uppercase tracking-wider">
+              <div className="p-3 bg-[#22D3EE]/15 border-2 border-[#22D3EE] rounded-sm">
+                <div className="text-xs font-black text-[#22D3EE] uppercase tracking-wider">
                   SHIPLOOP SPV / CONDUIT
                 </div>
                 <div className="text-[10px] text-white/70">

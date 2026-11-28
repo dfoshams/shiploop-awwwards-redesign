@@ -36,7 +36,7 @@ export const FinalQRPage: React.FC = () => {
   }, [isReady]);
 
   return (
-    <div className="w-full min-h-[100dvh] relative flex flex-col items-center justify-center overflow-hidden bg-[#020617] text-[#E2E8F0] p-4 pt-12 pb-16">
+    <div className="w-full min-h-[100dvh] relative flex flex-col items-center justify-center overflow-hidden bg-[#060E1B] text-[#E2E8F0] p-4 pt-12 pb-16">
       <style>{`
         @keyframes scanline {
           0% { top: 0%; opacity: 0; }
@@ -67,13 +67,13 @@ export const FinalQRPage: React.FC = () => {
       
       {/* Subtle radial glow */}
       <div className="absolute inset-0 flex justify-center items-center pointer-events-none">
-        <div className="w-[800px] h-[800px] bg-[#00F2FF]/5 rounded-full blur-[120px]" />
+        <div className="w-[800px] h-[800px] bg-[#22D3EE]/5 rounded-full blur-[120px]" />
       </div>
 
       {/* Main content */}
       <div className={`z-10 flex flex-col items-center text-center motion-safe-fade-in w-full max-w-4xl ${phase >= 1 ? 'phase-1' : ''}`}>
         
-        <div className="text-[#00F2FF] font-mono tracking-[0.3em] text-sm mb-8 md:mb-12 opacity-80">
+        <div className="text-[#22D3EE] font-mono tracking-[0.3em] text-sm mb-8 md:mb-12 opacity-80">
           SHIPLOOP
         </div>
         
@@ -90,22 +90,22 @@ export const FinalQRPage: React.FC = () => {
           {/* Interactive Radar/Scanner rings (Ambient + Hover) */}
           <div className="absolute inset-0 flex items-center justify-center pointer-events-none opacity-60 group-hover:opacity-100 transition-opacity duration-1000">
             {/* Outer subtle pulse */}
-            <div className="absolute w-full h-full rounded-full border border-[#00F2FF]/20 animate-[ping_4s_cubic-bezier(0,0,0.2,1)_infinite] group-hover:border-[#00F2FF]/40 transition-colors duration-500" style={{ animationDuration: '4s' }} />
+            <div className="absolute w-full h-full rounded-full border border-[#22D3EE]/20 animate-[ping_4s_cubic-bezier(0,0,0.2,1)_infinite] group-hover:border-[#22D3EE]/40 transition-colors duration-500" style={{ animationDuration: '4s' }} />
             
             {/* Radar spin */}
-            <div className="absolute w-[105%] h-[105%] rounded-full border border-[#00F2FF]/10 animate-[spin_10s_linear_infinite] overflow-hidden group-hover:border-[#00F2FF]/30 transition-all duration-700 group-hover:scale-[1.02]">
-              <div className="w-1/2 h-full bg-gradient-to-r from-transparent to-[#00F2FF]/10 origin-right" />
+            <div className="absolute w-[105%] h-[105%] rounded-full border border-[#22D3EE]/10 animate-[spin_10s_linear_infinite] overflow-hidden group-hover:border-[#22D3EE]/30 transition-all duration-700 group-hover:scale-[1.02]">
+              <div className="w-1/2 h-full bg-gradient-to-r from-transparent to-[#22D3EE]/10 origin-right" />
             </div>
             
             {/* Corner signal points */}
             <div className="absolute w-[115%] h-[115%] animate-[spin_15s_linear_infinite_reverse]">
-               <div className="absolute top-[10%] left-[20%] w-1.5 h-1.5 bg-[#00F2FF]/60 rounded-full group-hover:bg-[#00F2FF] group-hover:shadow-[0_0_10px_2px_#00F2FF] transition-all duration-500" />
-               <div className="absolute bottom-[15%] right-[10%] w-1 h-1 bg-[#00F2FF]/40 rounded-full group-hover:bg-[#00F2FF] group-hover:shadow-[0_0_8px_1px_#00F2FF] transition-all duration-500" />
+               <div className="absolute top-[10%] left-[20%] w-1.5 h-1.5 bg-[#22D3EE]/60 rounded-full group-hover:bg-[#22D3EE] transition-all duration-500" />
+               <div className="absolute bottom-[15%] right-[10%] w-1 h-1 bg-[#22D3EE]/40 rounded-full group-hover:bg-[#22D3EE] transition-all duration-500" />
             </div>
           </div>
 
           {/* Core QR Frame */}
-          <div className="relative p-6 tech-panel-cyan rounded-xl transition-all duration-700 group-hover:shadow-[0_0_60px_rgba(0,242,255,0.25)] group-hover:border-[#00F2FF]/50 z-10 bg-[#020617]">
+          <div className="relative p-6 tech-panel-cyan rounded-xl transition-all duration-700 group-hover:border-[#22D3EE]/50 z-10 bg-[#060E1B]">
             <div className="tech-corner-accent absolute inset-0 pointer-events-none transition-opacity duration-500 group-hover:opacity-100 opacity-60" />
             
             <a 
@@ -121,7 +121,7 @@ export const FinalQRPage: React.FC = () => {
                   level="M"
                   marginSize={0}
                   bgColor="#FFFFFF"
-                  fgColor="#020617"
+                  fgColor="#060E1B"
                   className="w-full h-full"
                   role="img"
                   aria-label={`QR code linking to ${SITE_URL}`}
@@ -131,23 +131,23 @@ export const FinalQRPage: React.FC = () => {
               {/* Scanning Line overlay */}
               {phase >= 3 && (
                 <div className="absolute inset-0 overflow-hidden rounded-md pointer-events-none mix-blend-overlay">
-                   <div className="w-full h-2 bg-[#00F2FF] shadow-[0_0_20px_2px_#00F2FF] absolute top-0 left-0 animate-scanline opacity-40 group-hover:opacity-90 group-hover:h-3 transition-all duration-500" />
+                   <div className="w-full h-2 bg-[#22D3EE] absolute top-0 left-0 animate-scanline opacity-40 group-hover:opacity-90 group-hover:h-3 transition-all duration-500" />
                 </div>
               )}
 
               {/* Micro-Interaction Label */}
               <div className="absolute -bottom-10 left-1/2 -translate-x-1/2 opacity-0 group-hover:opacity-100 transition-all duration-500 translate-y-2 group-hover:translate-y-0 whitespace-nowrap pointer-events-none">
-                <div className="flex items-center gap-2 text-[#00F2FF] text-[10px] md:text-xs font-mono tracking-[0.3em] font-bold bg-[#020617]/80 px-4 py-1.5 rounded-full border border-[#00F2FF]/30 backdrop-blur-sm">
-                  <span className="w-1.5 h-1.5 bg-[#00F2FF] animate-pulse rounded-full" />
+                <div className="flex items-center gap-2 text-[#22D3EE] text-[10px] md:text-xs font-mono tracking-[0.3em] font-bold bg-[#060E1B]/80 px-4 py-1.5 rounded-full border border-[#22D3EE]/30 backdrop-blur-sm">
+                  <span className="w-1.5 h-1.5 bg-[#22D3EE] animate-pulse rounded-full" />
                   OPEN SHIPLOOP
-                  <span className="w-1.5 h-1.5 bg-[#00F2FF] animate-pulse rounded-full" />
+                  <span className="w-1.5 h-1.5 bg-[#22D3EE] animate-pulse rounded-full" />
                 </div>
               </div>
             </a>
           </div>
         </div>
 
-        <p className="mt-8 md:mt-12 font-mono tracking-[0.2em] text-[#00F2FF] uppercase text-sm animate-pulse">
+        <p className="mt-8 md:mt-12 font-mono tracking-[0.2em] text-[#22D3EE] uppercase text-sm animate-pulse">
           SCAN TO EXPLORE SHIPLOOP
         </p>
 

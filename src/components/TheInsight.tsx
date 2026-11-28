@@ -39,22 +39,22 @@ export const TheInsight: React.FC<TheInsightProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-8 px-4 sm:px-8 max-w-6xl mx-auto overflow-y-auto lg:overflow-hidden text-center select-text' 
-          : 'py-28 bg-[#020617] border-t border-white/10 relative overflow-hidden text-center'
+          : 'py-28 bg-[#060E1B] border-t border-white/10 relative overflow-hidden text-center'
       }`}
     >
       
       <div className={`${isPresentationMode ? 'w-full' : 'max-w-5xl mx-auto px-4 sm:px-6 relative z-10'}`}>
         
         {/* Core Question Highlight */}
-        <div className="mb-3 sm:mb-6 inline-flex items-center gap-2 px-4 py-1 bg-white/5 border border-white/20 text-[#00F2FF] text-xs font-mono tracking-widest uppercase">
-          <Sparkles className="w-3.5 h-3.5 text-[#00F2FF]" />
+        <div className="mb-3 sm:mb-6 inline-flex items-center gap-2 px-4 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono tracking-widest uppercase">
+          <Sparkles className="w-3.5 h-3.5 text-[#22D3EE]" />
           <span>THE FINANCIAL REVOLUTION</span>
         </div>
 
         <h2 className={`${isPresentationMode ? 'text-2xl sm:text-5xl mb-4' : 'text-3xl sm:text-6xl mb-8'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-          WHAT IF THE SAVINGS WERE THE{' '}
-          <span className="text-[#00F2FF] underline decoration-[#00F2FF]/40">
-            AMORTIZATION?
+          What if the savings were the{' '}
+          <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">
+            amortization?
           </span>
         </h2>
 
@@ -68,14 +68,14 @@ export const TheInsight: React.FC<TheInsightProps> = ({
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center relative">
             
             {/* Step 1: Fuel Saved */}
-            <div className={`p-6 bg-[#020617] border transition-all duration-300 tech-corner-accent ${
-              pulseStep === 0 || pulseStep === 1 ? 'border-[#00F2FF] shadow-[0_0_20px_rgba(0,242,255,0.25)]' : 'border-white/10'
+            <div className={`p-6 bg-[#060E1B] border transition-all duration-300 tech-corner-accent ${
+              pulseStep === 0 || pulseStep === 1 ? 'border-[#22D3EE]' : 'border-white/10'
             }`}>
-              <div className="w-12 h-12 bg-white/5 border border-[#00F2FF]/40 flex items-center justify-center mx-auto mb-4 text-[#00F2FF]">
+              <div className="w-12 h-12 bg-white/5 border border-[#22D3EE]/40 flex items-center justify-center mx-auto mb-4 text-[#22D3EE]">
                 <span className="font-mono font-bold text-xs">FUEL</span>
               </div>
               <div className="flex items-center justify-between mb-1">
-                <span className="text-xs font-mono text-[#00F2FF] font-bold uppercase tracking-wider">01 UNBURNED FUEL</span>
+                <span className="text-xs font-mono text-[#22D3EE] font-bold uppercase tracking-wider">01 UNBURNED FUEL</span>
                 <SourceButton evidenceId="TECH-001" />
               </div>
               <div className="text-xl font-mono font-black text-white mb-2">{insightSim.annualFuelSavedTonnes.toLocaleString()} Tonnes</div>
@@ -85,8 +85,8 @@ export const TheInsight: React.FC<TheInsightProps> = ({
             </div>
 
             {/* Step 2: Digital Transformation to Rupee / Currency */}
-            <div className={`p-6 bg-[#020617] border transition-all duration-300 tech-corner-accent ${
-              pulseStep === 1 || pulseStep === 2 ? 'border-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.25)]' : 'border-white/10'
+            <div className={`p-6 bg-[#060E1B] border transition-all duration-300 tech-corner-accent ${
+              pulseStep === 1 || pulseStep === 2 ? 'border-emerald-400' : 'border-white/10'
             }`}>
               <div className="w-12 h-12 bg-white/5 border border-emerald-500/40 flex items-center justify-center mx-auto mb-4 text-emerald-400">
                 <Banknote className="w-6 h-6" />
@@ -99,8 +99,8 @@ export const TheInsight: React.FC<TheInsightProps> = ({
             </div>
 
             {/* Step 3: Debt Settlement & Loop Back */}
-            <div className={`p-6 bg-[#020617] border transition-all duration-300 tech-corner-accent ${
-              pulseStep === 2 || pulseStep === 3 ? 'border-[#FFB347] shadow-[0_0_20px_rgba(255,179,71,0.25)]' : 'border-white/10'
+            <div className={`p-6 bg-[#060E1B] border transition-all duration-300 tech-corner-accent ${
+              pulseStep === 2 || pulseStep === 3 ? 'border-[#FFB347]' : 'border-white/10'
             }`}>
               <div className="w-12 h-12 bg-white/5 border border-[#FFB347]/40 flex items-center justify-center mx-auto mb-4 text-[#FFB347]">
                 <RefreshCw className="w-6 h-6" />
@@ -118,7 +118,7 @@ export const TheInsight: React.FC<TheInsightProps> = ({
           <div className="mt-10 pt-8 border-t border-white/10 text-center">
             <div className="inline-block">
               <div className="text-2xl sm:text-3xl font-mono font-black text-white tracking-widest uppercase">
-                SHIP<span className="text-[#00F2FF]">LOOP</span>
+                SHIP<span className="text-[#22D3EE]">LOOP</span>
               </div>
               <div className="text-xs font-mono text-white/50 mt-1 uppercase tracking-widest">
                 A SAVINGS-LINKED FINANCING ARCHITECTURE FOR MARITIME DECARBONIZATION

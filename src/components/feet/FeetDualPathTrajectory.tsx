@@ -169,7 +169,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
   const isHolding = animTime >= 62;
 
   return (
-    <div className="w-full rounded-xl bg-[#020617] border border-white/10 p-5 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
+    <div className="w-full rounded-xl bg-[#060E1B] border border-white/10 p-5 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
       {/* Background Ambience & Grid */}
       <div className="absolute inset-0 tech-grid-dense opacity-20 pointer-events-none" />
       <div className="absolute top-0 left-1/4 w-[500px] h-[500px] bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -189,7 +189,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
 
           <h3 className="text-xl sm:text-3xl font-black font-mono tracking-tight text-white flex flex-wrap items-center gap-2">
             <span>SAME MECHANISM.</span>
-            <span className="text-[#00F2FF]">DIFFERENT FINANCIAL RAILS.</span>
+            <span className="text-[#22D3EE]">DIFFERENT FINANCIAL RAILS.</span>
           </h3>
 
           <p className="text-xs font-mono text-white/50 mt-1">
@@ -200,17 +200,17 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
         {/* Legend Badges */}
         <div className="flex flex-wrap items-center gap-2.5 text-[10px] font-mono bg-white/[0.03] p-2.5 rounded-lg border border-white/10">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.9)]" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-emerald-300 font-semibold">VERIFIED</span>
             <span className="text-white/40 hidden sm:inline">Real-world evidence</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.9)]" />
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
             <span className="text-amber-300 font-semibold">TARGET</span>
             <span className="text-white/40 hidden sm:inline">2030 target</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(0,242,255,0.9)]" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400" />
             <span className="text-cyan-300 font-semibold">PROPOSED</span>
             <span className="text-white/40 hidden sm:inline">India architecture</span>
           </div>
@@ -319,7 +319,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               <linearGradient id="shiploopGrad" x1="0%" y1="100%" x2="100%" y2="0%">
                 <stop offset="0%" stopColor="#10B981" stopOpacity="0.8" />
                 <stop offset="45%" stopColor="#06B6D4" stopOpacity="0.9" />
-                <stop offset="100%" stopColor="#00F2FF" stopOpacity="1" />
+                <stop offset="100%" stopColor="#22D3EE" stopOpacity="1" />
               </linearGradient>
 
               {/* Shared Core Glow */}
@@ -390,8 +390,8 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                 cx="480"
                 cy="240"
                 r="18"
-                fill="rgba(0, 242, 255, 0.1)"
-                stroke="#00F2FF"
+                fill="rgba(34,211,238, 0.1)"
+                stroke="#22D3EE"
                 strokeWidth="1.5"
                 strokeDasharray="3,3"
                 className="animate-spin"
@@ -413,7 +413,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
               <div className="relative group cursor-pointer">
                 <div className="absolute -inset-2 bg-emerald-500/30 rounded-xl blur-md group-hover:bg-emerald-500/50 transition-all" />
                 <div className="relative p-2.5 sm:p-3 rounded-lg bg-slate-950 border-2 border-emerald-400 text-white shadow-xl flex items-center gap-2">
-                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping" />
+                  <div className="w-2.5 h-2.5 rounded-full bg-emerald-400" />
                   <div>
                     <div className="text-[9px] font-mono text-emerald-400 font-extrabold uppercase tracking-widest">
                       SHARED FOUNDATIONAL CORE
@@ -577,7 +577,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   onMouseLeave={() => setHoveredStage(null)}
                   className={`p-2 rounded-lg text-left font-mono transition-all border ${
                     isSelected
-                      ? 'bg-slate-900 border-cyan-400 shadow-[0_0_12px_rgba(0,242,255,0.3)] ring-1 ring-cyan-400/50'
+                      ? 'bg-slate-900 border-cyan-400 ring-1 ring-cyan-400/50'
                       : 'bg-white/[0.02] border-white/10 hover:border-white/30 hover:bg-white/5'
                   }`}
                 >
@@ -737,7 +737,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
         {/* Animated Track Lines Beneath "RAILS" */}
         <div className="absolute bottom-0 left-0 right-0 h-1.5 flex flex-col justify-between pointer-events-none opacity-80">
           <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-emerald-400 to-transparent animate-pulse" />
-          <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#00F2FF] to-transparent animate-pulse" />
+          <div className="w-full h-0.5 bg-gradient-to-r from-transparent via-[#22D3EE] to-transparent animate-pulse" />
         </div>
 
         <div className="text-center space-y-4">
@@ -767,7 +767,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
             </span>
             <div className="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight mt-1 flex flex-wrap items-center justify-center gap-3">
               <span>DIFFERENT FINANCIAL</span>
-              <span className="relative inline-block text-[#00F2FF] px-2 underline decoration-cyan-400 decoration-wavy">
+              <span className="relative inline-block text-[#22D3EE] px-2 underline decoration-cyan-400 decoration-wavy">
                 RAILS
               </span>
             </div>
@@ -835,7 +835,7 @@ export const FeetDualPathTrajectory: React.FC<FeetDualPathTrajectoryProps> = ({
                   onClick={() => setActiveDimensionIndex(idx)}
                   className={`px-2.5 py-1 rounded text-[10px] font-mono tracking-wider shrink-0 transition-all ${
                     activeDimensionIndex === idx
-                      ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_10px_rgba(0,242,255,0.4)]'
+                      ? 'bg-cyan-500 text-slate-950 font-bold'
                       : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/10'
                   }`}
                 >

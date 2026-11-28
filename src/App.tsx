@@ -5,6 +5,7 @@ import { SourceDrawer } from './components/SourceDrawer';
 import { DEMO_DATA } from './data/demoData';
 import { SimulationParams } from './types';
 import { calculateSimulation } from './logic/financialModel';
+import { AnalysisOptions, DEFAULT_ANALYSIS } from './logic/projectAnalysis';
 import { EvidenceProvider, useEvidence } from './context/EvidenceContext';
 import { StoryProvider, useStory } from './context/StoryContext';
 import { VerticalScrubber } from './components/VerticalScrubber';
@@ -12,11 +13,10 @@ import { CHAPTERS } from './data/storyGuide';
 import { ChapterIntro } from './components/ux/ChapterIntro';
 import { Reveal } from './components/ux/Reveal';
 import { HowItWorks } from './components/ux/HowItWorks';
-import { OceanBackdrop } from './components/ux/OceanBackdrop';
 import { ScrollProgress } from './components/ux/ScrollProgress';
 import { ChapterDock } from './components/ux/ChapterDock';
 import { GlossaryDrawer } from './components/ux/GlossaryDrawer';
-import { useCardSpotlight } from './components/ux/useCardSpotlight';
+import { isInteractiveTarget, otherDialogOpen } from './components/ux/keyboard';
 
 const SECTION_IDS = CHAPTERS.map(c => c.id);
 const TOTAL = Number(CHAPTERS[CHAPTERS.length - 1].num); // last chapter number (00 = welcome)
@@ -54,11 +54,13 @@ const Chapter: React.FC<{ id: string; children: React.ReactNode }> = ({ id, chil
 
 function MainAppContent() {
   const [params, setParams] = useState<SimulationParams>(DEMO_DATA.defaultSimulationParams);
+  const [analysisOptions, setAnalysisOptions] = useState<AnalysisOptions>(DEFAULT_ANALYSIS);
+  const [presetId, setPresetId] = useState('panamax-bulk');
+  const [reportOpen, setReportOpen] = useState(false);
   const [activeSection, setActiveSection] = useState<string>('intro');
   const [isPresentationMode, setIsPresentationMode] = useState<boolean>(false);
   const { openSource } = useEvidence();
   const { openGlossary } = useStory();
-  useCardSpotlight();
 
   // Live real-time financial simulation calculations
   const result = calculateSimulation(params);
@@ -68,25 +70,53 @@ function MainAppContent() {
   const allMounted = sections !== null && mountedCount >= LAZY_CHAPTERS.length;
   const isMounted = (id: string) => sections !== null && LAZY_CHAPTERS.indexOf(id) < mountedCount;
 
-  // Fetch the chapter code straight away (network only — doesn't block the first paint)
+
+  // Background rendering waits until the hero's entrance has played (or the visitor
+  // starts scrolling), so the opening animation gets the main thread to itself.
+  const [warm, setWarm] = useState(false);
   useEffect(() => {
+    const go = () => setWarm(true);
+    const t = window.setTimeout(go, 1500);
+    window.addEventListener('scroll', go, { once: true, passive: true });
+    window.addEventListener('keydown', go, { once: true });
+    return () => { window.clearTimeout(t); window.removeEventListener('scroll', go); window.removeEventListener('keydown', go); };
+  }, []);
+
+  // Fetch the chapter code once warm, so it doesn't compete with the first paint for bandwidth
+  // (jumping to a chapter or opening the report fetches it on demand)
+  useEffect(() => {
+    if (!warm) return;
     let alive = true;
     loadSections().then(m => { if (alive) setSections(() => m); });
     return () => { alive = false; };
-  }, []);
+  }, [warm]);
 
   // Then mount one chapter at a time, in page order, each as its own short task
   useEffect(() => {
-    if (!sections || mountedCount >= LAZY_CHAPTERS.length) return;
+    if (!warm || !sections || mountedCount >= LAZY_CHAPTERS.length) return;
     return nextSlot(() => startTransition(() => setMountedCount(n => Math.min(LAZY_CHAPTERS.length, n + 1))));
-  }, [sections, mountedCount]);
+  }, [warm, sections, mountedCount]);
 
-  // The explainer starts a full screen below the fold: render it right after the first paint
-  const [explainerReady, setExplainerReady] = useState(false);
-  useEffect(() => nextSlot(() => setExplainerReady(true)), []);
+  // The explainer starts a full screen below the fold (a same-height placeholder holds its place)
+  const explainerReady = warm;
+
+  // The report lives in the chapters chunk; load it first if needed
+  const openReport = useCallback(() => {
+    loadSections().then(m => { setSections(() => m); setReportOpen(true); });
+  }, []);
+  const closeReport = useCallback(() => setReportOpen(false), []);
 
   const mountAll = useCallback(() => {
     loadSections().then(m => { setSections(() => m); setMountedCount(LAZY_CHAPTERS.length); });
+  }, []);
+
+  // Phones: the floating chapter dock stands aside inside the calculator, where it would cover controls
+  const [narrow, setNarrow] = useState(() => window.matchMedia('(max-width: 767px)').matches);
+  useEffect(() => {
+    const mq = window.matchMedia('(max-width: 767px)');
+    const on = () => setNarrow(mq.matches);
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
   }, []);
 
   const isAutoScrolling = useRef(false);
@@ -102,9 +132,11 @@ function MainAppContent() {
     return () => { window.removeEventListener('wheel', took); window.removeEventListener('touchmove', took); };
   }, []);
 
-  // Smooth scroll to a chapter — lands on its plain-English opener when there is one
+  // Smooth scroll to a chapter — lands on its plain-English opener when there is one.
+  // Also accepts an anchor inside a chapter (e.g. "calc-analysis"), which lands just below the header.
   const scrollToSection = useCallback((sectionId: string) => {
-    const find = () => document.getElementById(`guide-${sectionId}`) ?? document.getElementById(sectionId);
+    const isChapter = SECTION_IDS.includes(sectionId);
+    const find = () => (isChapter ? document.getElementById(`guide-${sectionId}`) : null) ?? document.getElementById(sectionId);
     const el = find();
     if (!el) {
       // Not rendered yet: render every chapter, then jump (see effect below)
@@ -112,11 +144,15 @@ function MainAppContent() {
       mountAll();
       return;
     }
-    const offset = sectionId === 'intro' ? 0 : 8;
+    const offset = sectionId === 'intro' ? 0 : isChapter ? 8 : 88;
     isAutoScrolling.current = true;
     userScrolled.current = false;
     if (scrollTimeout.current) clearTimeout(scrollTimeout.current);
-    setActiveSection(sectionId);
+    if (isChapter) setActiveSection(sectionId);
+    else {
+      const owner = SECTION_IDS.find(id => document.getElementById(id)?.contains(el));
+      if (owner) setActiveSection(owner);
+    }
     window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - offset, behavior: 'smooth' });
     scrollTimeout.current = setTimeout(() => {
       isAutoScrolling.current = false;
@@ -156,7 +192,7 @@ function MainAppContent() {
   // Keyboard: P = present, Esc = exit, ↑/↓ or PgUp/PgDn = previous / next chapter
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (['INPUT', 'TEXTAREA', 'SELECT'].includes((e.target as HTMLElement)?.tagName)) return;
+      if (isInteractiveTarget(e) || otherDialogOpen()) return;
       if (e.metaKey || e.ctrlKey || e.altKey) return;
       if (e.key === 'p' || e.key === 'P') { setPresentation(!isPresentationMode); return; }
       if (e.key === 'Escape' && isPresentationMode) { setPresentation(false); return; }
@@ -200,8 +236,7 @@ function MainAppContent() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-[#020617] text-[#E2E8F0] selection:bg-[#00F2FF]/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
-      <OceanBackdrop />
+    <div className={`min-h-screen bg-ink-950 text-fg selection:bg-accent/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
       <div className="fixed inset-0 tech-grid-bg opacity-[0.12] pointer-events-none z-0" />
       <ScrollProgress />
 
@@ -220,6 +255,7 @@ function MainAppContent() {
           onTogglePresentationMode={() => setPresentation(true)}
           onOpenSources={() => openSource()}
           onOpenGlossary={() => openGlossary()}
+          onOpenReport={openReport}
         />
       )}
 
@@ -245,7 +281,16 @@ function MainAppContent() {
             {isMounted('engine') && <Chapter id="engine"><sections.LoopEngine /></Chapter>}
             {isMounted('simulator') && (
               <Chapter id="simulator">
-                <sections.VesselSimulator params={params} onParamsChange={setParams} result={result} />
+                <sections.VesselSimulator
+                  params={params}
+                  onParamsChange={setParams}
+                  result={result}
+                  options={analysisOptions}
+                  onOptionsChange={setAnalysisOptions}
+                  presetId={presetId}
+                  onPresetChange={setPresetId}
+                  onOpenReport={openReport}
+                />
               </Chapter>
             )}
             {isMounted('waterfall') && (
@@ -293,31 +338,50 @@ function MainAppContent() {
 
       <SourceDrawer />
       <GlossaryDrawer />
-      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'scan-qr' || activeSection === 'how-it-works'} />
+      {reportOpen && sections && (
+        <sections.RetrofitReport params={params} options={analysisOptions} presetId={presetId} onClose={closeReport} />
+      )}
+      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'scan-qr' || activeSection === 'how-it-works' || (narrow && activeSection === 'simulator')} />
 
       {allMounted && activeSection !== 'scan-qr' && (
-        <footer className="relative z-10 border-t border-white/10 bg-[#020617]/95 backdrop-blur-md py-8 px-4 sm:px-8 text-[13px] font-sans text-white/55 md:ml-12">
-          <div className="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-5">
-            <div className="space-y-1.5">
+        <footer className="relative z-10 border-t border-line bg-ink-950 py-10 px-4 sm:px-8 text-[13px] font-sans text-fg-muted md:ml-12">
+          <div className="max-w-7xl mx-auto grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
+            <div className="space-y-2.5">
               <div className="flex items-center gap-2">
-                <div className="w-2.5 h-2.5 border border-[#00F2FF] rotate-45 flex items-center justify-center">
-                  <div className="w-1 h-1 bg-[#00F2FF]" />
-                </div>
-                <span className="text-white font-bold font-mono tracking-tight">SHIPLOOP</span>
-                <span className="text-[11px] px-1.5 py-0.5 rounded bg-amber-400/10 text-amber-300 border border-amber-400/30">Prototype</span>
+                <span className="relative flex items-center justify-center w-5 h-5" aria-hidden>
+                  <span className="absolute inset-[2px] border border-accent rotate-45 rounded-[2px]" />
+                  <span className="w-1.5 h-1.5 bg-accent rounded-[1px]" />
+                </span>
+                <span className="font-display text-fg font-bold tracking-[0.02em]">SHIP<span className="text-accent">LOOP</span></span>
+                <span className="text-[11px] font-medium px-1.5 py-[1px] rounded border border-warning/40 text-warning">Prototype</span>
               </div>
-              <p className="max-w-xl text-[12.5px] leading-relaxed text-white/60">
+              <p className="max-w-md text-[12.5px] leading-relaxed">
                 An interactive concept. Figures are modelled from public research and illustrative assumptions — not live vessel data
                 or a financial offer. Tap the eye icon beside any claim, or open Sources, to see where it comes from.
               </p>
             </div>
-            <div className="flex flex-wrap items-center gap-2">
-              <button onClick={() => openGlossary()} className="px-3 py-1.5 rounded-lg border border-white/15 hover:border-[#00F2FF]/60 hover:text-white transition-colors">Glossary <kbd className="kbd ml-1">G</kbd></button>
-              <button onClick={() => openSource()} className="px-3 py-1.5 rounded-lg border border-white/15 hover:border-[#00F2FF]/60 hover:text-white transition-colors">Sources</button>
-              <button onClick={() => setPresentation(!isPresentationMode)} className="px-3 py-1.5 rounded-lg bg-[#00F2FF]/15 text-[#00F2FF] border border-[#00F2FF]/40 hover:bg-[#00F2FF]/25 transition-colors">
-                {isPresentationMode ? 'Exit presentation' : 'Present'} <kbd className="kbd ml-1">P</kbd>
-              </button>
-            </div>
+            <nav aria-label="Footer — product" className="space-y-2">
+              <div className="text-[12px] font-semibold text-fg">Product</div>
+              <ul className="space-y-1.5">
+                <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-fg transition-colors">Overview</button></li>
+                <li><button onClick={() => scrollToSection('simulator')} className="hover:text-fg transition-colors">Retrofit calculator</button></li>
+                <li><button onClick={() => scrollToSection('calc-scenarios')} className="hover:text-fg transition-colors">Scenarios</button></li>
+                <li><button onClick={openReport} className="hover:text-fg transition-colors">Printable report</button></li>
+              </ul>
+            </nav>
+            <nav aria-label="Footer — evidence" className="space-y-2">
+              <div className="text-[12px] font-semibold text-fg">Evidence &amp; help</div>
+              <ul className="space-y-1.5">
+                <li><button onClick={() => openSource()} className="hover:text-fg transition-colors">Sources &amp; references</button></li>
+                <li><button onClick={() => openGlossary()} className="hover:text-fg transition-colors">Glossary <kbd className="kbd ml-1">G</kbd></button></li>
+                <li><button onClick={() => scrollToSection('calc-assumptions')} className="hover:text-fg transition-colors">Assumptions</button></li>
+                <li>
+                  <button onClick={() => setPresentation(!isPresentationMode)} className="hover:text-fg transition-colors">
+                    {isPresentationMode ? 'Exit presentation' : 'Presentation mode'} <kbd className="kbd ml-1">P</kbd>
+                  </button>
+                </li>
+              </ul>
+            </nav>
           </div>
         </footer>
       )}

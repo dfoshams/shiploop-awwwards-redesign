@@ -43,16 +43,16 @@ export const PresentationControls: React.FC = () => {
           : 'opacity-0 translate-y-6 pointer-events-none'
       }`}
     >
-      <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-5 py-2 bg-[#020617]/95 border border-[#00F2FF]/40 shadow-[0_0_35px_rgba(0,242,255,0.3)] backdrop-blur-xl tech-corner-accent text-white font-mono text-xs">
+      <div className="flex items-center gap-2 sm:gap-4 px-3 sm:px-5 py-2 bg-[#060E1B]/95 border border-[#22D3EE]/40 backdrop-blur-xl tech-corner-accent text-white font-mono text-xs">
         
         {/* Previous Button */}
         <button
           onClick={prevScene}
           disabled={currentSceneIndex === 0}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-white/5 text-white border border-white/10 hover:border-[#00F2FF]/40 transition-all uppercase tracking-wider"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-white/5 hover:bg-white/10 disabled:opacity-30 disabled:hover:bg-white/5 text-white border border-white/10 hover:border-[#22D3EE]/40 transition-all uppercase tracking-wider"
           title="Previous Scene (← or PageUp)"
         >
-          <ChevronLeft className="w-3.5 h-3.5 text-[#00F2FF]" />
+          <ChevronLeft className="w-3.5 h-3.5 text-[#22D3EE]" />
           <span className="hidden sm:inline">PREVIOUS</span>
         </button>
 
@@ -68,7 +68,7 @@ export const PresentationControls: React.FC = () => {
         <button
           onClick={nextScene}
           disabled={currentSceneIndex === totalScenes - 1}
-          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#00F2FF]/15 hover:bg-[#00F2FF]/25 disabled:opacity-30 text-[#00F2FF] border border-[#00F2FF]/40 transition-all font-bold uppercase tracking-wider shadow-[0_0_12px_rgba(0,242,255,0.2)]"
+          className="flex items-center gap-1.5 px-3 py-1.5 bg-[#22D3EE]/15 hover:bg-[#22D3EE]/25 disabled:opacity-30 text-[#22D3EE] border border-[#22D3EE]/40 transition-all font-bold uppercase tracking-wider"
           title="Next Scene (→ or PageDown)"
         >
           <span className="hidden sm:inline">NEXT</span>
@@ -98,7 +98,7 @@ export const PresentationControls: React.FC = () => {
             className="p-1.5 rounded-xs bg-white/5 border border-white/10 text-white/70 hover:text-white hover:bg-white/10 transition-all"
             title="Restart Scene (R)"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#22D3EE]" />
           </button>
 
           {/* Fullscreen */}

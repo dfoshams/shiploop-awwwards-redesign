@@ -71,12 +71,12 @@ export const FeetDataCards: React.FC<FeetDataCardsProps> = ({ onSelectRecord }) 
       <div className="flex flex-wrap items-center justify-between gap-3 mb-4 px-1">
         <div className="flex items-center gap-4 text-xs font-mono">
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-emerald-500" />
             <span className="text-emerald-400 font-bold">VERIFIED</span>
             <span className="text-white/40">= REAL FEET INFORMATION</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2.5 h-2.5 rounded-sm bg-amber-500 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+            <span className="w-2.5 h-2.5 rounded-sm bg-amber-500" />
             <span className="text-amber-400 font-bold">TARGET</span>
             <span className="text-white/40">= FUTURE FEET OBJECTIVE</span>
           </div>
@@ -103,8 +103,8 @@ export const FeetDataCards: React.FC<FeetDataCardsProps> = ({ onSelectRecord }) 
               }}
               className={`cursor-pointer rounded-xl p-5 border flex flex-col justify-between transition-all duration-200 relative overflow-hidden backdrop-blur-md ${
                 isTarget
-                  ? 'bg-slate-900/85 border-amber-500/40 hover:border-amber-400 hover:shadow-[0_0_25px_rgba(245,158,11,0.2)]'
-                  : 'bg-slate-900/85 border-emerald-500/40 hover:border-emerald-400 hover:shadow-[0_0_25px_rgba(16,185,129,0.25)]'
+                  ? 'bg-slate-900/85 border-amber-500/40 hover:border-amber-400'
+                  : 'bg-slate-900/85 border-emerald-500/40 hover:border-emerald-400'
               }`}
             >
               {/* Corner Ambient Glow */}
@@ -130,8 +130,8 @@ export const FeetDataCards: React.FC<FeetDataCardsProps> = ({ onSelectRecord }) 
                         key={b}
                         className={`text-[9px] font-mono font-extrabold px-1.5 py-0.5 rounded border uppercase tracking-wider ${
                           b === 'TARGET'
-                            ? 'bg-amber-500/20 text-amber-300 border-amber-500/50 shadow-[0_0_8px_rgba(245,158,11,0.2)]'
-                            : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50 shadow-[0_0_8px_rgba(16,185,129,0.25)]'
+                            ? 'bg-amber-500/20 text-amber-300 border-amber-500/50'
+                            : 'bg-emerald-500/20 text-emerald-300 border-emerald-500/50'
                         }`}
                       >
                         [ {b} ]

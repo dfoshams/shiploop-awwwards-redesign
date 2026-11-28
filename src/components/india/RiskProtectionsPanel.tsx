@@ -65,7 +65,7 @@ export const RiskProtectionsPanel: React.FC = () => {
   ];
 
   return (
-    <div className="w-full bg-[#020617]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-5 font-mono">
+    <div className="w-full bg-[#060E1B]/90 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-5 font-mono">
       
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
@@ -92,10 +92,10 @@ export const RiskProtectionsPanel: React.FC = () => {
           return (
             <div
               key={p.id}
-              className="p-3.5 bg-white/[0.02] border border-white/10 space-y-2 hover:border-[#00F2FF]/40 transition-colors"
+              className="p-3.5 bg-white/[0.02] border border-white/10 space-y-2 hover:border-[#22D3EE]/40 transition-colors"
             >
-              <div className="flex items-center gap-2 text-[#00F2FF]">
-                <Icon className="w-4 h-4 text-[#00F2FF] flex-shrink-0" />
+              <div className="flex items-center gap-2 text-[#22D3EE]">
+                <Icon className="w-4 h-4 text-[#22D3EE] flex-shrink-0" />
                 <span className="text-xs font-bold text-white uppercase">{p.title}</span>
               </div>
               <p className="text-[11px] text-white/70 font-normal leading-relaxed">

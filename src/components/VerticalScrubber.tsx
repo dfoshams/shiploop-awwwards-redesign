@@ -78,7 +78,7 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
 
   return (
     <div 
-      className={`fixed left-0 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 hidden md:flex ${isExpanded ? 'w-52' : 'w-12'} h-[70vh] min-h-[400px] bg-[#020617]/80 backdrop-blur-md border-r border-[#00F2FF]/20`}
+      className={`fixed left-0 top-1/2 -translate-y-1/2 z-40 transition-all duration-300 hidden md:flex ${isExpanded ? 'w-52' : 'w-12'} h-[70vh] min-h-[400px] bg-[#060E1B]/80 backdrop-blur-md border-r border-[#22D3EE]/20`}
       onMouseEnter={() => setIsExpanded(true)}
       onMouseLeave={() => setIsExpanded(false)}
     >
@@ -91,13 +91,13 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
         
         {/* Active Progress Line */}
         <div 
-          className="absolute left-6 top-6 w-px bg-[#00F2FF] transition-all duration-100 ease-linear"
+          className="absolute left-6 top-6 w-px bg-[#22D3EE] transition-all duration-100 ease-linear"
           style={{ height: `${handleTop}px` }}
         />
 
         {/* Draggable Handle */}
         <div 
-          className="absolute left-[22px] w-3 h-3 rounded-full bg-[#00F2FF] shadow-[0_0_10px_#00F2FF] cursor-grab active:cursor-grabbing -translate-y-1/2 transition-transform hover:scale-125 z-10"
+          className="absolute left-[22px] w-3 h-3 rounded-full bg-[#22D3EE] cursor-grab active:cursor-grabbing -translate-y-1/2 transition-transform hover:scale-125 z-10"
           style={{ top: `calc(1.5rem + ${handleTop}px)` }}
           onPointerDown={handlePointerDown}
           onPointerMove={handlePointerMove}
@@ -112,19 +112,19 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
           return (
             <div key={topic.id} className="relative flex items-center group cursor-pointer" onClick={() => onNavigate(topic.id)}>
               <div className="w-12 flex justify-center z-0">
-                <div className={`w-2 h-2 rounded-full border transition-all ${isActive ? 'bg-[#00F2FF] border-[#00F2FF] shadow-[0_0_8px_#00F2FF]' : 'bg-[#020617] border-white/30 group-hover:border-[#00F2FF]/50'}`} />
+                <div className={`w-2 h-2 rounded-full border transition-all ${isActive ? 'bg-[#22D3EE] border-[#22D3EE]' : 'bg-[#060E1B] border-white/30 group-hover:border-[#22D3EE]/50'}`} />
               </div>
               
               {/* Label */}
               <div className={`absolute left-10 whitespace-nowrap px-2 py-1 transition-all duration-300 font-sans text-[12px] tracking-wide ${
                 isExpanded ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-2 pointer-events-none'
-              } ${isActive ? 'text-[#00F2FF] font-bold' : 'text-white/50 group-hover:text-white/90'}`}>
+              } ${isActive ? 'text-[#22D3EE] font-bold' : 'text-white/50 group-hover:text-white/90'}`}>
                 {topic.label}
               </div>
               
               {/* Tooltip when collapsed */}
               {!isExpanded && (
-                <div className="absolute left-14 hidden group-hover:block bg-[#020617] border border-[#00F2FF]/30 text-[#00F2FF] text-[12px] font-sans px-2 py-1 rounded-sm whitespace-nowrap z-50 shadow-[0_0_10px_rgba(0,242,255,0.2)]">
+                <div className="absolute left-14 hidden group-hover:block bg-[#060E1B] border border-[#22D3EE]/30 text-[#22D3EE] text-[12px] font-sans px-2 py-1 rounded-sm whitespace-nowrap z-50">
                   {topic.label}
                 </div>
               )}
@@ -135,7 +135,7 @@ export const VerticalScrubber: React.FC<VerticalScrubberProps> = ({
 
       {/* Exit Presentation Mode Button */}
       {isPresentationMode && onExitPresentationMode && (
-        <div className={`absolute bottom-0 left-0 w-full p-2 border-t border-[#00F2FF]/20 flex justify-center transition-all ${isExpanded ? 'bg-[#020617]' : ''}`}>
+        <div className={`absolute bottom-0 left-0 w-full p-2 border-t border-[#22D3EE]/20 flex justify-center transition-all ${isExpanded ? 'bg-[#060E1B]' : ''}`}>
           <button
             onClick={onExitPresentationMode}
             className={`flex items-center justify-center bg-rose-500/10 hover:bg-rose-500/20 text-rose-400 border border-rose-500/30 rounded-sm transition-all ${isExpanded ? 'w-full px-2 py-1.5 text-[10px] font-mono tracking-wider' : 'w-8 h-8 rounded-full'}`}

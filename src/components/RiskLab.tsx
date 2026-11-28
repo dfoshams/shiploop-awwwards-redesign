@@ -91,7 +91,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#020617] border-t border-white/10 relative'
+          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
       }`}
     >
       
@@ -105,14 +105,14 @@ export const RiskLab: React.FC<RiskLabProps> = ({
               <span>07 · STRESS-TESTING TERMINAL</span>
             </div>
             <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-              WHAT IF CONDITIONS DETERIORATE?
+              What if conditions deteriorate?
             </h2>
             <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
               Evaluate credit resiliency and hydrodynamic downside risks under extreme market dislocations, fuel collapses, and off-hire shocks.
             </p>
           </div>
 
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 shrink-0">
             <button
               id="btn-reset-stress"
               onClick={handleResetStress}
@@ -146,7 +146,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
           <button
             id="btn-stress-drydock-idle"
             onClick={() => applyPresetStress('DRYDOCK_IDLE')}
-            className="px-3 py-1.5 bg-black/60 hover:bg-white/10 text-xs font-mono text-[#00F2FF] border border-[#00F2FF]/40 uppercase tracking-wider transition-all"
+            className="px-3 py-1.5 bg-black/60 hover:bg-white/10 text-xs font-mono text-[#22D3EE] border border-[#22D3EE]/40 uppercase tracking-wider transition-all"
           >
             🚢 Extended Drydock / Off-hire (65% Days)
           </button>
@@ -167,11 +167,11 @@ export const RiskLab: React.FC<RiskLabProps> = ({
             <div className="space-y-2">
               <div className="flex justify-between text-xs font-mono">
                 <span className="text-white/70 flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#00F2FF]" />
+                  <Zap className="w-3.5 h-3.5 text-[#22D3EE]" />
                   Technology Performance Factor
                   <SourceButton evidenceId="TECH-001" />
                 </span>
-                <span className={`font-bold ${stressParams.technologyPerformanceFactor < 80 ? 'text-rose-400' : 'text-[#00F2FF]'}`}>
+                <span className={`font-bold ${stressParams.technologyPerformanceFactor < 80 ? 'text-rose-400' : 'text-[#22D3EE]'}`}>
                   {stressParams.technologyPerformanceFactor}% of Target
                 </span>
               </div>
@@ -184,7 +184,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 step="5"
                 value={stressParams.technologyPerformanceFactor}
                 onChange={(e) => setStressParams({ ...stressParams, technologyPerformanceFactor: Number(e.target.value) })}
-                className="w-full h-1.5 bg-white/10 appearance-none cursor-pointer accent-[#00F2FF]"
+                className="w-full h-1.5 bg-white/10 appearance-none cursor-pointer accent-[#22D3EE]"
               />
               <div className="flex justify-between text-[10px] font-mono text-white/40">
                 <span>50% (Degraded)</span>
@@ -337,11 +337,11 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 {/* Mechanism 1: 6-Month Debt Service Reserve */}
                 <div className={`p-4 border ${
                   stressResult.activeMitigation === 'DEBT_RESERVE'
-                    ? 'border-[#00F2FF] bg-[#00F2FF]/10 ring-1 ring-[#00F2FF]'
-                    : 'border-white/10 bg-[#020617] opacity-70'
+                    ? 'border-[#22D3EE] bg-[#22D3EE]/10 ring-1 ring-[#22D3EE]'
+                    : 'border-white/10 bg-[#060E1B] opacity-70'
                 }`}>
-                  <div className="flex items-center gap-2 font-bold text-[#00F2FF] mb-1">
-                    <ShieldCheck className="w-4 h-4 text-[#00F2FF]" />
+                  <div className="flex items-center gap-2 font-bold text-[#22D3EE] mb-1">
+                    <ShieldCheck className="w-4 h-4 text-[#22D3EE]" />
                     <span>01 · DEBT RESERVE (DSRA)</span>
                   </div>
                   <p className="text-[11px] text-white/60 font-mono leading-relaxed">
@@ -353,7 +353,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 <div className={`p-4 border ${
                   stressResult.activeMitigation === 'TERM_ROLLOVER'
                     ? 'border-[#FFB347] bg-[#FFB347]/10 ring-1 ring-[#FFB347]'
-                    : 'border-white/10 bg-[#020617] opacity-70'
+                    : 'border-white/10 bg-[#060E1B] opacity-70'
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-[#FFB347] mb-1">
                     <Calendar className="w-4 h-4 text-[#FFB347]" />
@@ -368,7 +368,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 <div className={`p-4 border ${
                   stressResult.activeMitigation === 'RISK_SHARING'
                     ? 'border-teal-400 bg-teal-950/40 ring-1 ring-teal-400'
-                    : 'border-white/10 bg-[#020617] opacity-70'
+                    : 'border-white/10 bg-[#060E1B] opacity-70'
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-teal-300 mb-1">
                     <Zap className="w-4 h-4 text-teal-400" />
@@ -383,7 +383,7 @@ export const RiskLab: React.FC<RiskLabProps> = ({
                 <div className={`p-4 border ${
                   stressResult.activeMitigation === 'OWNER_TOPUP'
                     ? 'border-rose-400 bg-rose-950/40 ring-1 ring-rose-400'
-                    : 'border-white/10 bg-[#020617] opacity-70'
+                    : 'border-white/10 bg-[#060E1B] opacity-70'
                 }`}>
                   <div className="flex items-center gap-2 font-bold text-rose-300 mb-1">
                     <DollarSign className="w-4 h-4 text-rose-400" />

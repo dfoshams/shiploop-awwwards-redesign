@@ -60,7 +60,7 @@ export const Scene5Waterfall: React.FC = () => {
       percent: `${adminPct}%`,
       badge: 'DE-RISKING POOL',
       icon: ShieldCheck,
-      color: 'border-[#00F2FF]/40 text-[#00F2FF] bg-[#00F2FF]/5',
+      color: 'border-[#22D3EE]/40 text-[#22D3EE] bg-[#22D3EE]/5',
     },
     {
       num: '03',
@@ -90,9 +90,9 @@ export const Scene5Waterfall: React.FC = () => {
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 04 // SAVINGS DISTRIBUTION
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
@@ -137,7 +137,7 @@ export const Scene5Waterfall: React.FC = () => {
                   {s.amount}
                 </div>
 
-                <div className="text-xs font-bold text-[#00F2FF] mb-2">
+                <div className="text-xs font-bold text-[#22D3EE] mb-2">
                   {s.percent} of Total Savings
                 </div>
 

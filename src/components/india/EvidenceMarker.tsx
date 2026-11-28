@@ -29,21 +29,21 @@ export const EvidenceMarker: React.FC<EvidenceMarkerProps> = ({
         return {
           icon: ShieldCheck,
           text: label || 'VERIFIED',
-          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30 shadow-[0_0_8px_rgba(16,185,129,0.2)]',
+          color: 'text-emerald-400 bg-emerald-500/10 border-emerald-500/30',
           tooltip: source ? `Verified Source: ${source}` : 'Empirical real-world fact, official policy, or existing institution.',
         };
       case 'SIMULATION':
         return {
           icon: Sparkles,
           text: label || 'ILLUSTRATIVE SIMULATION',
-          color: 'text-amber-400 bg-amber-500/10 border-amber-500/30 shadow-[0_0_8px_rgba(245,158,11,0.2)]',
+          color: 'text-amber-400 bg-amber-500/10 border-amber-500/30',
           tooltip: 'Derived dynamically from SHIPLOOP financial calculation engine.',
         };
       case 'EVIDENCE_REQUIRED':
         return {
           icon: AlertCircle,
           text: label || 'EVIDENCE REQUIRED',
-          color: 'text-rose-400 bg-rose-500/10 border-rose-500/30 shadow-[0_0_8px_rgba(244,63,94,0.2)]',
+          color: 'text-rose-400 bg-rose-500/10 border-rose-500/30',
           tooltip: 'Flagged for empirical baseline audit and official institution confirmation.',
         };
       case 'PROPOSED':
@@ -51,7 +51,7 @@ export const EvidenceMarker: React.FC<EvidenceMarkerProps> = ({
         return {
           icon: FileText,
           text: label || 'PROPOSED',
-          color: 'text-[#00F2FF] bg-[#00F2FF]/10 border-[#00F2FF]/40 shadow-[0_0_8px_rgba(0,242,255,0.2)]',
+          color: 'text-[#22D3EE] bg-[#22D3EE]/10 border-[#22D3EE]/40',
           tooltip: 'SHIPLOOP proposed implementation architecture — not an existing banking product.',
         };
     }

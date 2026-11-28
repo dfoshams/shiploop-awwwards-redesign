@@ -38,9 +38,9 @@ export const Scene10Conclusion: React.FC<Scene10ConclusionProps> = ({ onOpenSour
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 08 // FINAL SYNTHESIS
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
@@ -49,7 +49,7 @@ export const Scene10Conclusion: React.FC<Scene10ConclusionProps> = ({ onOpenSour
           </div>
         </div>
 
-        <div className="px-3 py-1 bg-[#00F2FF]/10 border border-[#00F2FF]/40 text-[#00F2FF] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
+        <div className="px-3 py-1 bg-[#22D3EE]/10 border border-[#22D3EE]/40 text-[#22D3EE] text-xs font-bold uppercase tracking-wider flex items-center gap-1.5">
           <Sparkles className="w-3.5 h-3.5" />
           <span>PROVEN ARCHITECTURE</span>
         </div>
@@ -65,7 +65,7 @@ export const Scene10Conclusion: React.FC<Scene10ConclusionProps> = ({ onOpenSour
             <div>
               <div className="flex items-center justify-between mb-3">
                 <span className="text-[10px] text-white/40 uppercase font-bold">STAKEHOLDER</span>
-                <span className="text-[9px] px-2 py-0.5 border border-[#00F2FF]/30 text-[#00F2FF] font-bold uppercase">
+                <span className="text-[9px] px-2 py-0.5 border border-[#22D3EE]/30 text-[#22D3EE] font-bold uppercase">
                   {s.tag}
                 </span>
               </div>
@@ -104,7 +104,7 @@ export const Scene10Conclusion: React.FC<Scene10ConclusionProps> = ({ onOpenSour
             className="px-4 py-2.5 bg-white/5 hover:bg-white/10 border border-white/20 text-white font-bold uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all"
             title="Restart Presentation from Beginning"
           >
-            <RotateCcw className="w-3.5 h-3.5 text-[#00F2FF]" />
+            <RotateCcw className="w-3.5 h-3.5 text-[#22D3EE]" />
             <span>RESTART (R)</span>
           </button>
 
@@ -123,7 +123,7 @@ export const Scene10Conclusion: React.FC<Scene10ConclusionProps> = ({ onOpenSour
           {/* Enter Exploration Mode */}
           <button
             onClick={exitPresentationMode}
-            className="px-5 py-2.5 bg-[#00F2FF] hover:bg-[#00F2FF]/90 text-black font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all shadow-[0_0_20px_rgba(0,242,255,0.4)]"
+            className="px-5 py-2.5 bg-[#22D3EE] hover:bg-[#22D3EE]/90 text-black font-black uppercase tracking-wider flex items-center gap-2 cursor-pointer transition-all"
             title="Switch to Exploration Mode for normal website browsing"
           >
             <Compass className="w-4 h-4" />

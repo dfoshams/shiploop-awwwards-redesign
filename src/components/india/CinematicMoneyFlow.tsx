@@ -42,7 +42,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
       title: '₹ RETROFIT FINANCING',
       amount: `₹${defaultParams.retrofitCostINR.toFixed(1)} Cr`,
       subtext: '100% financed by Green Finance Window via SPV',
-      color: '#00F2FF',
+      color: '#22D3EE',
       icon: Coins,
     },
     {
@@ -118,7 +118,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
   }, [replayTrigger]);
 
   return (
-    <div className="w-full bg-[#020617]/95 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono relative overflow-hidden">
+    <div className="w-full bg-[#060E1B]/95 border border-white/10 tech-corner-accent p-5 sm:p-7 space-y-6 font-mono relative overflow-hidden">
       
       {/* Background Subtle Wave Grid */}
       <div className="absolute inset-0 tech-grid-dense opacity-20 pointer-events-none" />
@@ -142,14 +142,14 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
           <div className="flex items-center gap-1 bg-white/5 border border-white/15 p-1 rounded-sm">
             <button
               onClick={() => setLocalPaused(!localPaused)}
-              className="p-1 hover:bg-white/10 text-white/80 hover:text-[#00F2FF] transition-colors cursor-pointer"
+              className="p-1 hover:bg-white/10 text-white/80 hover:text-[#22D3EE] transition-colors cursor-pointer"
               title={localPaused ? 'Play' : 'Pause'}
             >
               {localPaused ? <Play className="w-3.5 h-3.5" /> : <Pause className="w-3.5 h-3.5" />}
             </button>
             <button
               onClick={() => setActiveStage(0)}
-              className="p-1 hover:bg-white/10 text-white/80 hover:text-[#00F2FF] transition-colors cursor-pointer"
+              className="p-1 hover:bg-white/10 text-white/80 hover:text-[#22D3EE] transition-colors cursor-pointer"
               title="Restart Sequence"
             >
               <RotateCcw className="w-3.5 h-3.5" />
@@ -171,7 +171,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
               onClick={() => setActiveStage(idx)}
               className={`p-3.5 border transition-all cursor-pointer relative flex flex-col justify-between ${
                 isActive
-                  ? 'border-[#00F2FF] bg-[#00F2FF]/15 shadow-[0_0_20px_rgba(0,242,255,0.35)] scale-[1.02]'
+                  ? 'border-[#22D3EE] bg-[#22D3EE]/15 scale-[1.02]'
                   : isPassed
                   ? 'border-emerald-500/30 bg-emerald-500/5'
                   : 'border-white/10 bg-white/[0.02] opacity-40 hover:opacity-75'
@@ -179,10 +179,10 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
             >
               {/* Step Marker */}
               <div className="flex items-center justify-between mb-2">
-                <span className={`text-[10px] font-bold ${isActive ? 'text-[#00F2FF]' : 'text-white/40'}`}>
+                <span className={`text-[10px] font-bold ${isActive ? 'text-[#22D3EE]' : 'text-white/40'}`}>
                   0{st.step}
                 </span>
-                <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#00F2FF] animate-ping' : isPassed ? 'bg-emerald-400' : 'bg-white/20'}`} />
+                <span className={`w-2 h-2 rounded-full ${isActive ? 'bg-[#22D3EE]' : isPassed ? 'bg-emerald-400' : 'bg-white/20'}`} />
               </div>
 
               {/* Title & Amount */}
@@ -191,7 +191,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
                 <div className="text-xs font-black text-white uppercase leading-tight line-clamp-2">
                   {st.title}
                 </div>
-                <div className="text-xs font-bold text-[#00F2FF] pt-1">
+                <div className="text-xs font-bold text-[#22D3EE] pt-1">
                   {st.amount}
                 </div>
               </div>
@@ -200,7 +200,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
               <div className="w-full h-1 bg-white/10 mt-3 rounded-full overflow-hidden">
                 <div 
                   className={`h-full transition-all duration-300 ${
-                    isActive ? 'bg-[#00F2FF] w-full animate-pulse' : isPassed ? 'bg-emerald-400 w-full' : 'w-0'
+                    isActive ? 'bg-[#22D3EE] w-full animate-pulse' : isPassed ? 'bg-emerald-400 w-full' : 'w-0'
                   }`}
                 />
               </div>
@@ -210,9 +210,9 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
       </div>
 
       {/* Active Stage Detailed Spotlight Box */}
-      <div className="p-4 bg-[#020617] border border-[#00F2FF]/40 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
+      <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/40 relative z-10 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
         <div className="flex items-center gap-3">
-          <div className="p-2.5 bg-[#00F2FF]/10 text-[#00F2FF] border border-[#00F2FF]/40 rounded-sm shadow-[0_0_15px_rgba(0,242,255,0.25)]">
+          <div className="p-2.5 bg-[#22D3EE]/10 text-[#22D3EE] border border-[#22D3EE]/40 rounded-sm">
             <Coins className="w-5 h-5" />
           </div>
           <div>
@@ -228,7 +228,7 @@ export const CinematicMoneyFlow: React.FC<CinematicMoneyFlowProps> = ({
 
         <div className="text-right self-end sm:self-auto">
           <span className="text-[10px] text-white/40 block uppercase">PROJECTED VALUE</span>
-          <span className="text-lg font-black text-[#00F2FF]">{stages[activeStage].amount}</span>
+          <span className="text-lg font-black text-[#22D3EE]">{stages[activeStage].amount}</span>
         </div>
       </div>
 

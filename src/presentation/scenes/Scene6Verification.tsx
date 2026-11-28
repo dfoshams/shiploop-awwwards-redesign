@@ -39,9 +39,9 @@ export const Scene6Verification: React.FC = () => {
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 06 // THE TRUST ENGINE
             </span>
             <h1 className="text-2xl sm:text-4xl font-black text-white tracking-tight uppercase">
@@ -67,11 +67,11 @@ export const Scene6Verification: React.FC = () => {
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-xs text-[#00F2FF] font-bold">
+                  <span className="text-xs text-[#22D3EE] font-bold">
                     NODE 0{idx + 1}
                   </span>
-                  <div className="p-2 bg-[#020617] border border-white/10">
-                    <Icon className="w-4 h-4 text-[#00F2FF]" />
+                  <div className="p-2 bg-[#060E1B] border border-white/10">
+                    <Icon className="w-4 h-4 text-[#22D3EE]" />
                   </div>
                 </div>
 
@@ -102,9 +102,9 @@ export const Scene6Verification: React.FC = () => {
       </div>
 
       {/* Bottom Summary Callout */}
-      <div className="p-4 bg-[#00F2FF]/5 border border-[#00F2FF]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
+      <div className="p-4 bg-[#22D3EE]/5 border border-[#22D3EE]/30 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs">
         <div className="flex items-center gap-2 text-white/90">
-          <span className="text-[#00F2FF] font-bold uppercase">BANK UNDERWRITING KEY:</span>
+          <span className="text-[#22D3EE] font-bold uppercase">BANK UNDERWRITING KEY:</span>
           <span>By removing human reporting bias with automated sensor fusion, commercial banks treat verified fuel savings as bankable cashflow.</span>
         </div>
         <div className="text-white/40 text-right text-[11px]">

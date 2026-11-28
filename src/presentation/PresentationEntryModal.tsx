@@ -12,7 +12,7 @@ export const PresentationEntryModal: React.FC = () => {
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 sm:p-6 animate-fadeIn select-none">
-      <div className="relative w-full max-w-xl bg-[#020617] border border-[#00F2FF]/40 shadow-[0_0_60px_rgba(0,242,255,0.25)] tech-corner-accent p-6 sm:p-8">
+      <div className="relative w-full max-w-xl bg-[#060E1B] border border-[#22D3EE]/40 tech-corner-accent p-6 sm:p-8">
         
         {/* Close Button */}
         <button
@@ -25,17 +25,17 @@ export const PresentationEntryModal: React.FC = () => {
 
         {/* Header Branding */}
         <div className="flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 border border-[#00F2FF] rotate-45 flex items-center justify-center bg-[#00F2FF]/10">
-            <div className="w-4 h-4 bg-[#00F2FF] -rotate-45 flex items-center justify-center">
+          <div className="w-10 h-10 border border-[#22D3EE] rotate-45 flex items-center justify-center bg-[#22D3EE]/10">
+            <div className="w-4 h-4 bg-[#22D3EE] -rotate-45 flex items-center justify-center">
               <span className="w-1 h-1 bg-black rounded-full" />
             </div>
           </div>
           <div>
             <div className="flex items-center gap-2">
               <h1 className="text-2xl font-black tracking-widest text-white font-mono">
-                SHIP<span className="text-[#00F2FF]">LOOP</span>
+                SHIP<span className="text-[#22D3EE]">LOOP</span>
               </h1>
-              <span className="px-2 py-0.5 rounded bg-[#00F2FF]/15 text-[#00F2FF] text-xs font-mono font-bold border border-[#00F2FF]/40 tracking-wider">
+              <span className="px-2 py-0.5 rounded bg-[#22D3EE]/15 text-[#22D3EE] text-xs font-mono font-bold border border-[#22D3EE]/40 tracking-wider">
                 LIVE STAGE
               </span>
             </div>
@@ -47,7 +47,7 @@ export const PresentationEntryModal: React.FC = () => {
 
         {/* Projector Notice */}
         <div className="p-3.5 bg-white/[0.03] border border-white/10 mb-6 font-mono text-xs text-white/70 leading-relaxed">
-          <div className="flex items-center gap-2 text-[#00F2FF] font-bold mb-1 uppercase tracking-wider">
+          <div className="flex items-center gap-2 text-[#22D3EE] font-bold mb-1 uppercase tracking-wider">
             <Monitor className="w-4 h-4" />
             <span>PROJECTOR OPTIMIZATION ACTIVE</span>
           </div>
@@ -63,28 +63,28 @@ export const PresentationEntryModal: React.FC = () => {
           </div>
 
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="flex items-center justify-between p-2 bg-[#020617] border border-white/10">
+            <div className="flex items-center justify-between p-2 bg-[#060E1B] border border-white/10">
               <span className="text-white/60">Navigate Scenes</span>
-              <span className="px-2 py-0.5 bg-white/10 text-[#00F2FF] font-bold border border-white/20">
+              <span className="px-2 py-0.5 bg-white/10 text-[#22D3EE] font-bold border border-white/20">
                 ← →
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2 bg-[#020617] border border-white/10">
+            <div className="flex items-center justify-between p-2 bg-[#060E1B] border border-white/10">
               <span className="text-white/60">Pause / Resume</span>
-              <span className="px-2 py-0.5 bg-white/10 text-[#00F2FF] font-bold border border-white/20">
+              <span className="px-2 py-0.5 bg-white/10 text-[#22D3EE] font-bold border border-white/20">
                 SPACE
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2 bg-[#020617] border border-white/10">
+            <div className="flex items-center justify-between p-2 bg-[#060E1B] border border-white/10">
               <span className="text-white/60">Restart Section</span>
               <span className="px-2 py-0.5 bg-white/10 text-[#FFB347] font-bold border border-white/20">
                 R
               </span>
             </div>
 
-            <div className="flex items-center justify-between p-2 bg-[#020617] border border-white/10">
+            <div className="flex items-center justify-between p-2 bg-[#060E1B] border border-white/10">
               <span className="text-white/60">Exit Stage</span>
               <span className="px-2 py-0.5 bg-white/10 text-rose-400 font-bold border border-white/20">
                 ESC
@@ -97,7 +97,7 @@ export const PresentationEntryModal: React.FC = () => {
         <div className="flex flex-col sm:flex-row items-center gap-3">
           <button
             onClick={startPresentationFromModal}
-            className="w-full sm:flex-1 py-3.5 px-6 bg-[#00F2FF] hover:bg-[#00F2FF]/90 text-black font-mono font-black text-sm tracking-wider uppercase transition-all shadow-[0_0_25px_rgba(0,242,255,0.4)] flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:flex-1 py-3.5 px-6 bg-[#22D3EE] hover:bg-[#22D3EE]/90 text-black font-mono font-black text-sm tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
           >
             <Play className="w-4 h-4 fill-black" />
             <span>START PRESENTATION →</span>
@@ -105,10 +105,10 @@ export const PresentationEntryModal: React.FC = () => {
 
           <button
             onClick={toggleFullscreen}
-            className="w-full sm:w-auto py-3.5 px-5 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-[#00F2FF]/50 font-mono text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
+            className="w-full sm:w-auto py-3.5 px-5 bg-white/5 hover:bg-white/10 text-white border border-white/20 hover:border-[#22D3EE]/50 font-mono text-xs tracking-wider uppercase transition-all flex items-center justify-center gap-2 cursor-pointer"
             title="Toggle Browser Fullscreen"
           >
-            <Maximize className="w-4 h-4 text-[#00F2FF]" />
+            <Maximize className="w-4 h-4 text-[#22D3EE]" />
             <span>{isFullscreen ? 'WINDOWED' : 'FULLSCREEN'}</span>
           </button>
         </div>

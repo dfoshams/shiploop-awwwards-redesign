@@ -34,7 +34,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
   };
 
   return (
-    <div className="w-full rounded-xl bg-[#020617] border border-white/10 p-6 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
+    <div className="w-full rounded-xl bg-[#060E1B] border border-white/10 p-6 sm:p-8 backdrop-blur-md relative overflow-hidden shadow-2xl">
       {/* Background Ambience */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
@@ -58,19 +58,19 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
         {/* Four-Element Visual Legend */}
         <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono bg-white/[0.03] p-2 rounded-lg border border-white/10">
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(16,185,129,0.8)]" />
+            <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span className="text-emerald-300 font-semibold">VERIFIED / REAL-WORLD</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-amber-400 shadow-[0_0_8px_rgba(245,158,11,0.8)]" />
+            <span className="w-2 h-2 rounded-full bg-amber-400" />
             <span className="text-amber-300 font-semibold">TARGET</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyan-400 shadow-[0_0_8px_rgba(0,242,255,0.8)]" />
+            <span className="w-2 h-2 rounded-full bg-cyan-400" />
             <span className="text-cyan-300 font-semibold">PROPOSED</span>
           </div>
           <div className="flex items-center gap-1.5">
-            <span className="w-2 h-2 rounded-full bg-indigo-400 shadow-[0_0_8px_rgba(129,140,248,0.8)]" />
+            <span className="w-2 h-2 rounded-full bg-indigo-400" />
             <span className="text-indigo-300 font-semibold">SIMULATION</span>
           </div>
         </div>
@@ -92,7 +92,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
               onClick={() => setSelectedDimensionIndex(idx)}
               className={`px-2.5 py-1 rounded text-[10px] font-mono tracking-wider shrink-0 transition-all ${
                 selectedDimensionIndex === idx
-                  ? 'bg-cyan-500 text-slate-950 font-bold shadow-[0_0_12px_rgba(0,242,255,0.4)]'
+                  ? 'bg-cyan-500 text-slate-950 font-bold'
                   : 'bg-white/5 text-white/60 hover:text-white hover:bg-white/10 border border-white/10'
               }`}
             >
@@ -123,7 +123,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 relative">
         
         {/* LEFT PANEL: FEET (REAL-WORLD BENCHMARK) */}
-        <div className="rounded-xl p-6 sm:p-7 bg-slate-950/90 border border-emerald-500/40 relative overflow-hidden flex flex-col justify-between shadow-[0_0_30px_rgba(16,185,129,0.15)]">
+        <div className="rounded-xl p-6 sm:p-7 bg-slate-950/90 border border-emerald-500/40 relative overflow-hidden flex flex-col justify-between">
           <div className="absolute top-0 right-0 w-32 h-32 bg-emerald-500/10 rounded-full blur-2xl pointer-events-none" />
 
           <div>
@@ -173,7 +173,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
         </div>
 
         {/* RIGHT PANEL: SHIPLOOP (PROPOSED INDIA DEPLOYMENT) */}
-        <div className="rounded-xl p-6 sm:p-7 bg-slate-950/90 border border-cyan-400/50 relative overflow-hidden flex flex-col justify-between shadow-[0_0_30px_rgba(0,242,255,0.15)] ring-1 ring-cyan-400/30">
+        <div className="rounded-xl p-6 sm:p-7 bg-slate-950/90 border border-cyan-400/50 relative overflow-hidden flex flex-col justify-between ring-1 ring-cyan-400/30">
           <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/10 rounded-full blur-2xl pointer-events-none" />
 
           <div>
@@ -184,7 +184,7 @@ export const FeetComparisonCockpit: React.FC<FeetComparisonCockpitProps> = ({
                   PLATFORM ORCHESTRATION
                 </div>
                 <div className="text-2xl sm:text-3xl font-black font-mono text-white tracking-tight">
-                  SHIP<span className="text-[#00F2FF]">LOOP</span>
+                  SHIP<span className="text-[#22D3EE]">LOOP</span>
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded bg-cyan-500/20 border border-cyan-400/50 text-cyan-300 text-[10px] font-mono font-extrabold tracking-wider">

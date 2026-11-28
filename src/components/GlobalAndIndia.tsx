@@ -104,7 +104,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
       className={`${
         isPresentationMode 
           ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto select-text font-mono' 
-          : 'py-20 sm:py-28 bg-[#020617] border-t border-white/10 relative font-mono'
+          : 'py-20 sm:py-28 bg-[#060E1B] border-t border-white/10 relative font-mono'
       }`}
     >
       
@@ -117,10 +117,10 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
           {/* Top Classification Tag Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-white/10">
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="px-3 py-1 bg-[#00F2FF]/10 border border-[#00F2FF]/50 text-[#00F2FF] font-black uppercase tracking-wider">
+              <span className="px-3 py-1 bg-[#22D3EE]/10 border border-[#22D3EE]/50 text-[#22D3EE] font-black uppercase tracking-wider">
                 CHAPTER 09 · INDIA DEPLOYMENT
               </span>
-              <div className="px-3 py-1 bg-white/5 border border-white/20 text-[#00F2FF] font-bold uppercase text-[11px]">
+              <div className="px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] font-bold uppercase text-[11px]">
                 PROPOSED INDIA MODEL
               </div>
             </div>
@@ -133,7 +133,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
           {/* Headline & Subheadline */}
           <div className="space-y-3">
             <h2 className="text-3xl sm:text-5xl font-black text-white uppercase tracking-tight leading-none">
-              FROM GLOBAL PROOF TO INDIAN DEPLOYMENT
+              From global proof to Indian deployment
             </h2>
             <p className="text-sm sm:text-lg text-white/70 font-normal max-w-4xl leading-relaxed">
               SHIPLOOP adapts the pay-as-you-save retrofit model to India's maritime, banking and green-finance ecosystem.
@@ -156,10 +156,10 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* PRESENTATION MODE STEPPER CONTROLS (Active in Presentation Mode)    */}
         {/* ==================================================================== */}
         {isPresentationMode && (
-          <div className="p-4 bg-[#020617] border border-[#00F2FF]/40 space-y-3 tech-corner-accent">
+          <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/40 space-y-3 tech-corner-accent">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-2">
               <div className="flex items-center gap-2">
-                <span className="w-2 h-2 rounded-full bg-[#00F2FF] animate-ping" />
+                <span className="w-2 h-2 rounded-full bg-[#22D3EE]" />
                 <span className="text-xs font-bold text-white uppercase tracking-wider">
                   PRESENTATION SEQUENCE · STEP {presentationStep + 1} OF 11: {presentationStepLabels[presentationStep]}
                 </span>
@@ -167,13 +167,13 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
               <div className="flex items-center gap-2">
                 <button
                   onClick={() => setLocalPaused(!localPaused)}
-                  className="px-2 py-1 bg-white/5 border border-white/20 text-xs text-white hover:text-[#00F2FF] transition-colors cursor-pointer"
+                  className="px-2 py-1 bg-white/5 border border-white/20 text-xs text-white hover:text-[#22D3EE] transition-colors cursor-pointer"
                 >
                   {localPaused ? 'RESUME' : 'PAUSE'}
                 </button>
                 <button
                   onClick={() => setPresentationStep(0)}
-                  className="px-2 py-1 bg-white/5 border border-white/20 text-xs text-white hover:text-[#00F2FF] transition-colors cursor-pointer flex items-center gap-1"
+                  className="px-2 py-1 bg-white/5 border border-white/20 text-xs text-white hover:text-[#22D3EE] transition-colors cursor-pointer flex items-center gap-1"
                 >
                   <RotateCcw className="w-3 h-3" /> REPLAY (R)
                 </button>
@@ -193,7 +193,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
                   onClick={() => setPresentationStep(idx)}
                   className={`p-1.5 border text-center transition-all cursor-pointer truncate ${
                     presentationStep === idx
-                      ? 'bg-[#00F2FF] text-black font-black border-[#00F2FF]'
+                      ? 'bg-[#22D3EE] text-black font-black border-[#22D3EE]'
                       : presentationStep > idx
                       ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30'
                       : 'bg-white/5 text-white/50 border-white/10'
@@ -211,7 +211,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               01 · CORE ARCHITECTURE
             </span>
           </div>
@@ -223,7 +223,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               02 · STATUTORY & POLICY CONTEXT
             </span>
           </div>
@@ -242,7 +242,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               03 · BANKING INTEGRATION
             </span>
           </div>
@@ -254,7 +254,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               04 · CONTRACTUAL ALIGNMENT
             </span>
           </div>
@@ -266,7 +266,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               05 · CASHFLOW TRAJECTORY
             </span>
           </div>
@@ -282,7 +282,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               06 · UNDERWRITING SIMULATION
             </span>
           </div>
@@ -294,7 +294,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               07 · INSTITUTIONAL RESPONSIBILITY
             </span>
           </div>
@@ -306,7 +306,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               08 · RISK GOVERNANCE
             </span>
           </div>
@@ -318,7 +318,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
         {/* ==================================================================== */}
         <div className="space-y-3">
           <div className="flex items-center gap-2">
-            <span className="text-xs font-bold text-[#00F2FF] uppercase tracking-widest">
+            <span className="text-xs font-bold text-[#22D3EE] uppercase tracking-widest">
               09 · EXPANSION PHASES
             </span>
           </div>
@@ -351,7 +351,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
               </div>
 
               {/* Stylized Coastline Map */}
-              <div className="relative h-72 w-full bg-[#020617] border border-white/10 flex items-center justify-center overflow-hidden p-4">
+              <div className="relative h-72 w-full bg-[#060E1B] border border-white/10 flex items-center justify-center overflow-hidden p-4">
                 <svg viewBox="0 0 400 400" className="w-full h-full opacity-60">
                   <path
                     d="M 80 80 Q 140 100, 180 80 Q 240 70, 320 120 L 300 200 L 250 280 L 190 360 L 130 280 L 90 180 Z"
@@ -359,7 +359,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
                     stroke="#334155"
                     strokeWidth="1.5"
                   />
-                  <circle cx="190" cy="360" r="120" fill="none" stroke="#00F2FF" strokeWidth="0.5" strokeDasharray="3 6" opacity="0.3" />
+                  <circle cx="190" cy="360" r="120" fill="none" stroke="#22D3EE" strokeWidth="0.5" strokeDasharray="3 6" opacity="0.3" />
                 </svg>
 
                 {ports.map((port) => {
@@ -376,17 +376,17 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
                     >
                       <div className="relative flex items-center justify-center">
                         <span className={`w-4 h-4 rounded-full transition-all ${
-                          isSelected ? 'bg-emerald-400 animate-ping opacity-75' : 'group-hover:scale-125'
+                          isSelected ? 'bg-emerald-400 opacity-75' : 'group-hover:scale-125'
                         }`} />
                         <span className={`absolute w-3.5 h-3.5 border transition-all ${
-                          isSelected ? 'bg-emerald-400 border-white shadow-[0_0_15px_rgba(16,185,129,0.8)] scale-125' : 'bg-[#00F2FF] border-slate-950'
+                          isSelected ? 'bg-emerald-400 border-white scale-125' : 'bg-[#22D3EE] border-slate-950'
                         }`} />
                       </div>
                       
                       <span className={`absolute left-5 top-1/2 -translate-y-1/2 whitespace-nowrap text-[10px] px-2 py-0.5 shadow-lg transition-all ${
                         isSelected 
                           ? 'bg-emerald-400 text-slate-950 font-bold' 
-                          : 'bg-[#020617] text-white/80 border border-white/20 group-hover:border-[#00F2FF]'
+                          : 'bg-[#060E1B] text-white/80 border border-white/20 group-hover:border-[#22D3EE]'
                       }`}>
                         {port.name.split('/')[0]}
                       </span>
@@ -396,13 +396,13 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
               </div>
 
               {/* Selected Port Profile Card */}
-              <div className="p-4 bg-[#020617] border border-emerald-500/40 space-y-2 text-xs">
+              <div className="p-4 bg-[#060E1B] border border-emerald-500/40 space-y-2 text-xs">
                 <div className="flex justify-between items-center">
                   <span className="font-bold text-white text-sm">{selectedPort.name}</span>
                   <span className="text-emerald-400 font-bold">₹{selectedPort.potentialRetrofitMarketSizeINRCr} Cr Pool</span>
                 </div>
                 <div className="text-white/50 text-[11px]">
-                  Region: <span className="text-white">{selectedPort.region}</span> • Annual Calls: <span className="text-[#00F2FF] font-bold">{selectedPort.annualVesselCalls.toLocaleString()}</span>
+                  Region: <span className="text-white">{selectedPort.region}</span> • Annual Calls: <span className="text-[#22D3EE] font-bold">{selectedPort.annualVesselCalls.toLocaleString()}</span>
                 </div>
                 <p className="text-white/70 text-xs font-normal">
                   {selectedPort.strategicFocus}
@@ -413,7 +413,7 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
             {/* Global Signal Benchmark Reference (FEET) (6 Cols) */}
             <div className="lg:col-span-6 p-6 bg-white/[0.02] border border-white/10 tech-corner-accent space-y-4">
               <div className="flex justify-between items-center pb-2 border-b border-white/10 text-xs">
-                <span className="font-bold text-[#00F2FF] uppercase">GLOBAL SIGNAL: {globalSignal.programName}</span>
+                <span className="font-bold text-[#22D3EE] uppercase">GLOBAL SIGNAL: {globalSignal.programName}</span>
                 <span className="text-[10px] px-2 py-0.5 bg-white/5 border border-amber-400/40 text-amber-400 font-bold uppercase">
                   RESEARCH REFERENCE
                 </span>
@@ -424,15 +424,15 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
-                <div className="p-3 bg-[#020617] border border-white/10 space-y-1">
+                <div className="p-3 bg-[#060E1B] border border-white/10 space-y-1">
                   <span className="text-[10px] text-white/40 block uppercase">TARGET PIPELINE</span>
                   <span className="text-white font-bold">{globalSignal.placeholders.FEET_FUND_SIZE}</span>
                 </div>
-                <div className="p-3 bg-[#020617] border border-white/10 space-y-1">
+                <div className="p-3 bg-[#060E1B] border border-white/10 space-y-1">
                   <span className="text-[10px] text-white/40 block uppercase">TARGET FLEET</span>
                   <span className="text-white font-bold">{globalSignal.placeholders.FEET_TARGET}</span>
                 </div>
-                <div className="p-3 bg-[#020617] border border-white/10 space-y-1 sm:col-span-2">
+                <div className="p-3 bg-[#060E1B] border border-white/10 space-y-1 sm:col-span-2">
                   <span className="text-[10px] text-white/40 block uppercase">FINANCING VEHICLE</span>
                   <span className="text-emerald-400 font-bold">{globalSignal.placeholders.FEET_FINANCING_STRUCTURE}</span>
                 </div>

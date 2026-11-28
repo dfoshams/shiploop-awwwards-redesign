@@ -53,9 +53,9 @@ export const Scene0Intro: React.FC = () => {
       {/* Top Scene Header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-3">
-          <div className="w-3 h-3 bg-[#00F2FF] rotate-45" />
+          <div className="w-3 h-3 bg-[#22D3EE] rotate-45" />
           <div>
-            <span className="text-xs font-mono text-[#00F2FF] font-bold tracking-widest uppercase">
+            <span className="text-xs font-mono text-[#22D3EE] font-bold tracking-widest uppercase">
               CHAPTER 00 // DEEP SEA COMMERCIAL LOGISTICS
             </span>
             <h1 className="text-2xl sm:text-4xl font-black font-mono text-white tracking-tight uppercase">
@@ -70,9 +70,9 @@ export const Scene0Intro: React.FC = () => {
             className="p-2 bg-white/5 hover:bg-white/10 border border-white/10 text-white/80 transition-colors"
             title={isAudioMuted ? 'Unmute Audio' : 'Mute Audio'}
           >
-            {isAudioMuted ? <VolumeX className="w-4 h-4 text-white/40" /> : <Volume2 className="w-4 h-4 text-[#00F2FF]" />}
+            {isAudioMuted ? <VolumeX className="w-4 h-4 text-white/40" /> : <Volume2 className="w-4 h-4 text-[#22D3EE]" />}
           </button>
-          <div className="px-3 py-1 bg-white/5 border border-white/10 text-[#00F2FF] uppercase tracking-wider font-bold">
+          <div className="px-3 py-1 bg-white/5 border border-white/10 text-[#22D3EE] uppercase tracking-wider font-bold">
             {hasVoyageStarted ? 'VOYAGE_ACTIVE' : 'READY_TO_COMMENCE'}
           </div>
         </div>
@@ -90,30 +90,30 @@ export const Scene0Intro: React.FC = () => {
             {/* Ambient Water Waves */}
             <div className="absolute inset-x-0 bottom-4 h-12 flex items-center overflow-hidden opacity-40">
               <div className={`w-[200%] h-full flex items-center ${hasVoyageStarted && !isPaused ? 'animate-pulse' : ''}`}>
-                <div className="w-full border-b border-dashed border-[#00F2FF]/60" />
-                <div className="w-full border-b border-dashed border-[#00F2FF]/60" />
+                <div className="w-full border-b border-dashed border-[#22D3EE]/60" />
+                <div className="w-full border-b border-dashed border-[#22D3EE]/60" />
               </div>
             </div>
 
             {/* Vessel Silhouette SVG */}
-            <svg viewBox="0 0 800 240" className="w-full h-full text-white drop-shadow-[0_0_25px_rgba(0,242,255,0.25)]">
+            <svg viewBox="0 0 800 240" className="w-full h-full text-white">
               {/* Hull outline */}
               <path
                 d="M 60,150 L 140,195 L 680,195 L 750,135 L 710,135 L 660,180 L 150,180 L 95,150 Z"
                 fill="none"
-                stroke="#00F2FF"
+                stroke="#22D3EE"
                 strokeWidth="2.5"
               />
               {/* Superstructure / Bridge */}
-              <rect x="150" y="85" width="110" height="65" fill="#020617" stroke="#00F2FF" strokeWidth="2" />
-              <rect x="170" y="55" width="70" height="30" fill="#020617" stroke="#00F2FF" strokeWidth="2" />
-              <line x1="205" y1="20" x2="205" y2="55" stroke="#00F2FF" strokeWidth="2" />
-              <circle cx="205" cy="20" r="3" fill="#00F2FF" />
+              <rect x="150" y="85" width="110" height="65" fill="#060E1B" stroke="#22D3EE" strokeWidth="2" />
+              <rect x="170" y="55" width="70" height="30" fill="#060E1B" stroke="#22D3EE" strokeWidth="2" />
+              <line x1="205" y1="20" x2="205" y2="55" stroke="#22D3EE" strokeWidth="2" />
+              <circle cx="205" cy="20" r="3" fill="#22D3EE" />
 
               {/* Cargo Holds */}
-              <rect x="290" y="125" width="90" height="25" fill="#020617" stroke="#38BDF8" strokeWidth="1.5" />
-              <rect x="410" y="125" width="90" height="25" fill="#020617" stroke="#38BDF8" strokeWidth="1.5" />
-              <rect x="530" y="125" width="90" height="25" fill="#020617" stroke="#38BDF8" strokeWidth="1.5" />
+              <rect x="290" y="125" width="90" height="25" fill="#060E1B" stroke="#38BDF8" strokeWidth="1.5" />
+              <rect x="410" y="125" width="90" height="25" fill="#060E1B" stroke="#38BDF8" strokeWidth="1.5" />
+              <rect x="530" y="125" width="90" height="25" fill="#060E1B" stroke="#38BDF8" strokeWidth="1.5" />
 
               {/* Exhaust Plume / Fuel Burn */}
               {hasVoyageStarted && (
@@ -126,12 +126,12 @@ export const Scene0Intro: React.FC = () => {
 
               {/* Bow Wave */}
               {hasVoyageStarted && (
-                <path d="M 730,150 Q 770,170 790,190" fill="none" stroke="#00F2FF" strokeWidth="2" strokeDasharray="4 4" />
+                <path d="M 730,150 Q 770,170 790,190" fill="none" stroke="#22D3EE" strokeWidth="2" strokeDasharray="4 4" />
               )}
             </svg>
 
             {/* Vessel Tag */}
-            <div className="absolute top-2 left-4 font-mono text-[11px] text-white/60 bg-[#020617]/90 px-2.5 py-1 border border-white/10">
+            <div className="absolute top-2 left-4 font-mono text-[11px] text-white/60 bg-[#060E1B]/90 px-2.5 py-1 border border-white/10">
               PANAMAX 75,000 DWT • INDIAN OCEAN TRANSIT
             </div>
           </div>
@@ -141,7 +141,7 @@ export const Scene0Intro: React.FC = () => {
             <div className="mt-4">
               <button
                 onClick={handleStartVoyage}
-                className="px-8 py-3 bg-[#00F2FF] hover:bg-[#00F2FF]/90 text-black font-mono font-black text-sm tracking-wider uppercase transition-all shadow-[0_0_30px_rgba(0,242,255,0.4)] flex items-center gap-2 cursor-pointer"
+                className="px-8 py-3 bg-[#22D3EE] hover:bg-[#22D3EE]/90 text-black font-mono font-black text-sm tracking-wider uppercase transition-all flex items-center gap-2 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-black" />
                 <span>ENTER VOYAGE → COMMENCE TELEMETRY</span>
@@ -152,9 +152,9 @@ export const Scene0Intro: React.FC = () => {
           {hasVoyageStarted && (
             <div className="mt-2 text-center font-mono text-xs text-white/50">
               <span>VOYAGE SIMULATION STREAMING • PRESS </span>
-              <span className="text-[#00F2FF] font-bold">SPACE</span>
+              <span className="text-[#22D3EE] font-bold">SPACE</span>
               <span> TO PAUSE • </span>
-              <span className="text-[#00F2FF] font-bold">→</span>
+              <span className="text-[#22D3EE] font-bold">→</span>
               <span> FOR NEXT SLIDE</span>
             </div>
           )}
@@ -194,7 +194,7 @@ export const Scene0Intro: React.FC = () => {
             <div className="p-4 bg-white/[0.02] border border-white/10">
               <div className="text-[10px] text-white/40 uppercase mb-1">CRUISING SPEED</div>
               <div className="text-2xl font-bold text-white tracking-tight">
-                {speed} <span className="text-xs text-[#00F2FF] font-normal">knots</span>
+                {speed} <span className="text-xs text-[#22D3EE] font-normal">knots</span>
               </div>
               <div className="text-[10px] text-white/40 mt-1">Design Speed: 14.0 kn</div>
             </div>
@@ -213,9 +213,9 @@ export const Scene0Intro: React.FC = () => {
       </div>
 
       {/* Bottom Key Takeaway Callout */}
-      <div className="p-4 bg-[#00F2FF]/5 border border-[#00F2FF]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
+      <div className="p-4 bg-[#22D3EE]/5 border border-[#22D3EE]/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono">
         <div className="flex items-center gap-2 text-white/80">
-          <span className="font-bold text-[#00F2FF] uppercase">CORE TENSION:</span>
+          <span className="font-bold text-[#22D3EE] uppercase">CORE TENSION:</span>
           <span>Bunker fuel represents 40% to 50% of commercial vessel operating costs, fully burned with zero capital recovery.</span>
         </div>
         <div className="text-white/40 text-right shrink-0">

@@ -4,10 +4,10 @@ import path from 'path';
 import {defineConfig, type Plugin} from 'vite';
 
 /**
- * Adds <link rel="preload"> for the two primary font files so the browser
- * fetches them in parallel with the JavaScript instead of discovering them
- * only after the CSS has been parsed. The italic and symbol faces are not
- * preloaded — they download only if a page actually uses them.
+ * Adds <link rel="preload"> for the two primary font files (Inter, Manrope) so
+ * the browser fetches them in parallel with the JavaScript instead of
+ * discovering them only after the CSS has been parsed. IBM Plex Mono's split
+ * files download on demand via unicode-range.
  */
 function preloadPrimaryFonts(): Plugin {
   let base = '/';
@@ -22,7 +22,7 @@ function preloadPrimaryFonts(): Plugin {
       handler(html, ctx) {
         if (!ctx.bundle) return html;
         const tags = Object.values(ctx.bundle)
-          .filter((file) => file.type === 'asset' && /\/(geist-variable|geist-mono-variable)-[\w-]+\.woff2$/.test('/' + file.fileName))
+          .filter((file) => file.type === 'asset' && /\/(inter-variable|manrope-variable)-[\w-]+\.woff2$/.test('/' + file.fileName))
           .map((file) => ({
             tag: 'link',
             attrs: { rel: 'preload', as: 'font', type: 'font/woff2', href: base + file.fileName, crossorigin: '' },
