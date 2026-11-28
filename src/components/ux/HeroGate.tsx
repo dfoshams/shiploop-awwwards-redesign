@@ -7,6 +7,7 @@ import { AnimatedNumber } from './AnimatedNumber';
 import { DEMO_DATA } from '../../data/demoData';
 import { DEFAULT_ANALYSIS, SCENARIO_LABEL, analyseProject } from '../../logic/projectAnalysis';
 import { cr, int } from '../calculator/format';
+import { useProgressRange } from './useProgressRange';
 
 /* Every figure on this screen comes from the model's base case (the same inputs
    the calculator opens with), so the hero never shows a number the site can't back up. */
@@ -73,7 +74,7 @@ export const HeroGate: React.FC<{
   // Gentle parallax as the hero scrolls away
   const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
   const textY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : -56]);
-  const textOpacity = useTransform(scrollYProgress, [0, 0.75], [1, reduce ? 1 : 0]);
+  const textOpacity = useProgressRange(scrollYProgress, [0, 0.75], [1, reduce ? 1 : 0]);
   const shipY = useTransform(scrollYProgress, [0, 1], [0, reduce ? 0 : 48]);
 
   const rise = (delay: number) => ({
@@ -87,12 +88,11 @@ export const HeroGate: React.FC<{
       ref={sectionRef}
       id="shiploop-gate-screen"
       aria-labelledby="hero-title"
-      className="relative min-h-[100svh] w-full md:-ml-12 md:w-[calc(100%+3rem)] overflow-hidden bg-ink-950 text-fg flex flex-col"
+      className="relative min-h-[100svh] w-full overflow-hidden bg-ink-950 text-fg flex flex-col"
     >
       <HeroScene horizon={geo.horizon} vanishX={geo.vanishX} progress={scrollYProgress} />
 
-      {/* md:pl-12 keeps the copy clear of the chapter rail; only the backdrop runs full-bleed */}
-      <div className="relative z-10 flex-1 flex flex-col md:pl-12">
+      <div className="relative z-10 flex-1 flex flex-col">
       <div className="relative flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 pt-24 sm:pt-28 lg:pt-[max(6.5rem,calc(38.5svh_-_15.75rem))] pb-20 lg:pb-24 flex flex-col">
         <motion.div style={{ y: textY, opacity: textOpacity }} className="max-w-[600px] lg:max-w-[470px] xl:max-w-[590px]">
           {/* Brand */}

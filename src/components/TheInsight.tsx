@@ -59,7 +59,7 @@ export const TheInsight: React.FC<TheInsightProps> = ({
         </h2>
 
         <p className={`${isPresentationMode ? 'text-xs sm:text-sm mb-6 max-w-2xl' : 'text-base sm:text-lg mb-16 max-w-3xl'} text-white/60 font-mono mx-auto font-normal leading-relaxed`}>
-          Instead of locking shipowner corporate equity, the retrofit is funded through a dedicated SPV and serviced solely by <strong className="text-white">cryptographically verified bunker fuel savings</strong>.
+          Instead of locking shipowner corporate equity, the retrofit is funded through a dedicated SPV and serviced from <strong className="text-white">independently verified bunker fuel savings</strong>.
         </p>
 
         {/* Animated Molecular Fuel-to-Money Flow Diagram */}

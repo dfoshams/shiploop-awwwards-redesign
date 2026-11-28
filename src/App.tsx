@@ -8,7 +8,6 @@ import { calculateSimulation } from './logic/financialModel';
 import { AnalysisOptions, DEFAULT_ANALYSIS } from './logic/projectAnalysis';
 import { EvidenceProvider, useEvidence } from './context/EvidenceContext';
 import { StoryProvider, useStory } from './context/StoryContext';
-import { VerticalScrubber } from './components/VerticalScrubber';
 import { CHAPTERS } from './data/storyGuide';
 import { ChapterIntro } from './components/ux/ChapterIntro';
 import { Reveal } from './components/ux/Reveal';
@@ -33,7 +32,7 @@ const loadSections = () => (sectionsPromise ??= import('./sections'));
 
 const LAZY_CHAPTERS = [
   'problem', 'insight', 'engine', 'simulator', 'waterfall', 'charter', 'verification',
-  'feet', 'risk', 'india', 'ecosystem', 'scale', 'aha-cta', 'scan-qr',
+  'feet', 'risk', 'india', 'ecosystem', 'scale', 'aha-cta', 'closing',
 ];
 
 /** Runs `fn` in a fresh task after the next frame, so each chapter mounts as
@@ -240,12 +239,16 @@ function MainAppContent() {
       <div className="fixed inset-0 tech-grid-bg opacity-[0.12] pointer-events-none z-0" />
       <ScrollProgress />
 
-      <VerticalScrubber
-        activeSection={activeSection}
-        onNavigate={scrollToSection}
-        isPresentationMode={isPresentationMode}
-        onExitPresentationMode={() => setPresentation(false)}
-      />
+      {isPresentationMode && (
+        <button
+          type="button"
+          onClick={() => setPresentation(false)}
+          className="fixed top-3 right-3 z-[70] inline-flex items-center gap-2 h-9 px-3 rounded-lg border border-line-strong bg-ink-900/90 text-[13px] font-medium text-fg hover:bg-ink-800"
+          title="Exit presentation (Esc)"
+        >
+          Exit presentation <kbd className="kbd">Esc</kbd>
+        </button>
+      )}
 
       {!isPresentationMode && (
         <Navbar
@@ -259,7 +262,7 @@ function MainAppContent() {
         />
       )}
 
-      <main className="relative z-10 transition-all duration-300 md:ml-12">
+      <main className="relative z-10">
         {/* 00 · Welcome + animated film */}
         <div id="intro">
           <CinematicIntro
@@ -310,7 +313,7 @@ function MainAppContent() {
             )}
             {isMounted('feet') && <Chapter id="feet"><sections.FeetBenchmark /></Chapter>}
             {isMounted('risk') && <Chapter id="risk"><sections.RiskLab params={params} /></Chapter>}
-            {isMounted('india') && <Chapter id="india"><sections.GlobalAndIndia /></Chapter>}
+            {isMounted('india') && <Chapter id="india"><sections.GlobalAndIndia params={params} result={result} /></Chapter>}
             {isMounted('ecosystem') && <Chapter id="ecosystem"><sections.EcosystemAndBusiness /></Chapter>}
             {isMounted('scale') && (
               <Chapter id="scale">
@@ -327,10 +330,12 @@ function MainAppContent() {
                 />
               </Chapter>
             )}
-            {isMounted('scan-qr') && (
-              <div id="scan-qr">
-                <sections.FinalQRPage />
-              </div>
+            {isMounted('closing') && (
+              <sections.ClosingSequence
+                onRestart={() => scrollToSection('intro')}
+                onGoToSimulator={() => scrollToSection('simulator')}
+                onOpenSources={() => openSource()}
+              />
             )}
           </>
         )}
@@ -341,10 +346,10 @@ function MainAppContent() {
       {reportOpen && sections && (
         <sections.RetrofitReport params={params} options={analysisOptions} presetId={presetId} onClose={closeReport} />
       )}
-      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'scan-qr' || activeSection === 'how-it-works' || (narrow && activeSection === 'simulator')} />
+      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'closing' || activeSection === 'how-it-works' || (narrow && activeSection === 'simulator')} />
 
-      {allMounted && activeSection !== 'scan-qr' && (
-        <footer className="relative z-10 border-t border-line bg-ink-950 py-10 px-4 sm:px-8 text-[13px] font-sans text-fg-muted md:ml-12">
+      {allMounted && (
+        <footer className="relative z-10 border-t border-line bg-ink-950 py-10 px-4 sm:px-8 text-[13px] font-sans text-fg-muted">
           <div className="max-w-7xl mx-auto grid gap-8 md:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)_minmax(0,1fr)]">
             <div className="space-y-2.5">
               <div className="flex items-center gap-2">

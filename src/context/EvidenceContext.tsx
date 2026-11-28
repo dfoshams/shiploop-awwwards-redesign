@@ -17,9 +17,7 @@ export const EvidenceProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [activeEvidenceId, setActiveEvidenceId] = useState<string | null>(null);
 
   const openSource = useCallback((evidenceId?: string) => {
-    if (evidenceId) {
-      setActiveEvidenceId(evidenceId);
-    }
+    setActiveEvidenceId(evidenceId ?? null); // no id → open the full list
     setIsDrawerOpen(true);
   }, []);
 

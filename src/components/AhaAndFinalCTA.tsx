@@ -1,5 +1,7 @@
 import React from 'react';
-import { Anchor, Sliders, RefreshCw, Layers, ShieldCheck, ArrowUpRight } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Anchor, BookOpen, Layers, RefreshCw, Sliders } from 'lucide-react';
+import { EASE } from './ui/kit';
 
 interface AhaAndFinalCTAProps {
   onGoToSimulator: () => void;
@@ -11,98 +13,36 @@ interface AhaAndFinalCTAProps {
   isPaused?: boolean;
 }
 
-export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({
-  onGoToSimulator,
-  onGoToEngine,
-  onRestart,
-  onOpenSources,
-  isPresentationMode = false,
-}) => {
+/** Chapter 13 — the takeaway, in one sentence. */
+export const AhaAndFinalCTA: React.FC<AhaAndFinalCTAProps> = ({ onGoToSimulator, onGoToEngine, onRestart, onOpenSources }) => {
+  const reduce = useReducedMotion();
+  const rise = (d: number) => ({ initial: reduce ? false : { opacity: 0, y: 14 }, whileInView: { opacity: 1, y: 0 }, viewport: { once: true }, transition: { duration: 0.6, ease: EASE, delay: d } } as const);
   return (
-    <section 
-      id="aha-cta" 
-      className={`${
-        isPresentationMode 
-          ? 'w-full h-full flex flex-col justify-center py-6 px-4 sm:px-8 max-w-5xl mx-auto overflow-y-auto select-text text-center' 
-          : 'py-32 bg-[#060E1B] border-t border-white/10 relative overflow-hidden text-center'
-      }`}
-    >
-      
-      {/* Background Radial Accent */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[500px] bg-[#22D3EE]/5 rounded-full blur-[160px] pointer-events-none" />
+    <section id="aha-cta" aria-labelledby="aha-title" className="story-section text-center">
+      <div className="story-inner max-w-4xl">
+        <motion.div {...rise(0)} className="ui-eyebrow justify-center"><Anchor className="w-3.5 h-3.5" aria-hidden /> The core thesis</motion.div>
+        <motion.h2 {...rise(0.05)} id="aha-title" className="ui-title mt-3 !text-[clamp(2.1rem,1.2rem+3vw,3.6rem)]">
+          The vessel does not need to delay until balance sheets permit.
+        </motion.h2>
+        <motion.p {...rise(0.15)} className="mt-5 font-display text-[clamp(1.3rem,1rem+1.4vw,2rem)] font-bold tracking-[-0.02em] text-accent text-balance">
+          The verified savings finance the conversion.
+        </motion.p>
 
-      <div className={`${isPresentationMode ? 'w-full space-y-8 relative z-10' : 'max-w-4xl mx-auto px-4 sm:px-6 relative z-10 space-y-16'}`}>
-        
-        {/* THE "AHA" REVELATION */}
-        <div className="space-y-6">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono tracking-widest uppercase">
-            <Anchor className="w-3.5 h-3.5 text-[#22D3EE]" />
-            <span>11 · THE CORE THESIS</span>
+        <motion.div {...rise(0.25)} className="mt-10 ui-card text-center !p-6 sm:!p-8">
+          <p className="font-display text-[20px] sm:text-[24px] font-bold leading-tight text-fg">
+            Finance the transition.<br /><span className="text-accent">From the energy it saves.</span>
+          </p>
+          <p className="mt-2 text-[13px] text-fg-muted">SHIPLOOP · maritime energy · finance · verified savings</p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5">
+            <button id="btn-cta-simulator" type="button" onClick={onGoToSimulator} className="hero-cta-primary"><Sliders className="w-4 h-4" aria-hidden /> Run another simulation</button>
+            <button id="btn-cta-engine" type="button" onClick={onGoToEngine} className="hero-cta-secondary"><Layers className="w-4 h-4" aria-hidden /> View the model</button>
+            <button type="button" onClick={onOpenSources} className="hero-cta-secondary"><BookOpen className="w-4 h-4" aria-hidden /> Sources</button>
+            <button id="btn-cta-restart" type="button" onClick={onRestart} className="hero-cta-secondary"><RefreshCw className="w-4 h-4" aria-hidden /> Restart</button>
           </div>
-
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white font-mono tracking-tight leading-tight uppercase">
-            The vessel does not need to delay until balance sheets permit.
-          </h2>
-
-          <div className="py-2">
-            <h3 className="text-2xl sm:text-4xl lg:text-5xl font-black font-mono tracking-tight text-[#22D3EE] uppercase underline decoration-[#22D3EE]/40">
-              THE VERIFIED SAVINGS FINANCE THE CONVERSION.
-            </h3>
-          </div>
-        </div>
-
-        {/* SHIPLOOP SIGNATURE CARD */}
-        <div className="p-8 sm:p-10 bg-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-xl space-y-6 tech-corner-accent">
-          
-          <div className="space-y-2">
-            <div className="text-3xl sm:text-4xl font-bold font-sans text-white tracking-tight uppercase leading-[1.1]">
-              FINANCE THE TRANSITION.<br />
-              <span className="text-[#22D3EE]">FROM THE ENERGY IT SAVES.</span>
-            </div>
-            <p className="text-xs sm:text-sm font-mono text-white/50 tracking-widest uppercase">
-              SHIPLOOP · MARITIME ENERGY • FINANCE • VERIFIED SAVINGS
-            </p>
-          </div>
-
-          {/* Action Button Row */}
-          <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
-            <button
-              id="btn-cta-simulator"
-              onClick={onGoToSimulator}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#22D3EE] hover:bg-[#22D3EE]/80 text-[#060E1B] font-mono font-black text-xs tracking-wider transition-all uppercase"
-            >
-              <Sliders className="w-4 h-4" />
-              <span>RUN ANOTHER SIMULATION</span>
-            </button>
-
-            <button
-              id="btn-cta-engine"
-              onClick={onGoToEngine}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#060E1B] hover:bg-white/10 text-[#22D3EE] border border-[#22D3EE]/40 font-mono font-bold text-xs tracking-wider transition-all uppercase"
-            >
-              <Layers className="w-4 h-4" />
-              <span>VIEW THE MODEL</span>
-            </button>
-
-            <button
-              id="btn-cta-restart"
-              onClick={onRestart}
-              className="flex items-center gap-2 px-6 py-3.5 bg-[#060E1B] hover:bg-white/10 text-white/80 border border-white/20 font-mono text-xs tracking-wider transition-all uppercase"
-            >
-              <RefreshCw className="w-4 h-4" />
-              <span>RESTART TERMINAL</span>
-            </button>
-          </div>
-
-          {/* Academic Prototype Disclaimer */}
-          <div className="pt-6 border-t border-white/10 max-w-2xl mx-auto">
-            <p className="text-[11px] font-mono text-white/40 leading-relaxed uppercase">
-              <strong>DEMONSTRATION PROTOTYPE:</strong> Developed for university innovation showcase. Financial underwriting models, equipment performance metrics, and policy linkages use simulated figures for architectural demonstration. Real-world commercial deployment requires independent Class audits and bilateral lending agreements.
-            </p>
-          </div>
-
-        </div>
-
+          <p className="mt-6 text-[12.5px] leading-relaxed text-fg-muted max-w-2xl mx-auto">
+            <strong className="text-fg font-semibold">Demonstration prototype.</strong> Developed for a university innovation showcase. Financial models, equipment performance figures and policy links use simulated or illustrative values for demonstration. Real-world deployment would require independent verification, engineering approval and bilateral lending agreements.
+          </p>
+        </motion.div>
       </div>
     </section>
   );

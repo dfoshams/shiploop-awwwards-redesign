@@ -79,10 +79,10 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
       title: 'High-Frequency Telemetry Audit',
       desc: 'Continuous mass-flow meters, shaft torque sensors, and AIS noon reports verified against baseline models.',
       actor: 'INDEPENDENT VERIFIER / CLASS',
-      capitalFlow: 'Cryptographic Certificate Generated',
+      capitalFlow: 'Verification statement issued',
       icon: ShieldCheck,
       color: 'border-emerald-500 text-emerald-400 bg-emerald-950/40',
-      badge: 'DNV / Bureau Veritas Oracle',
+      badge: 'Independent verifier (e.g. DNV, BV)',
       evidenceId: 'VERIFICATION-002',
     },
     {
@@ -90,7 +90,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
       name: '05 REPAY',
       title: 'Programmed Debt Amortization',
       desc: 'Verified fuel savings monetized from operating cashflow to satisfy scheduled debt service annuity.',
-      actor: 'SHIPLOOP SETTLEMENT SMART CONTRACT',
+      actor: 'ESCROW TRUSTEE / LENDER (SHIPLOOP CALCULATES)',
       capitalFlow: `₹${baseSim.annualRepaymentINR.toFixed(2)} Cr / yr → Bank Account`,
       icon: Banknote,
       color: 'border-amber-500 text-amber-400 bg-amber-950/40',
@@ -102,7 +102,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
       id: 6,
       name: '06 RETAIN',
       title: 'Owner Economic Surplus',
-      desc: 'Verified fuel savings service senior debt with remaining value retained by the asset and charterer.',
+      desc: 'Verified fuel savings service senior debt; the remaining value stays with the shipowner (and the charterer, where a savings share is agreed).',
       actor: 'SHIPOWNER / CHARTERER',
       capitalFlow: `₹${baseSim.grossAnnualSavingsINR.toFixed(2)} Cr / yr Gross Savings Monitored`,
       icon: TrendingUp,
@@ -253,7 +253,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
                           </span>
                         )}
                       </div>
-                      <h3 className="text-base font-mono font-bold text-white leading-tight uppercase">
+                      <h3 className="text-[16px] font-display font-bold text-white leading-tight">
                         {step.title}
                       </h3>
                     </div>
@@ -302,7 +302,7 @@ export const LoopEngine: React.FC<LoopEngineProps> = ({
               <div className="text-xs font-mono text-[#22D3EE] font-bold uppercase">
                 {loopSteps[currentStep].name}: {loopSteps[currentStep].title}
               </div>
-              <div className="text-xs font-mono text-white/70 uppercase">
+              <div className="text-[13px] text-white/70">
                 {loopSteps[currentStep].desc}
               </div>
             </div>

@@ -36,7 +36,9 @@ function preloadPrimaryFonts(): Plugin {
 
 export default defineConfig(() => {
   return {
-  base: '/shiploop-v2/',
+  // Relative asset paths: the site works from any GitHub Pages repository path
+  // (https://<user>.github.io/<repo>/) and from a local file server.
+  base: './',
   plugins: [react(), tailwindcss(), preloadPrimaryFonts()],
     resolve: {
       alias: {

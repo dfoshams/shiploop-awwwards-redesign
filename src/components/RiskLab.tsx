@@ -1,23 +1,12 @@
 import React, { useState } from 'react';
-import { 
-  AlertTriangle, 
-  ShieldAlert, 
-  RotateCcw, 
-  TrendingDown, 
-  Activity, 
-  Zap, 
-  DollarSign, 
-  Calendar, 
-  CheckCircle2, 
-  ShieldCheck, 
-  ArrowRight,
-  HelpCircle,
-  Sparkles
-} from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { Anchor, Calendar, DollarSign, RotateCcw, ShieldAlert, ShieldCheck, TrendingDown, Zap } from 'lucide-react';
 import { SimulationParams, RiskStressParams } from '../types';
 import { runStressTest } from '../logic/riskModel';
 import { SourceButton } from './SourceButton';
 import { AnimatedNumber } from './ux/AnimatedNumber';
+import { coverageBand } from './calculator/FinancingComparison';
+import { Caveat, Metric, RangeField, SectionShell, StatusBadge, EASE } from './ui/kit';
 
 interface RiskLabProps {
   params: SimulationParams;
@@ -26,383 +15,116 @@ interface RiskLabProps {
   isPaused?: boolean;
 }
 
-export const RiskLab: React.FC<RiskLabProps> = ({ 
-  params,
-  isPresentationMode = false,
-  replayTrigger = 0,
-}) => {
-  const [stressParams, setStressParams] = useState<RiskStressParams>({
-    technologyPerformanceFactor: 100, // 100% expected
-    fuelPriceShockPercent: 0, // 0% shock
-    vesselUtilizationPercent: 100, // 100% sailing days
-    charterRevenueShockPercent: 0,
-  });
+const NEUTRAL: RiskStressParams = { technologyPerformanceFactor: 100, fuelPriceShockPercent: 0, vesselUtilizationPercent: 100, charterRevenueShockPercent: 0 };
 
-  // Reset stress parameters on replay
-  React.useEffect(() => {
-    setStressParams({
-      technologyPerformanceFactor: 100,
-      fuelPriceShockPercent: 0,
-      vesselUtilizationPercent: 100,
-      charterRevenueShockPercent: 0,
-    });
-  }, [replayTrigger]);
+const PRESETS = [
+  { id: 'btn-stress-bunker-crash', label: 'Bunker price crash (−30%)', Icon: TrendingDown, p: { technologyPerformanceFactor: 100, fuelPriceShockPercent: -30, vesselUtilizationPercent: 100, charterRevenueShockPercent: 0 } },
+  { id: 'btn-stress-tech-underperform', label: 'Hull fouling / under-performance (60%)', Icon: Zap, p: { technologyPerformanceFactor: 60, fuelPriceShockPercent: -10, vesselUtilizationPercent: 95, charterRevenueShockPercent: 0 } },
+  { id: 'btn-stress-drydock-idle', label: 'Extended drydock / off-hire (65% days)', Icon: Anchor, p: { technologyPerformanceFactor: 90, fuelPriceShockPercent: 0, vesselUtilizationPercent: 65, charterRevenueShockPercent: -20 } },
+];
 
-  const stressResult = runStressTest(params, stressParams);
+const SAFEGUARDS = [
+  { key: 'DEBT_RESERVE', n: '01', title: 'Debt service reserve (DSRA)', body: 'A pre-funded reserve — e.g. six months of repayments — covers temporary shortfalls in voyage schedules.', Icon: ShieldCheck },
+  { key: 'TERM_ROLLOVER', n: '02', title: 'Tenor rollover', body: 'If port delays or canal disruption cut sailing days, the repayment period can extend by the equivalent months.', Icon: Calendar },
+  { key: 'RISK_SHARING', n: '03', title: 'Equipment performance warranty', body: 'The equipment maker’s performance guarantee can compensate a shortfall caused by the technology itself.', Icon: Zap },
+  { key: 'OWNER_TOPUP', n: '04', title: 'Standby liquidity', body: 'The owner’s corporate credit fills a remaining gap — only after the reserve and warranty are used.', Icon: DollarSign },
+];
 
-  const handleResetStress = () => {
-    setStressParams({
-      technologyPerformanceFactor: 100,
-      fuelPriceShockPercent: 0,
-      vesselUtilizationPercent: 100,
-      charterRevenueShockPercent: 0,
-    });
-  };
-
-  // Preset Stress Scenarios
-  const applyPresetStress = (scenario: 'BUNKER_CRASH' | 'TECH_UNDERPERFORM' | 'DRYDOCK_IDLE') => {
-    if (scenario === 'BUNKER_CRASH') {
-      setStressParams({
-        technologyPerformanceFactor: 100,
-        fuelPriceShockPercent: -30, // -30% bunker price collapse
-        vesselUtilizationPercent: 100,
-        charterRevenueShockPercent: 0,
-      });
-    } else if (scenario === 'TECH_UNDERPERFORM') {
-      setStressParams({
-        technologyPerformanceFactor: 60, // 40% underperformance
-        fuelPriceShockPercent: -10,
-        vesselUtilizationPercent: 95,
-        charterRevenueShockPercent: 0,
-      });
-    } else if (scenario === 'DRYDOCK_IDLE') {
-      setStressParams({
-        technologyPerformanceFactor: 90,
-        fuelPriceShockPercent: 0,
-        vesselUtilizationPercent: 65, // Extended drydock / idle days
-        charterRevenueShockPercent: -20,
-      });
-    }
-  };
+/**
+ * Chapter 09 — what if things go wrong? runStressTest() recalculates savings and
+ * coverage under the chosen shocks; the safeguard shown is the model's own
+ * selection. Safeguards are proposals that would need to be written into contracts.
+ */
+export const RiskLab: React.FC<RiskLabProps> = ({ params, replayTrigger = 0 }) => {
+  const reduce = useReducedMotion();
+  const [sp, setSp] = useState<RiskStressParams>(NEUTRAL);
+  React.useEffect(() => { setSp(NEUTRAL); }, [replayTrigger]);
+  const r = runStressTest(params, sp);
+  const band = coverageBand(r.stressedDSCR);
+  const surplus = r.stressedAnnualSavingsINR - r.scheduledAnnualDebtServiceINR;
+  const price = params.fuelPricePerTonneINR;
+  const days = params.operatingDays;
+  const activePreset = PRESETS.find(pr => JSON.stringify(pr.p) === JSON.stringify(sp))?.id;
 
   return (
-    <section 
-      id="risk" 
-      className={`${
-        isPresentationMode 
-          ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
-      }`}
+    <SectionShell
+      id="risk"
+      eyebrow={<><ShieldAlert className="w-3.5 h-3.5" aria-hidden /> Stress test</>}
+      title="What if conditions deteriorate?"
+      lede="Test the loan’s resilience to downside shocks — a fuel-price collapse, a fouled hull, a ship stuck in port — and see which safeguard would carry the shortfall."
+      aside={
+        <button id="btn-reset-stress" type="button" onClick={() => setSp(NEUTRAL)} className="calc-btn-secondary">
+          <RotateCcw className="w-4 h-4" aria-hidden /> Reset stress
+        </button>
+      }
     >
-      
-      <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
-        
-        {/* Section Header */}
-        <div className={`flex flex-col md:flex-row md:items-end justify-between ${isPresentationMode ? 'mb-4' : 'mb-12'} gap-4`}>
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#FFB347] text-xs font-mono mb-2 tracking-widest uppercase">
-              <ShieldAlert className="w-3.5 h-3.5 text-[#FFB347]" />
-              <span>07 · STRESS-TESTING TERMINAL</span>
-            </div>
-            <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-              What if conditions deteriorate?
-            </h2>
-            <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
-              Evaluate credit resiliency and hydrodynamic downside risks under extreme market dislocations, fuel collapses, and off-hire shocks.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-3 shrink-0">
-            <button
-              id="btn-reset-stress"
-              onClick={handleResetStress}
-              className="flex items-center gap-2 px-3 sm:px-4 py-1.5 sm:py-2 bg-white/5 hover:bg-white/10 border border-white/20 text-xs font-mono text-white/80 hover:text-[#FFB347] transition-all uppercase tracking-wider shrink-0"
-            >
-              <RotateCcw className="w-3.5 h-3.5 text-[#FFB347]" />
-              <span>RESET STRESS</span>
-            </button>
-          </div>
-        </div>
-
-        {/* Quick Stress Presets */}
-        <div className={`${isPresentationMode ? 'mb-4' : 'mb-8'} p-2 bg-white/[0.02] border border-white/10 flex flex-wrap items-center gap-2`}>
-          <span className="text-[11px] font-mono text-white/40 px-3 py-1 font-bold uppercase tracking-widest">
-            STRESS SCENARIOS:
-          </span>
-          <button
-            id="btn-stress-bunker-crash"
-            onClick={() => applyPresetStress('BUNKER_CRASH')}
-            className="px-3 py-1.5 bg-black/60 hover:bg-white/10 text-xs font-mono text-[#FFB347] border border-[#FFB347]/40 uppercase tracking-wider transition-all"
-          >
-            📉 Bunker Price Crash (-30%)
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="ui-label mr-1">Stress scenarios</span>
+        {PRESETS.map(pr => (
+          <button key={pr.id} id={pr.id} type="button" aria-pressed={activePreset === pr.id} onClick={() => setSp(pr.p)} className={`calc-jump inline-flex items-center gap-1.5 ${activePreset === pr.id ? '!border-accent !text-fg bg-[rgb(34_211_238/0.08)]' : ''}`}>
+            <pr.Icon className="w-3.5 h-3.5" aria-hidden /> {pr.label}
           </button>
-          <button
-            id="btn-stress-tech-underperform"
-            onClick={() => applyPresetStress('TECH_UNDERPERFORM')}
-            className="px-3 py-1.5 bg-black/60 hover:bg-white/10 text-xs font-mono text-rose-300 border border-rose-500/40 uppercase tracking-wider transition-all"
-          >
-            ⚠️ Hydrodynamic Fouling (60% Eff)
-          </button>
-          <button
-            id="btn-stress-drydock-idle"
-            onClick={() => applyPresetStress('DRYDOCK_IDLE')}
-            className="px-3 py-1.5 bg-black/60 hover:bg-white/10 text-xs font-mono text-[#22D3EE] border border-[#22D3EE]/40 uppercase tracking-wider transition-all"
-          >
-            🚢 Extended Drydock / Off-hire (65% Days)
-          </button>
-        </div>
-
-        {/* 2-Column: Sliders on Left, Stressed Metrics & Shortfall Protocol on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT: 4 Stress Sliders (5 Cols) */}
-          <div className="lg:col-span-5 p-6 sm:p-7 bg-white/[0.02] border border-white/10 shadow-2xl space-y-6 tech-corner-accent">
-            
-            <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
-              <span className="font-bold text-[#FFB347] uppercase tracking-wider">STRESS VARIABLES</span>
-              <span className="text-white/40">RISK SIMULATOR</span>
-            </div>
-
-            {/* Stress Slider 1: Tech Performance */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-mono">
-                <span className="text-white/70 flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-[#22D3EE]" />
-                  Technology Performance Factor
-                  <SourceButton evidenceId="TECH-001" />
-                </span>
-                <span className={`font-bold ${stressParams.technologyPerformanceFactor < 80 ? 'text-rose-400' : 'text-[#22D3EE]'}`}>
-                  {stressParams.technologyPerformanceFactor}% of Target
-                </span>
-              </div>
-              <input
-                id="slider-tech-factor"
-                aria-label="Technology performance factor, percent of target"
-                type="range"
-                min="50"
-                max="120"
-                step="5"
-                value={stressParams.technologyPerformanceFactor}
-                onChange={(e) => setStressParams({ ...stressParams, technologyPerformanceFactor: Number(e.target.value) })}
-                className="w-full h-1.5 bg-white/10 appearance-none cursor-pointer accent-[#22D3EE]"
-              />
-              <div className="flex justify-between text-[10px] font-mono text-white/40">
-                <span>50% (Degraded)</span>
-                <span>100% (Baseline)</span>
-                <span>120% (Optimal)</span>
-              </div>
-            </div>
-
-            {/* Stress Slider 2: Bunker Fuel Price Shock */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-mono">
-                <span className="text-white/70 flex items-center gap-1.5">
-                  <DollarSign className="w-3.5 h-3.5 text-[#FFB347]" />
-                  Fuel Price Volatility Shock
-                  <SourceButton evidenceId="RISK-001" />
-                </span>
-                <span className={`font-bold ${stressParams.fuelPriceShockPercent < 0 ? 'text-rose-400' : 'text-emerald-400'}`}>
-                  {stressParams.fuelPriceShockPercent > 0 ? `+${stressParams.fuelPriceShockPercent}%` : `${stressParams.fuelPriceShockPercent}%`}
-                </span>
-              </div>
-              <input
-                id="slider-fuel-shock"
-                aria-label="Fuel price volatility shock, percent"
-                type="range"
-                min="-35"
-                max="40"
-                step="5"
-                value={stressParams.fuelPriceShockPercent}
-                onChange={(e) => setStressParams({ ...stressParams, fuelPriceShockPercent: Number(e.target.value) })}
-                className="w-full h-1.5 bg-white/10 appearance-none cursor-pointer accent-[#FFB347]"
-              />
-              <div className="flex justify-between text-[10px] font-mono text-white/40">
-                <span>-35% (Plunging bunker)</span>
-                <span>0% (₹50k/t)</span>
-                <span>+40% (Oil spike)</span>
-              </div>
-            </div>
-
-            {/* Stress Slider 3: Vessel Utilization (Sailing Days) */}
-            <div className="space-y-2">
-              <div className="flex justify-between text-xs font-mono">
-                <span className="text-white/70 flex items-center gap-1.5">
-                  <Calendar className="w-3.5 h-3.5 text-teal-400" />
-                  Vessel Sailing Utilization
-                </span>
-                <span className={`font-bold ${stressParams.vesselUtilizationPercent < 80 ? 'text-[#FFB347]' : 'text-teal-400'}`}>
-                  {stressParams.vesselUtilizationPercent}% of Normal Schedule
-                </span>
-              </div>
-              <input
-                id="slider-vessel-utilization"
-                aria-label="Vessel sailing utilization, percent of normal schedule"
-                type="range"
-                min="50"
-                max="115"
-                step="5"
-                value={stressParams.vesselUtilizationPercent}
-                onChange={(e) => setStressParams({ ...stressParams, vesselUtilizationPercent: Number(e.target.value) })}
-                className="w-full h-1.5 bg-white/10 appearance-none cursor-pointer accent-teal-400"
-              />
-              <div className="flex justify-between text-[10px] font-mono text-white/40">
-                <span>50% (Port congestion)</span>
-                <span>100% (300 days)</span>
-                <span>115% (345 days)</span>
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT: Stressed Health Metrics & Automated Mitigation Protocol (7 Cols) */}
-          <div className="lg:col-span-7 space-y-6">
-            
-            {/* Stressed Health KPI Grid */}
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
-              
-              {/* Metric 1: Stressed DSCR */}
-              <div className={`p-4 bg-white/[0.02] border ${
-                stressResult.stressedDSCR >= 1.35 
-                  ? 'border-emerald-500/40' 
-                  : stressResult.stressedDSCR >= 1.05 
-                  ? 'border-[#FFB347]/40' 
-                  : 'border-rose-500/60 ring-1 ring-rose-500/40'
-              }`}>
-                <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-white/40 uppercase tracking-wider">BANK DSCR COVERAGE</span>
-                  <SourceButton evidenceId="FIN-003" />
-                </div>
-                <div className={`text-2xl sm:text-3xl font-mono font-black mt-1 ${
-                  stressResult.stressedDSCR >= 1.35 ? 'text-emerald-400' : stressResult.stressedDSCR >= 1.05 ? 'text-[#FFB347]' : 'text-rose-400'
-                }`}>
-                  <AnimatedNumber value={stressResult.stressedDSCR} format={(n) => String(n)} />x
-                </div>
-                <div className="text-[10px] font-mono text-white/40 mt-1">
-                  Threshold: 1.15x min
-                </div>
-              </div>
-
-              {/* Metric 2: Stressed Annual Savings */}
-              <div className="p-4 bg-white/[0.02] border border-white/10">
-                <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">STRESSED SAVINGS</div>
-                <div className="text-2xl sm:text-3xl font-mono font-black text-white mt-1">
-                  ₹<AnimatedNumber value={stressResult.stressedAnnualSavingsINR} />{' '}
-                  <span className="text-xs font-normal text-white/50">Cr</span>
-                </div>
-                <div className="text-[10px] font-mono text-white/40 mt-1">
-                  vs ₹{stressResult.scheduledAnnualDebtServiceINR.toFixed(2)} Cr debt
-                </div>
-              </div>
-
-              {/* Metric 3: Shortfall / Surplus */}
-              <div className={`p-4 bg-white/[0.02] border ${
-                stressResult.isShortfall ? 'border-rose-500/60 bg-rose-950/20' : 'border-emerald-500/30'
-              }`}>
-                <div className="text-[10px] font-mono text-white/40 uppercase tracking-wider">
-                  {stressResult.isShortfall ? 'SAVINGS SHORTFALL' : 'NET OWNER SURPLUS'}
-                </div>
-                <div className={`text-2xl sm:text-3xl font-mono font-black mt-1 ${
-                  stressResult.isShortfall ? 'text-rose-400' : 'text-emerald-300'
-                }`}>
-                  {stressResult.isShortfall ? `-₹${stressResult.shortfallAmountINR.toFixed(2)} Cr` : `+₹${(stressResult.stressedAnnualSavingsINR - stressResult.scheduledAnnualDebtServiceINR).toFixed(2)} Cr`}
-                </div>
-                <div className="text-[10px] font-mono text-white/40 mt-1">
-                  {stressResult.isShortfall ? 'Protocol triggered' : 'Positive margin'}
-                </div>
-              </div>
-
-            </div>
-
-            {/* AUTOMATED CONTRACTUAL MITIGATION PROTOCOL */}
-            <div className="p-6 bg-white/[0.02] border border-white/10 shadow-2xl space-y-4 tech-corner-accent">
-              
-              <div className="flex items-center justify-between pb-3 border-b border-white/10 text-xs font-mono">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-white uppercase tracking-wider">SHORTFALL MITIGATION PROTOCOL</span>
-                  <SourceButton evidenceId="FIN-003" />
-                </div>
-                <span className={`px-2.5 py-0.5 font-bold text-[10px] ${
-                  stressResult.systemHealthStatus === 'OPTIMAL'
-                    ? 'bg-emerald-950 text-emerald-300 border border-emerald-800'
-                    : stressResult.systemHealthStatus === 'MODERATE'
-                    ? 'bg-amber-950 text-amber-300 border border-amber-800'
-                    : 'bg-rose-950 text-rose-300 border border-rose-800 animate-pulse'
-                }`}>
-                  STATUS: {stressResult.systemHealthStatus}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-xs font-mono">
-                
-                {/* Mechanism 1: 6-Month Debt Service Reserve */}
-                <div className={`p-4 border ${
-                  stressResult.activeMitigation === 'DEBT_RESERVE'
-                    ? 'border-[#22D3EE] bg-[#22D3EE]/10 ring-1 ring-[#22D3EE]'
-                    : 'border-white/10 bg-[#060E1B] opacity-70'
-                }`}>
-                  <div className="flex items-center gap-2 font-bold text-[#22D3EE] mb-1">
-                    <ShieldCheck className="w-4 h-4 text-[#22D3EE]" />
-                    <span>01 · DEBT RESERVE (DSRA)</span>
-                  </div>
-                  <p className="text-[11px] text-white/60 font-mono leading-relaxed">
-                    A pre-funded 6-month debt service escrow automatically covers temporary variance in voyage schedules.
-                  </p>
-                </div>
-
-                {/* Mechanism 2: Tenor Extension & Rollover */}
-                <div className={`p-4 border ${
-                  stressResult.activeMitigation === 'TERM_ROLLOVER'
-                    ? 'border-[#FFB347] bg-[#FFB347]/10 ring-1 ring-[#FFB347]'
-                    : 'border-white/10 bg-[#060E1B] opacity-70'
-                }`}>
-                  <div className="flex items-center gap-2 font-bold text-[#FFB347] mb-1">
-                    <Calendar className="w-4 h-4 text-[#FFB347]" />
-                    <span>02 · TENOR ROLLOVER</span>
-                  </div>
-                  <p className="text-[11px] text-white/60 font-mono leading-relaxed">
-                    If port delays or canal blockages lower sailing days, repayment timeline extends automatically by equivalent months.
-                  </p>
-                </div>
-
-                {/* Mechanism 3: Tech Supplier Warranty */}
-                <div className={`p-4 border ${
-                  stressResult.activeMitigation === 'RISK_SHARING'
-                    ? 'border-teal-400 bg-teal-950/40 ring-1 ring-teal-400'
-                    : 'border-white/10 bg-[#060E1B] opacity-70'
-                }`}>
-                  <div className="flex items-center gap-2 font-bold text-teal-300 mb-1">
-                    <Zap className="w-4 h-4 text-teal-400" />
-                    <span>03 · OEM PERFORMANCE WARRANTY</span>
-                  </div>
-                  <p className="text-[11px] text-white/60 font-mono leading-relaxed">
-                    Certified equipment manufacturers provide performance shortfall indemnity backstopping the senior debt.
-                  </p>
-                </div>
-
-                {/* Mechanism 4: Standby Liquidity Top-up */}
-                <div className={`p-4 border ${
-                  stressResult.activeMitigation === 'OWNER_TOPUP'
-                    ? 'border-rose-400 bg-rose-950/40 ring-1 ring-rose-400'
-                    : 'border-white/10 bg-[#060E1B] opacity-70'
-                }`}>
-                  <div className="flex items-center gap-2 font-bold text-rose-300 mb-1">
-                    <DollarSign className="w-4 h-4 text-rose-400" />
-                    <span>04 · STANDBY LIQUIDITY</span>
-                  </div>
-                  <p className="text-[11px] text-white/60 font-mono leading-relaxed">
-                    Owner subordinated corporate credit fills catastrophic gaps only after reserve and warranty exhaustion.
-                  </p>
-                </div>
-
-              </div>
-
-            </div>
-
-          </div>
-
-        </div>
-
+        ))}
       </div>
-    </section>
+
+      <div className="mt-5 grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] items-start">
+        <div className="calc-panel space-y-5">
+          <div className="flex items-center justify-between"><h3 className="ui-card-title">Stress variables</h3><span className="text-[12px] text-fg-muted">Relative to your calculator inputs</span></div>
+          <RangeField id="slider-tech-factor" icon={<Zap className="w-3.5 h-3.5 text-accent" aria-hidden />} label={<>Technology performance <SourceButton evidenceId="TECH-001" /></>}
+            ariaLabel="Technology performance factor, percent of target" value={sp.technologyPerformanceFactor} min={50} max={120} step={5}
+            onChange={v => setSp({ ...sp, technologyPerformanceFactor: v })} display={`${sp.technologyPerformanceFactor}% of target`} tone={sp.technologyPerformanceFactor < 80 ? 'negative' : 'default'}
+            ticks={['50% degraded', '100% expected', '120%']} />
+          <RangeField id="slider-fuel-shock" icon={<DollarSign className="w-3.5 h-3.5 text-warning" aria-hidden />} label={<>Fuel price shock <SourceButton evidenceId="RISK-001" /></>}
+            ariaLabel="Fuel price volatility shock, percent" value={sp.fuelPriceShockPercent} min={-35} max={40} step={5}
+            onChange={v => setSp({ ...sp, fuelPriceShockPercent: v })} display={`${sp.fuelPriceShockPercent > 0 ? '+' : ''}${sp.fuelPriceShockPercent}% · ₹${Math.round(price * (1 + sp.fuelPriceShockPercent / 100)).toLocaleString('en-IN')}/t`}
+            tone={sp.fuelPriceShockPercent < 0 ? 'negative' : 'default'} ticks={['−35% bunker slump', `0% (₹${Math.round(price / 1000)}k/t)`, '+40% oil spike']} />
+          <RangeField id="slider-vessel-utilization" icon={<Calendar className="w-3.5 h-3.5 text-accent" aria-hidden />} label="Sailing utilisation"
+            ariaLabel="Vessel sailing utilization, percent of normal schedule" value={sp.vesselUtilizationPercent} min={50} max={115} step={5}
+            onChange={v => setSp({ ...sp, vesselUtilizationPercent: v })} display={`${sp.vesselUtilizationPercent}% · ${Math.round(days * sp.vesselUtilizationPercent / 100)} days`}
+            tone={sp.vesselUtilizationPercent < 80 ? 'warning' : 'default'} ticks={['50% port congestion', `100% (${days} days)`, `115% (${Math.round(days * 1.15)} days)`]} />
+        </div>
+
+        <div className="space-y-4">
+          <div className="grid gap-px rounded-xl overflow-hidden border border-line bg-line sm:grid-cols-3">
+            <div className="calc-kpi">
+              <Metric label={<span className="inline-flex items-center gap-1.5">Debt-service coverage <SourceButton evidenceId="FIN-003" /></span>}
+                value={<><AnimatedNumber value={r.stressedDSCR} format={n => n.toFixed(2)} />×</>} size="lg"
+                note={<span className="inline-flex items-center gap-1" style={{ color: band.color }}><band.Icon className="w-3.5 h-3.5" aria-hidden />{band.label}</span>} />
+            </div>
+            <div className="calc-kpi"><Metric label="Stressed savings" value={<>₹<AnimatedNumber value={r.stressedAnnualSavingsINR} /></>} unit="Cr / yr" size="lg" note={`vs ₹${r.scheduledAnnualDebtServiceINR.toFixed(2)} Cr scheduled repayment`} /></div>
+            <div className="calc-kpi">
+              <Metric label={r.isShortfall ? 'Savings shortfall' : 'Owner surplus'} size="lg" tone={r.isShortfall ? 'negative' : 'positive'}
+                value={r.isShortfall ? `−₹${r.shortfallAmountINR.toFixed(2)}` : `+₹${surplus.toFixed(2)}`} unit="Cr / yr"
+                note={r.isShortfall ? 'A safeguard would be needed' : 'Repayment covered'} />
+            </div>
+          </div>
+          <p className="text-[12.5px] text-fg-muted">Coverage bands (model): optimal ≥ 1.35× · moderate 1.05–1.35× · vulnerable 0.85–1.05× · deficit &lt; 0.85×. Status: <strong style={{ color: band.color }}>{band.label}</strong>.</p>
+
+          <div className="ui-card">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <h3 className="ui-card-title flex items-center gap-2">Shortfall safeguards <SourceButton evidenceId="FIN-003" /></h3>
+              <StatusBadge kind="proposed" label="Proposed — needs contractual agreement" />
+            </div>
+            <div className="mt-4 grid gap-3 sm:grid-cols-2">
+              {SAFEGUARDS.map(g => {
+                const on = r.activeMitigation === g.key;
+                return (
+                  <motion.div key={g.key} layout={!reduce} transition={{ duration: 0.3, ease: EASE }} className={`rounded-lg border p-3.5 ${on ? 'border-accent bg-[rgb(34_211_238/0.07)]' : 'border-line'}`}>
+                    <div className="flex items-center gap-2">
+                      <g.Icon className={`w-4 h-4 ${on ? 'text-accent' : 'text-fg-subtle'}`} aria-hidden />
+                      <span className="text-[13.5px] font-semibold text-fg">{g.n} · {g.title}</span>
+                      {on && <span className="ml-auto text-[11.5px] font-semibold text-accent">Would apply now</span>}
+                    </div>
+                    <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{g.body}</p>
+                  </motion.div>
+                );
+              })}
+            </div>
+            {!r.isShortfall && <p className="mt-3 text-[13px] text-positive">No shortfall under these conditions — no safeguard is drawn.</p>}
+          </div>
+          <Caveat>The model picks one safeguard by a simple rule (small gap → reserve; low utilisation → rollover; weak technology → warranty; otherwise owner liquidity). Real loans would define these mechanisms, their sizes and their order in the financing documents.</Caveat>
+        </div>
+      </div>
+    </SectionShell>
   );
 };

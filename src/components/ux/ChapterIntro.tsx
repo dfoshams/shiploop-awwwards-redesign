@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Compass, Lightbulb, MousePointerClick } from 'lucide-react';
 import { CHAPTERS, CHAPTER_BY_ID } from '../../data/storyGuide';
 import { Term } from './Term';
+import { useProgressRange } from './useProgressRange';
 
 /**
  * Animated plain-English chapter opener placed in front of every section.
@@ -14,7 +15,7 @@ export const ChapterIntro: React.FC<{ id: string; total: number; index: number }
   const reduce = useReducedMotion();
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] });
   const numY = useTransform(scrollYProgress, [0, 1], reduce ? [0, 0] : [80, -80]);
-  const lineScale = useTransform(scrollYProgress, [0.1, 0.45], [0, 1]);
+  const lineScale = useProgressRange(scrollYProgress, [0.1, 0.45], [0, 1]);
   if (!ch) return null;
 
   const words = ch.title.split(' ');

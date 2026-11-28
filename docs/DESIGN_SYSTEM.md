@@ -58,7 +58,11 @@ Restraint rules: no frosted glass, glow blobs, gradient text or pulsing text ins
 - Header: Overview · Calculator · Analysis · Scenarios · Report · Story (chapter menu). Every
   item maps to a real section or workflow; anchors inside the calculator land just below the
   header. Below 1024 px the destinations move into the menu sheet.
-- Footer: product links, evidence & help, presentation mode.
+- There is **no left-hand scroll rail**: content uses the full width. Chapter navigation lives in
+  the bottom-right chapter dock (previous / current chapter / next), which hides itself during
+  the closing sequence.
+- Footer: product links, evidence & help, presentation mode. Presentation mode has a visible
+  “Exit presentation” button as well as <kbd>Esc</kbd>.
 - Breakpoints tested: 1440, 1280, 1024, 820, 390 px wide — no horizontal scrolling.
 
 ## Opening screen
@@ -106,13 +110,57 @@ roving tab stop).
 3. **Jumps:** choosing a chapter or opening the report fetches and mounts on demand, then
    scrolls; a final check settles on the target.
 
+## Story chapters (after the calculator)
+
+Every chapter after the calculator is built from one small kit, `src/components/ui/kit.tsx`, and
+the `story-*` / `ui-*` classes in `src/index.css`:
+
+| Piece | Use |
+|---|---|
+| `SectionShell` | Chapter wrapper: eyebrow, `h2` title, lede, optional aside. Fixed vertical rhythm and max width. |
+| `SubHeading` | Sub-section header inside a chapter. |
+| `StatusBadge` | The only way a status is shown: `confirmed`, `potential` (“Potentially relevant — eligibility requires confirmation”), `proposed` (SHIPLOOP proposal), `illustrative`, `target`, `draft`, `na`, `model`. |
+| `Metric`, `RangeField`, `Caveat`, `Bullets` | Figures in IBM Plex Mono with units; sliders with ticks; the caveat line used under every modelled or illustrative block. |
+| `StageRail` + `useAutoAdvance` | Clickable stage rail (ARIA tablist, arrow / Home / End keys) with an animated fill and travelling dot. Auto-advances only while on screen, pauses on hover, focus or any click, and never runs under reduced motion. Below 640 px the stage names under the dots are visually hidden (still read by screen readers) and the active stage is shown as a caption. |
+
+Interactive rails using it: M&V pipeline (`mv`), FEET flow (`feet-flow`), India bankability
+(`bank`), deployment phases (`deploy`).
+
+Rules:
+
+- One accent (cyan `#22d3ee`) for selection and live data; green / amber / red only for
+  status (coverage bands, badges). Flow diagrams use money = cyan, equipment = indigo,
+  data = green, and always show a legend.
+- Cards are flat hairline panels (`ui-card`); no glass, no gradient fills, no decorative
+  corner ornaments.
+- Anything not confirmed by a source carries a badge or a caveat. SHIPLOOP is described only
+  as a coordination and data layer — never as a lender, verifier, certifier or guarantor.
+
+## Closing sequence
+
+`src/components/ClosingSequence.tsx` replaces the old QR page. A 460 vh scroll-driven section
+with a sticky stage and four scenes: the problem → SHIPLOOP → three outcomes (save money,
+protect the environment, improve efficiency) → the brand line “Better economics. Smarter
+shipping. A cleaner tomorrow.” with calls to action. It shows no figures. Under reduced
+motion it renders a short static version.
+
+**Scroll-linked opacity:** Motion hands scroll-linked opacity to a native
+Scroll/ViewTimeline animation and emits only the keyframes inside the input range, so a fade
+like `[0.5, 0.58] → [1, 0]` drifts back to its starting value by the end of the scroll. Use
+`useProgressRange` (`src/components/ux/useProgressRange.ts`), which pins keyframes at 0 and 1,
+for any scroll-progress transform whose start and end values differ.
+
 ## Measured (Lighthouse 12.6, same machine, Nov 2026)
 
-| | Original site | Previous version | This version |
+| | Original site | v2 | v3 (this version) |
 |---|---|---|---|
-| Mobile performance | 52 | 84–86 | 90 |
-| Mobile total blocking time | 1,970 ms | 200–270 ms | 150–240 ms |
-| Mobile FCP / LCP | 2.7 s / 4.3 s | 2.0 s / 3.5 s | 2.2 s / 2.7–3.0 s |
-| Desktop performance | 91 | 98–100 | 99 |
-| Accessibility · Best practices · SEO | 89 · 96 · — | 100 · 100 · — | 100 · 100 · 100 |
+| Mobile performance | 52 | 90 | 86–89 |
+| Mobile total blocking time | 1,970 ms | 150–240 ms | 220–340 ms |
+| Mobile FCP / LCP | 2.7 s / 4.3 s | 2.2 s / 2.7–3.0 s | 2.2–2.3 s / 2.8–2.9 s |
+| Desktop performance | 91 | 99 | 100 |
+| Accessibility · Best practices · SEO | 89 · 96 · — | 100 · 100 · 100 | 100 · 100 · 100 |
 | Cumulative layout shift | — | 0 | 0 |
+
+v3 adds five interactive chapters (FEET flow, bankability pathway, financing pathways,
+deployment phases, closing sequence), which costs a little main-thread time on a throttled
+mobile profile.

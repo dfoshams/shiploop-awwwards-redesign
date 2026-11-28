@@ -115,10 +115,10 @@ export const DEMO_DATA = {
       'Third-party high-frequency continuous monitoring and sensor verification are required to de-risk bank repayment streams.'
     ],
     placeholders: {
-      FEET_FUND_SIZE: '$500M+ Target blended debt pipeline (Illustrative Target)',
-      FEET_TARGET: '500+ commercial merchant vessels retrofitted',
-      FEET_FINANCING_STRUCTURE: 'SPV-backed savings assignment with mezzanine loss guarantees',
-      FEET_PARTNERS: 'Global maritime lenders, classification societies, marine equipment OEMs',
+      FEET_FUND_SIZE: 'Up to US$35M closed (Nov 2025); US$500M target by 2030',
+      FEET_TARGET: '~200 ships by 2030 (target)',
+      FEET_FINANCING_STRUCTURE: 'Equipment lease with performance-linked payments',
+      FEET_PARTNERS: 'GCMD, AIM Horizon Investments, Development Bank of Japan, DBS Bank, ING',
     }
   },
 

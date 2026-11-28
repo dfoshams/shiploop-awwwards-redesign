@@ -1,8 +1,12 @@
 import React from 'react';
-import { GitBranch, ShieldCheck, CheckCircle2, ChevronDown, ArrowDown } from 'lucide-react';
+import { motion, useReducedMotion } from 'motion/react';
+import { ChevronRight, GitBranch } from 'lucide-react';
 import { SimulationParams, SimulationResult } from '../types';
 import { SourceButton } from './SourceButton';
 import { AnimatedNumber } from './ux/AnimatedNumber';
+import { Segmented } from './calculator/Segmented';
+import { coverageBand } from './calculator/FinancingComparison';
+import { Metric, SectionShell, StatusBadge, EASE } from './ui/kit';
 
 interface FinancialWaterfallProps {
   params: SimulationParams;
@@ -13,303 +17,172 @@ interface FinancialWaterfallProps {
   isPaused?: boolean;
 }
 
-export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({
-  params,
-  onParamsChange,
-  result,
-  isPresentationMode = false,
-  replayTrigger = 0,
-}) => {
+type Scenario = 'CONSERVATIVE' | 'BASE' | 'OPTIMISTIC';
+
+/**
+ * Chapter 05 — where every rupee of savings goes. Values are the core model's
+ * own outputs (calculateSimulation); this view only arranges them in the order
+ * the money moves.
+ */
+export const FinancialWaterfall: React.FC<FinancialWaterfallProps> = ({ params, onParamsChange, result, replayTrigger = 0 }) => {
+  const reduce = useReducedMotion();
   const gross = result.grossAnnualSavingsINR;
   const charterDeduction = result.charterDeductionINR;
   const availableSavings = result.availableVerifiedSavingsINR;
   const debt = result.annualRepaymentINR;
-  const distributable = result.distributableCashflowINR;
   const bankAnnualShare = result.bankAnnualShareINR;
   const ownerAnnualShare = result.ownerAnnualShareINR;
+  const share = (v: number) => (gross > 0 ? (v / gross) * 100 : 0);
+  const band = coverageBand(result.debtServiceCoverageRatio);
+  const hasProfit = result.additionalProfitPeriodMonths > 0;
+  const rate = params.interestRateAnnualPercent ?? 0;
 
-  const debtPercentOfGross = gross > 0 ? ((debt / gross) * 100).toFixed(1) : '0';
-  const charterPercentOfGross = gross > 0 ? ((charterDeduction / gross) * 100).toFixed(1) : '0';
-  const bankSharePercentOfGross = gross > 0 ? ((bankAnnualShare / gross) * 100).toFixed(1) : '0';
-  const ownerSharePercentOfGross = gross > 0 ? ((ownerAnnualShare / gross) * 100).toFixed(1) : '0';
-
-  // Reset to BASE scenario on replay
   React.useEffect(() => {
-    onParamsChange({
-      ...params,
-      scenario: 'BASE',
-    });
+    onParamsChange({ ...params, scenario: 'BASE' });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [replayTrigger]);
 
-  const handleScenarioChange = (scenario: 'CONSERVATIVE' | 'BASE' | 'OPTIMISTIC') => {
-    onParamsChange({
-      ...params,
-      scenario,
-    });
-  };
+  const charterLabel = params.charterType === 'COA' ? 'COA volume economics'
+    : params.charterType === 'BAREBOAT' ? 'Bareboat opex savings'
+    : params.charterType === 'TIME_CHARTER' ? 'Time charter savings' : 'Voyage economics';
+  const charterNote = params.charterType === 'TIME_CHARTER'
+    ? `Time charter: charterer keeps ${params.chartererSavingsSharePercent}% as a fuel-bill discount under a BIMCO-style green clause.`
+    : params.charterType === 'BAREBOAT'
+    ? `Bareboat charter: charterer retains ${params.chartererSavingsSharePercent}% of the fuel benefit under a bareboat green rider.`
+    : params.charterType === 'COA'
+    ? 'COA: 0% deducted — the owner operates the ship and keeps the verified savings under the freight clause.'
+    : 'Voyage charter: 0% deducted — the owner buys the fuel and captures the saving directly.';
+
+  const stages = [
+    { n: '01', label: charterLabel, value: <>₹<AnimatedNumber value={gross} /></>, unit: 'Cr / yr', note: `Gross fuel cost avoided at ₹${params.fuelPricePerTonneINR.toLocaleString('en-IN')} per tonne.`, tag: '100% gross baseline', tone: 'default' as const },
+    { n: '02', label: 'Charter component', value: charterDeduction > 0 ? `−₹${charterDeduction.toFixed(2)}` : '₹0.00', unit: 'Cr / yr', note: charterNote, tag: `${share(charterDeduction).toFixed(1)}% to the charterer`, tone: 'default' as const, source: 'CHARTER-003' },
+    { n: '03', label: 'Verified savings', value: <>₹<AnimatedNumber value={availableSavings} /></>, unit: 'Cr / yr', note: 'The measured, independently verified pool that services the loan during the base term.', tag: 'Escrow cash-flow pool', tone: 'accent' as const, source: 'VERIFICATION-002' },
+    { n: '04', label: 'Base repayment', value: <>−₹<AnimatedNumber value={debt} /></>, unit: 'Cr / yr', note: `Base term ${result.baseTenureYears} yrs (${result.baseTenureMonths} months) at ${rate > 0 ? `${rate.toFixed(1)}% p.a.` : '0% interest'}.`, tag: `₹${(result.monthlyRepaymentINR * 100).toFixed(2)} lakh / month`, tone: 'warning' as const },
+    { n: '05', label: 'Loan repaid 100%', value: <>₹<AnimatedNumber value={result.bankPrincipalRecoveredINR} /></>, unit: 'Cr', note: `All principal recovered in ${result.baseTenureYears} years, before any extra profit period begins.`, tag: 'Senior debt closed', tone: 'positive' as const },
+    { n: '06', label: 'Profit period', value: hasProfit ? `+₹${result.additionalProfitTotalSavingsINR.toFixed(2)}` : '0 months', unit: hasProfit ? 'Cr shared' : '', note: hasProfit ? `Bank ${result.bankSharePercent}%: +₹${result.additionalBankProfitINR.toFixed(2)} Cr · Owner ${result.ownerSharePercent}%: +₹${result.additionalOwnerProfitINR.toFixed(2)} Cr, over ${result.additionalProfitPeriodMonths} months after repayment.` : 'No extra profit period. Add one in the calculator (Financing → profit sharing).', tag: hasProfit ? 'Post-repayment split' : 'Optional', tone: 'default' as const, muted: !hasProfit },
+  ];
+
+  // Each bar describes ONE period, so its parts add up to the gross saving.
+  const shortfall = Math.max(0, debt - availableSavings);
+  const loanBars = [
+    { key: 'debt', label: 'Loan repayment', v: Math.min(debt, availableSavings), color: '#f5b544' },
+    { key: 'charter', label: 'Charterer', v: charterDeduction, color: '#a78bfa' },
+    { key: 'owner', label: 'Owner surplus', v: result.ownerBaseTermAnnualSurplusINR, color: '#34d399' },
+  ].filter(x => x.v > 0);
+  const profitBars = [
+    { key: 'charter', label: 'Charterer', v: charterDeduction, color: '#a78bfa' },
+    { key: 'bank', label: 'Bank share', v: bankAnnualShare, color: '#22d3ee' },
+    { key: 'owner', label: 'Owner share', v: ownerAnnualShare, color: '#34d399' },
+  ].filter(x => x.v > 0);
+
+  // Lifecycle over a 10-year view
+  const H = 10;
+  const loanYrs = Math.min(H, result.baseTenureYears);
+  const profitYrs = Math.min(H - loanYrs, result.additionalProfitPeriodMonths / 12);
+  const retainYrs = Math.max(0, H - loanYrs - profitYrs);
 
   return (
-    <section 
-      id="waterfall" 
-      className={`${
-        isPresentationMode 
-          ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
-      }`}
+    <SectionShell
+      id="waterfall"
+      eyebrow={<><GitBranch className="w-3.5 h-3.5" aria-hidden /> Capital waterfall</>}
+      title="Annual savings distribution"
+      lede="Verified fuel savings flow in a fixed order — from voyage economics, through senior repayment, to the bank / shipowner distribution. The first bucket fills before anything spills into the next."
+      aside={
+        <div>
+          <div className="ui-label mb-1.5">Scenario</div>
+          <Segmented<Scenario>
+            label="Savings scenario" layoutId="seg-waterfall-scenario" idPrefix="btn-scenario" value={params.scenario as Scenario}
+            onChange={sc => onParamsChange({ ...params, scenario: sc })}
+            options={[{ value: 'CONSERVATIVE', label: 'Conservative' }, { value: 'BASE', label: 'Expected' }, { value: 'OPTIMISTIC', label: 'Optimistic' }]}
+          />
+        </div>
+      }
     >
-      
-      <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
-        
-        {/* Section Header & Scenario Toggles */}
-        <div className={`flex flex-col md:flex-row md:items-end justify-between ${isPresentationMode ? 'mb-4' : 'mb-12'} gap-4`}>
-          <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
-              <GitBranch className="w-3.5 h-3.5" />
-              <span>04 · CAPITAL WATERFALL</span>
-            </div>
-            <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-              Annual savings distribution
-            </h2>
-            <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
-              Verified bunker savings flow sequentially from voyage economics through senior repayment to live Bank/Shipowner distribution.
-            </p>
-          </div>
-
-          {/* Scenario Filter Pills */}
-          <div className="flex items-center p-1 bg-white/5 border border-white/10 self-start md:self-auto font-mono">
-            {(['CONSERVATIVE', 'BASE', 'OPTIMISTIC'] as const).map((sc) => {
-              const isActive = params.scenario === sc;
-              return (
-                <button
-                  key={sc}
-                  id={`btn-scenario-${sc.toLowerCase()}`}
-                  onClick={() => handleScenarioChange(sc)}
-                  className={`px-3.5 py-1 text-xs font-mono uppercase tracking-wider transition-all ${
-                    isActive
-                      ? 'bg-[#22D3EE] text-black font-black'
-                      : 'text-white/60 hover:text-white hover:bg-white/5'
-                  }`}
-                >
-                  {sc}
-                </button>
-              );
-            })}
-          </div>
+      {/* Summary */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-px rounded-xl overflow-hidden border border-line bg-line">
+        <div className="calc-kpi"><Metric label="Annual verified savings pool" value={`₹${availableSavings.toFixed(2)}`} unit="Cr / yr" tone="accent" /></div>
+        <div className="calc-kpi">
+          <Metric label={<span className="inline-flex items-center gap-1.5">Debt-service coverage <SourceButton evidenceId="FIN-003" /></span>}
+            value={`${result.debtServiceCoverageRatio.toFixed(2)}×`}
+            note={<span className="inline-flex items-center gap-1" style={{ color: band.color }}><band.Icon className="w-3.5 h-3.5" aria-hidden />{band.label}</span>} />
         </div>
-
-        {/* Dynamic Waterfall Container */}
-        <div className="p-6 sm:p-8 bg-white/[0.02] border border-white/10 shadow-2xl backdrop-blur-md space-y-8 tech-corner-accent">
-          
-          {/* Top Bar Summary */}
-          <div className="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-white/10 text-xs font-mono">
-            <div className="flex items-center gap-3">
-              <span className="text-white/50 uppercase">ANNUAL VERIFIED SAVINGS POOL:</span>
-              <span className="text-xl font-bold text-white">₹{availableSavings.toFixed(2)} Cr / yr</span>
-            </div>
-
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="flex items-center gap-2 px-3 py-1 bg-emerald-950/40 border border-emerald-500/40 text-emerald-300">
-                <CheckCircle2 className="w-3.5 h-3.5" />
-                <span>DSCR: {result.debtServiceCoverageRatio.toFixed(2)}x</span>
-                <SourceButton evidenceId="FIN-003" />
-              </div>
-              <div className="px-3 py-1 bg-[#FFB347]/10 border border-[#FFB347]/30 text-[#FFB347]">
-                <span>Base Term: {result.baseTenureYears} yrs ({result.baseTenureMonths} mo)</span>
-              </div>
-              <div className="px-3 py-1 bg-cyan-950/40 border border-[#22D3EE]/30 text-[#22D3EE]">
-                <span>Profit Period: {result.additionalProfitPeriodMonths} mo (Bank {result.bankSharePercent}% / Owner {result.ownerSharePercent}%)</span>
-              </div>
-            </div>
-          </div>
-
-          {/* 6-Stage Sequential Waterfall Flow */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-6 gap-4 relative">
-            
-            {/* Stage 1: Charter / Voyage Economics */}
-            <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/40 space-y-2 relative">
-              <div className="text-[10px] font-mono text-[#22D3EE] font-bold uppercase tracking-wider">
-                01 · {params.charterType === 'COA' ? 'COA VOLUME ECONOMICS' : params.charterType === 'BAREBOAT' ? 'BAREBOAT OPEX SAVINGS' : params.charterType === 'TIME_CHARTER' ? 'TIME CHARTER SAVINGS' : 'VOYAGE ECONOMICS'}
-              </div>
-              <div className="text-xl sm:text-2xl font-mono font-black text-white">
-                ₹<AnimatedNumber value={gross} />{' '}
-                <span className="text-xs text-white/50 font-normal">Cr</span>
-              </div>
-              <p className="text-[11px] text-white/60 font-sans leading-relaxed">
-                Total gross bunker avoided via rotor sails at ₹{params.fuelPricePerTonneINR.toLocaleString()}/MT.
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-[#22D3EE]">
-                100% Gross Baseline
-              </div>
-            </div>
-
-            {/* Stage 2: Charter Component Deducted */}
-            <div className="p-4 bg-[#060E1B] border border-purple-400/40 space-y-2 relative">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-purple-300 font-bold uppercase tracking-wider">02 · CHARTER COMPONENT</span>
-                <SourceButton evidenceId="CHARTER-003" />
-              </div>
-              <div className="text-xl sm:text-2xl font-mono font-black text-purple-300">
-                {charterDeduction > 0 ? `-₹${charterDeduction.toFixed(2)}` : '₹0.00'}{' '}
-                <span className="text-xs text-purple-400/70 font-normal">Cr</span>
-              </div>
-              <p className="text-[11px] text-white/60 font-sans leading-relaxed">
-                {params.charterType === 'TIME_CHARTER'
-                  ? `Time charter: Charterer ${params.chartererSavingsSharePercent}% fuel bill discount via BIMCO Green Clause.`
-                  : params.charterType === 'BAREBOAT'
-                  ? `Bareboat charter: Charterer ${params.chartererSavingsSharePercent}% fuel benefit retention via Bareboat Green Rider.`
-                  : params.charterType === 'COA'
-                  ? 'COA: 0% deducted (Owner operates vessel & retains verified savings under freight clause).'
-                  : 'Voyage charter: 0% deducted (Owner captures bunker directly).'}
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-purple-300">
-                {charterPercentOfGross}% Charterer Split
-              </div>
-            </div>
-
-            {/* Stage 3: Available Verified Savings */}
-            <div className="p-4 bg-[#060E1B] border border-cyan-400/40 space-y-2 relative">
-              <div className="flex items-center justify-between">
-                <span className="text-[10px] font-mono text-cyan-300 font-bold uppercase tracking-wider">03 · VERIFIED SAVINGS</span>
-                <SourceButton evidenceId="VERIFICATION-002" />
-              </div>
-              <div className="text-xl sm:text-2xl font-mono font-black text-cyan-300">
-                ₹<AnimatedNumber value={availableSavings} />{' '}
-                <span className="text-xs text-cyan-400/70 font-normal">Cr</span>
-              </div>
-              <p className="text-[11px] text-white/60 font-sans leading-relaxed">
-                Telemetry-audited cashflow pool dedicated to debt service during base loan term.
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-cyan-300">
-                Escrow Cashflow Pool
-              </div>
-            </div>
-
-            {/* Stage 4: Base Loan Repayment */}
-            <div className="p-4 bg-[#060E1B] border border-[#FFB347]/60 space-y-2 relative">
-              <div className="text-[10px] font-mono text-[#FFB347] font-bold uppercase tracking-wider">04 · BASE REPAYMENT</div>
-              <div className="text-xl sm:text-2xl font-mono font-black text-[#FFB347]">
-                -₹<AnimatedNumber value={debt} />{' '}
-                <span className="text-xs text-[#FFB347]/70 font-normal">Cr/yr</span>
-              </div>
-              <p className="text-[11px] text-white/60 font-sans leading-relaxed">
-                Base term: {result.baseTenureYears} yrs ({result.baseTenureMonths} mo) @ {(params.interestRateAnnualPercent ?? 0) > 0 ? `${(params.interestRateAnnualPercent ?? 0).toFixed(1)}% p.a.` : '0% interest'}.
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-[#FFB347]">
-                ₹{(result.monthlyRepaymentINR * 100).toFixed(2)} Lakhs/mo
-              </div>
-            </div>
-
-            {/* Stage 5: Loan Completion Boundary (100% Repaid) */}
-            <div className="p-4 bg-[#060E1B] border border-emerald-500/50 space-y-2 relative">
-              <div className="text-[10px] font-mono text-emerald-400 font-bold uppercase tracking-wider">05 · LOAN REPAID 100%</div>
-              <div className="text-xl sm:text-2xl font-mono font-black text-emerald-300">
-                ₹<AnimatedNumber value={result.bankPrincipalRecoveredINR} />{' '}
-                <span className="text-xs text-emerald-400/70 font-normal">Cr</span>
-              </div>
-              <p className="text-[11px] text-white/60 font-sans leading-relaxed">
-                100% of principal recovered in {result.baseTenureYears} years before extra profit period begins.
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-emerald-400 font-bold">
-                ✓ Senior Debt Closed
-              </div>
-            </div>
-
-            {/* Stage 6: Additional Profit Period Distribution */}
-            <div className={`p-4 bg-[#060E1B] space-y-2 relative ${result.additionalProfitPeriodMonths > 0 ? 'border border-[#22D3EE]' : 'border border-dashed border-white/20'}`}>
-              <div className="text-[10px] font-mono text-[#22D3EE] font-bold uppercase tracking-wider">06 · PROFIT PERIOD</div>
-              {result.additionalProfitPeriodMonths > 0 ? (
-                <div className="space-y-1 font-mono">
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="text-[#22D3EE]">Bank ({result.bankSharePercent}%):</span>
-                    <span className="text-white font-bold">+₹{result.additionalBankProfitINR.toFixed(2)} Cr</span>
-                  </div>
-                  <div className="flex justify-between items-center text-xs">
-                    <span className="text-emerald-300">Owner ({result.ownerSharePercent}%):</span>
-                    <span className="text-emerald-300 font-bold">+₹{result.additionalOwnerProfitINR.toFixed(2)} Cr</span>
-                  </div>
-                </div>
-              ) : (
-                <div className="text-sm font-mono text-white/50 pt-1">
-                  0 months (No extra profit period)
-                </div>
-              )}
-              <p className="text-[11px] text-white/70 font-sans leading-relaxed pt-1">
-                {result.additionalProfitPeriodMonths > 0 
-                  ? `Post-repayment distribution across ${result.additionalProfitPeriodMonths} months.` 
-                  : 'Adjust slider above to add post-repayment profit period.'}
-              </p>
-              <div className="pt-1 text-[10px] font-mono text-[#22D3EE] font-bold">
-                {result.additionalProfitPeriodMonths > 0 ? `+₹${result.additionalProfitTotalSavingsINR.toFixed(2)} Cr Distributed` : '0 Cr Distributed'}
-              </div>
-            </div>
-
-          </div>
-
-          {/* Visual Bar Proportions Breakdown */}
-          <div className="space-y-2">
-            <div className="flex justify-between text-xs font-mono text-white/50">
-              <span>WATERFALL PROPORTIONS RECONCILIATION</span>
-              <span>100% CAPITAL FLOW</span>
-            </div>
-            
-            <div className="h-6 w-full bg-black/50 p-1 flex gap-1 border border-white/10 overflow-hidden">
-              {Number(debtPercentOfGross) > 0 && (
-                <div 
-                  style={{ width: `${debtPercentOfGross}%` }} 
-                  className="bg-[#FFB347] h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
-                  title={`Loan Repayment: ₹${debt.toFixed(2)} Cr (${debtPercentOfGross}%)`}
-                >
-                  {Number(debtPercentOfGross) > 12 ? `Debt ${debtPercentOfGross}%` : ''}
-                </div>
-              )}
-              {Number(charterPercentOfGross) > 0 && (
-                <div 
-                  style={{ width: `${charterPercentOfGross}%` }} 
-                  className="bg-purple-400 h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
-                  title={`Charter Component: ₹${charterDeduction.toFixed(2)} Cr (${charterPercentOfGross}%)`}
-                >
-                  {Number(charterPercentOfGross) > 10 ? `Charterer ${charterPercentOfGross}%` : ''}
-                </div>
-              )}
-              {Number(bankSharePercentOfGross) > 0 && (
-                <div 
-                  style={{ width: `${bankSharePercentOfGross}%` }} 
-                  className="bg-[#22D3EE] h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
-                  title={`Bank Share: ₹${bankAnnualShare.toFixed(2)} Cr (${bankSharePercentOfGross}%)`}
-                >
-                  {Number(bankSharePercentOfGross) > 10 ? `Bank ${bankSharePercentOfGross}%` : ''}
-                </div>
-              )}
-              {Number(ownerSharePercentOfGross) > 0 && (
-                <div 
-                  style={{ width: `${ownerSharePercentOfGross}%` }} 
-                  className="bg-emerald-400 h-full flex items-center justify-center text-[10px] font-mono font-bold text-black transition-all duration-500"
-                  title={`Owner Share: ₹${ownerAnnualShare.toFixed(2)} Cr (${ownerSharePercentOfGross}%)`}
-                >
-                  {Number(ownerSharePercentOfGross) > 8 ? `Owner ${ownerSharePercentOfGross}%` : ''}
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* 10-Year Lifecycle Progression: Base Term vs Profit Period vs 100% Final Retention */}
-          <div className="p-4 bg-white/[0.02] border border-white/10 font-mono text-xs text-white/70 flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
-            <div>
-              <span className="text-[#FFB347] font-bold">STAGE 1 (YRS 1–{result.baseTenureYears}):</span> Base loan principal 100% amortized at ₹{debt.toFixed(2)} Cr/yr. Senior debt closed.
-            </div>
-            {result.additionalProfitPeriodMonths > 0 && (
-              <div>
-                <span className="text-[#22D3EE] font-bold">STAGE 2 ({result.additionalProfitPeriodMonths} MO):</span> Profit period split: Bank ({result.bankSharePercent}%, +₹{result.additionalBankProfitINR.toFixed(2)} Cr) / Owner ({result.ownerSharePercent}%, +₹{result.additionalOwnerProfitINR.toFixed(2)} Cr).
-              </div>
-            )}
-            <div>
-              <span className="text-emerald-400 font-bold">STAGE 3 (FINAL RETENTION):</span> 100% verified fuel savings retained by Shipowner (+₹{availableSavings.toFixed(2)} Cr/yr).
-            </div>
-          </div>
-
-        </div>
-
+        <div className="calc-kpi"><Metric label="Base term" value={`${result.baseTenureYears} yrs`} note={`${result.baseTenureMonths} months`} /></div>
+        <div className="calc-kpi"><Metric label="Profit period" value={`${result.additionalProfitPeriodMonths} mo`} note={`Bank ${result.bankSharePercent}% / owner ${result.ownerSharePercent}%`} /></div>
       </div>
-    </section>
+
+      {/* Six-stage cascade */}
+      <ol className="mt-6 grid gap-3 md:grid-cols-2 xl:grid-cols-6" aria-label="Six stages of the savings waterfall">
+        {stages.map((s, i) => (
+          <motion.li
+            key={s.n}
+            initial={reduce ? false : { opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-40px' }}
+            transition={{ duration: 0.45, ease: EASE, delay: i * 0.06 }}
+            className={`ui-card relative flex flex-col ${s.muted ? 'border-dashed' : ''} ${s.tone === 'accent' ? 'is-active' : ''}`}
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="ui-label">{s.n} · {s.label}</span>
+              {s.source && <SourceButton evidenceId={s.source} />}
+            </div>
+            <div className={`ui-figure tone-${s.tone} mt-2 text-[22px]`}>{s.value}{s.unit && <span className="ui-unit"> {s.unit}</span>}</div>
+            <p className="mt-1.5 text-[13px] leading-relaxed text-fg-muted">{s.note}</p>
+            <div className="mt-auto pt-3 text-[12px] font-medium text-fg">{s.tag}</div>
+            {i < stages.length - 1 && <ChevronRight className="hidden xl:block absolute -right-[13px] top-1/2 -translate-y-1/2 w-4 h-4 text-fg-subtle z-10" aria-hidden />}
+          </motion.li>
+        ))}
+      </ol>
+
+      <div className="mt-6 grid gap-4 lg:grid-cols-2">
+        {/* Proportions */}
+        <div className="ui-card">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="ui-card-title">Where the gross saving goes each year</h3>
+            <span className="text-[12px] text-fg-muted">% of ₹{gross.toFixed(2)} Cr</span>
+          </div>
+          <ShareBar title={`During the loan (years 1–${result.baseTenureYears})`} parts={loanBars} share={share} reduce={!!reduce} />
+          {hasProfit && <ShareBar title={`During the profit period (${result.additionalProfitPeriodMonths} months)`} parts={profitBars} share={share} reduce={!!reduce} />}
+          {shortfall > 0 && <p className="mt-3 text-[12.5px] text-negative">Savings fall short of the scheduled repayment by ₹{shortfall.toFixed(2)} Cr / yr — see the stress test for the safeguards.</p>}
+          <p className="mt-3 text-[12.5px] text-fg-muted">After the loan{hasProfit ? ' and profit period' : ''}, the owner keeps everything not owed to a charterer.</p>
+        </div>
+
+        {/* Lifecycle */}
+        <div className="ui-card">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="ui-card-title">The 10-year lifecycle</h3>
+            <StatusBadge kind="model" />
+          </div>
+          <div className="mt-4 flex h-9 w-full overflow-hidden rounded-lg text-[11.5px] font-semibold">
+            <div className="flex items-center justify-center bg-[rgb(245_181_68/0.2)] text-warning border-r border-ink-950" style={{ width: `${(loanYrs / H) * 100}%` }}>Loan · {loanYrs} yrs</div>
+            {profitYrs > 0 && <div className="flex items-center justify-center bg-[rgb(34_211_238/0.18)] text-accent border-r border-ink-950" style={{ width: `${(profitYrs / H) * 100}%` }}>Profit</div>}
+            {retainYrs > 0 && <div className="flex items-center justify-center bg-[rgb(52_211_153/0.18)] text-positive" style={{ width: `${(retainYrs / H) * 100}%` }}>Owner keeps 100%</div>}
+          </div>
+          <ol className="mt-4 space-y-2.5 text-[13.5px] leading-relaxed">
+            <li><strong className="text-warning">Stage 1 · years 1–{result.baseTenureYears}.</strong> <span className="text-fg-muted">Base loan principal fully amortised at ₹{debt.toFixed(2)} Cr / yr; senior debt closed.</span></li>
+            {hasProfit && <li><strong className="text-accent">Stage 2 · {result.additionalProfitPeriodMonths} months.</strong> <span className="text-fg-muted">Profit-period split: bank {result.bankSharePercent}% (+₹{result.additionalBankProfitINR.toFixed(2)} Cr) / owner {result.ownerSharePercent}% (+₹{result.additionalOwnerProfitINR.toFixed(2)} Cr).</span></li>}
+            <li><strong className="text-positive">Stage {hasProfit ? 3 : 2} · final retention.</strong> <span className="text-fg-muted">100% of verified fuel savings retained by the shipowner (+₹{availableSavings.toFixed(2)} Cr / yr).</span></li>
+          </ol>
+        </div>
+      </div>
+    </SectionShell>
   );
 };
+
+const ShareBar: React.FC<{ title: string; parts: { key: string; label: string; v: number; color: string }[]; share: (v: number) => number; reduce: boolean }> = ({ title, parts, share, reduce }) => (
+  <div className="mt-4">
+    <div className="text-[12.5px] font-medium text-fg">{title}</div>
+    <div className="mt-2 flex h-3 w-full overflow-hidden rounded-full bg-white/[0.06]" role="img" aria-label={`${title}: ${parts.map(b => `${b.label} ${share(b.v).toFixed(1)}%`).join(', ')}`}>
+      {parts.map(b => (
+        <motion.div key={b.key} className="h-full" style={{ background: b.color }} initial={false} animate={{ width: `${share(b.v)}%` }} transition={{ duration: reduce ? 0 : 0.5, ease: EASE }} title={`${b.label}: ₹${b.v.toFixed(2)} Cr (${share(b.v).toFixed(1)}%)`} />
+      ))}
+    </div>
+    <ul className="mt-2 flex flex-wrap gap-x-5 gap-y-1.5">
+      {parts.map(b => (
+        <li key={b.key} className="flex items-center gap-2 text-[13px] text-fg-muted">
+          <span className="w-2.5 h-2.5 rounded-[3px]" style={{ background: b.color }} aria-hidden />{b.label}
+          <span className="ui-figure text-[13px]">{share(b.v).toFixed(1)}%</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+);

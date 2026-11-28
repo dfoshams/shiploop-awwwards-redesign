@@ -32,7 +32,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
 
   const barriers = [
     {
-      title: 'HIGH UPFRONT CAPEX',
+      title: 'High upfront CAPEX',
       metric: '₹8 – 30 Cr',
       metricSecondary: '(≈ $0.86M – $3.24M USD)',
       subtitle: 'Balance Sheet Gridlock',
@@ -44,7 +44,7 @@ export const TheProblem: React.FC<TheProblemProps> = ({
       evidenceId: 'FIN-001',
     },
     {
-      title: 'UNCERTAIN PAYBACK',
+      title: 'Uncertain payback',
       metric: '3 – 7 YRS',
       subtitle: 'Performance & Fuel Risk',
       desc: 'Commercial banks refuse to finance energy efficiency hardware because maritime fuel savings fluctuate with ocean currents, weather, hull fouling, and bunker prices.',
@@ -129,12 +129,12 @@ export const TheProblem: React.FC<TheProblemProps> = ({
                 </div>
 
                 {b.title ? (
-                  <div className="text-sm font-mono font-bold text-white uppercase tracking-wide mb-1 sm:mb-2">
+                  <div className="text-[15px] font-display font-bold text-white mb-1 sm:mb-2">
                     {b.title}
                   </div>
                 ) : null}
 
-                <p className="text-xs text-white/50 font-mono leading-relaxed">
+                <p className="text-[13px] text-white/65 leading-relaxed">
                   {b.desc}
                 </p>
               </div>

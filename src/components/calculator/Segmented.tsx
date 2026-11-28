@@ -4,7 +4,7 @@ import { radioKeyDown } from './radioKeys';
 
 /** Segmented control (radio group) with a sliding selection indicator. */
 export function Segmented<T extends string>({
-  label, value, options, onChange, layoutId, size = 'md',
+  label, value, options, onChange, layoutId, size = 'md', idPrefix,
 }: {
   label: string;
   value: T;
@@ -12,6 +12,8 @@ export function Segmented<T extends string>({
   onChange: (v: T) => void;
   layoutId: string;
   size?: 'sm' | 'md';
+  /** Optional: gives each option a stable id `${idPrefix}-${value lower-case}` (for tests and deep links). */
+  idPrefix?: string;
 }) {
   const reduce = useReducedMotion();
   return (
@@ -21,6 +23,7 @@ export function Segmented<T extends string>({
         return (
           <button
             key={o.value}
+            id={idPrefix ? `${idPrefix}-${o.value.toLowerCase()}` : undefined}
             type="button"
             role="radio"
             aria-checked={active}

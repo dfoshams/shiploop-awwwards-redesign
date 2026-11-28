@@ -1,19 +1,10 @@
 import React, { useState } from 'react';
+import { Building2, IndianRupee, Leaf, TrendingUp, Fuel } from 'lucide-react';
 import { croreToUsdM, USD_INR_REF } from '../data/marketReference';
-import { 
-  TrendingUp, 
-  Ship, 
-  DollarSign, 
-  Leaf, 
-  Building2, 
-  Award,
-  Sparkles,
-  Layers,
-  ArrowRight
-} from 'lucide-react';
 import { SimulationParams, SimulationResult } from '../types';
 import { SourceButton } from './SourceButton';
 import { AnimatedNumber } from './ux/AnimatedNumber';
+import { Caveat, RangeField, SectionShell, StatusBadge } from './ui/kit';
 
 interface ScaleSimulatorProps {
   baseParams: SimulationParams;
@@ -23,221 +14,77 @@ interface ScaleSimulatorProps {
   isPaused?: boolean;
 }
 
-export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({
-  baseParams,
-  baseResult,
-  isPresentationMode = false,
-  replayTrigger = 0,
-  isPaused = false,
-}) => {
-  const [fleetCount, setFleetCount] = useState<number>(100);
+const MILESTONES = [
+  { count: 1, label: 'Single pilot ship' },
+  { count: 10, label: 'Shipping-line squadron' },
+  { count: 100, label: 'National green pool' },
+  { count: 500, label: 'Regional corridor fleet' },
+  { count: 1000, label: 'Global securitisation' },
+];
 
-  // Scaled calculations based on current vessel parameters
-  const totalCapexINRCr = baseParams.retrofitCostINR * fleetCount;
-  const totalAnnualSavingsINRCr = baseResult.grossAnnualSavingsINR * fleetCount;
-  const totalAnnualRepaymentINRCr = baseResult.annualRepaymentINR * fleetCount;
-  const totalOwnerRetainedINRCr = baseResult.ownerRetainedINR * fleetCount;
-  const totalCO2eAvoidedTonnes = baseResult.emissionsAvoidedCO2eTonnes * fleetCount;
-  const totalFuelSavedTonnes = baseResult.annualFuelSavedTonnes * fleetCount;
+/**
+ * Chapter 12 — from one ship to a fleet. Totals are the current calculator
+ * vessel multiplied by the fleet size (an illustrative portfolio of identical ships).
+ */
+export const ScaleSimulator: React.FC<ScaleSimulatorProps> = ({ baseParams, baseResult, replayTrigger = 0 }) => {
+  const [n, setN] = useState(100);
+  React.useEffect(() => { setN(100); }, [replayTrigger]);
+  const capex = baseParams.retrofitCostINR * n;
+  const savings = baseResult.grossAnnualSavingsINR * n;
+  const repay = baseResult.annualRepaymentINR * n;
+  const co2 = baseResult.emissionsAvoidedCO2eTonnes * n;
+  const fuel = baseResult.annualFuelSavedTonnes * n;
+  const fmt = (v: number) => Math.round(v).toLocaleString('en-IN');
 
-  const fleetMilestones = [
-    { count: 1, label: 'Single Pilot Ship' },
-    { count: 10, label: 'Shipping Line Squadron' },
-    { count: 100, label: 'National Green Pool' },
-    { count: 500, label: 'Regional Corridor Fleet' },
-    { count: 1000, label: 'Global Securitization' },
+  const cards = [
+    { label: 'Total retrofit capital', Icon: IndianRupee, source: 'FIN-001', value: <>₹<AnimatedNumber value={capex} format={fmt} /></>, unit: 'Cr', note: `≈ US$${croreToUsdM(capex).toFixed(0)}M of financing to arrange (at ₹${USD_INR_REF}/US$).` },
+    { label: 'Annual fuel savings', Icon: Fuel, source: 'TECH-001', value: <>₹<AnimatedNumber value={savings} format={fmt} /></>, unit: 'Cr / yr', tone: 'positive', note: `${fmt(fuel)} tonnes of fuel not burned each year.` },
+    { label: 'Annual debt service', Icon: Building2, source: 'FIN-003', value: <>₹<AnimatedNumber value={repay} format={fmt} /></>, unit: 'Cr / yr', tone: 'warning', note: 'Senior repayments across the fleet during the loan term.' },
+    { label: 'CO₂ avoided', Icon: Leaf, source: 'EMISSIONS-001', value: <AnimatedNumber value={co2} format={fmt} />, unit: 't / yr', tone: 'positive', note: `About the yearly emissions of ${fmt(co2 / 4.6)} passenger cars (EPA ~4.6 t per car).` },
   ];
 
-  // Reset on replay
-  React.useEffect(() => {
-    setFleetCount(100);
-  }, [replayTrigger]);
-
-  // Auto-cycle milestones in presentation mode
-  React.useEffect(() => {
-    if (!isPresentationMode || isPaused) return;
-    const interval = setInterval(() => {
-      setFleetCount((prev) => {
-        const currentIdx = fleetMilestones.findIndex((m) => m.count === prev);
-        const nextIdx = (currentIdx + 1) % fleetMilestones.length;
-        return fleetMilestones[nextIdx].count;
-      });
-    }, 3500);
-    return () => clearInterval(interval);
-  }, [isPresentationMode, isPaused, fleetMilestones]);
-
   return (
-    <section 
-      id="scale" 
-      className={`${
-        isPresentationMode 
-          ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#060E1B] border-t border-white/10 relative overflow-hidden'
-      }`}
+    <SectionShell
+      id="scale"
+      eyebrow={<><TrendingUp className="w-3.5 h-3.5" aria-hidden /> Scale</>}
+      title={<>One ship is a pilot. <span className="is-accent">A fleet is an asset class.</span></>}
+      lede="When many vessels pool their verified savings into a common financing vehicle, retrofits stop being one-off shipyard projects and could become an investable, green-bond-style portfolio."
     >
-      
-      {/* Subtle Background Glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[400px] bg-[#22D3EE]/5 rounded-full blur-[140px] pointer-events-none" />
-
-      <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
-        
-        {/* Section Header */}
-        <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
-            <TrendingUp className="w-3.5 h-3.5 text-[#22D3EE]" />
-            <span>10 · MACRO SCALE & PORTFOLIO SECURITIZATION</span>
+      <div className="calc-panel">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <div className="ui-label">Fleet size</div>
+            <div className="ui-figure mt-1 text-[34px] leading-none"><AnimatedNumber value={n} format={v => Math.round(v).toLocaleString('en-IN')} /> <span className="ui-unit text-[15px]">vessels retrofitted</span></div>
           </div>
-          <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            One ship is a pilot.{' '}
-            <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">
-              A fleet is an asset class.
-            </span>
-          </h2>
-          <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
-            When hundreds of vessels aggregate verified savings into a common debt vehicle, retrofits evolve from isolated shipyard projects into a multi-billion dollar institutional green bond market.
-          </p>
+          <StatusBadge kind="illustrative" label="Illustrative portfolio" />
         </div>
-
-        {/* Milestone Quick Select Buttons */}
-        <div className="mb-10 p-2 bg-white/[0.02] border border-white/10 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-mono text-white/40 px-3 py-1 font-bold uppercase tracking-widest">
-            SCALE MILESTONES:
-          </span>
-          {fleetMilestones.map((m) => {
-            const isSelected = fleetCount === m.count;
-            return (
-              <button
-                key={m.count}
-                id={`btn-scale-${m.count}`}
-                onClick={() => setFleetCount(m.count)}
-                className={`px-3.5 py-2 text-xs font-mono transition-all uppercase tracking-wider ${
-                  isSelected
-                    ? 'bg-[#22D3EE] text-[#060E1B] font-black'
-                    : 'bg-[#060E1B] text-white/80 hover:bg-white/10 border border-white/10'
-                }`}
-              >
-                {m.count} {m.count === 1 ? 'Vessel' : 'Vessels'} ({m.label})
-              </button>
-            );
-          })}
+        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Scale milestones">
+          {MILESTONES.map(m => (
+            <button key={m.count} id={`btn-scale-${m.count}`} type="button" aria-pressed={n === m.count} onClick={() => setN(m.count)}
+              className={`calc-jump ${n === m.count ? '!border-accent !text-fg bg-[rgb(34_211_238/0.08)]' : ''}`}>
+              {m.count.toLocaleString('en-IN')} · {m.label}
+            </button>
+          ))}
         </div>
-
-        {/* Fleet Count Interactive Slider */}
-        <div className="p-8 bg-white/[0.02] border border-white/10 shadow-2xl mb-12 space-y-6 tech-corner-accent">
-          <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2">
-            <div>
-              <span className="text-xs font-mono text-[#22D3EE] font-bold uppercase tracking-wider">
-                FLEET DEPLOYMENT VOLUME
-              </span>
-              <div className="text-3xl sm:text-4xl font-mono font-black text-white mt-0.5">
-                <AnimatedNumber value={fleetCount} format={(n) => n.toLocaleString()} />{' '}
-                <span className="text-sm font-normal text-white/50">Commercial Vessels Retrofitted</span>
-              </div>
-            </div>
-
-            <div className="text-xs font-mono px-3 py-1.5 bg-white/5 border border-[#FFB347]/40 text-[#FFB347] uppercase tracking-wider">
-              ILLUSTRATIVE PORTFOLIO SCENARIO
-            </div>
-          </div>
-
-          <input
-            id="slider-scale-fleet"
-            aria-label="Fleet deployment volume, number of vessels"
-            type="range"
-            min="1"
-            max="1000"
-            step="1"
-            value={fleetCount}
-            onChange={(e) => setFleetCount(Number(e.target.value))}
-            className="w-full h-2 bg-white/10 appearance-none cursor-pointer accent-[#22D3EE]"
-          />
-
-          <div className="flex justify-between text-xs font-mono text-white/40">
-            <span>1 Ship (Pilot Demo)</span>
-            <span>100 Ships (National Fleet)</span>
-            <span>500 Ships (Pan-Asian Corridor)</span>
-            <span>1,000 Ships (Global Securitization)</span>
-          </div>
+        <div className="mt-4">
+          <RangeField id="slider-scale-fleet" label="Or drag to any fleet size" ariaLabel="Fleet deployment volume, number of vessels" value={n} min={1} max={1000} step={1}
+            onChange={setN} display={`${n.toLocaleString('en-IN')} ships`} ticks={['1 · pilot', '250', '500 · corridor', '1,000 · global']} />
         </div>
-
-        {/* Scaled Output KPI Scoreboard */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          
-          {/* Card 1: Financed CAPEX */}
-          <div className="p-6 bg-white/[0.02] border border-white/10 space-y-2 tech-corner-accent">
-            <div className="flex items-center justify-between text-white/40">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider">TOTAL RETROFIT CAPITAL</span>
-                <SourceButton evidenceId="FIN-001" />
-              </div>
-              <DollarSign className="w-4 h-4 text-[#22D3EE]" />
-            </div>
-            <div className="text-3xl font-mono font-black text-white">
-              ₹<AnimatedNumber value={totalCapexINRCr} format={(n) => n.toLocaleString()} />{' '}
-              <span className="text-xs text-white/50 font-normal">Cr</span>
-            </div>
-            <p className="text-xs text-white/60 font-mono">
-              ~${croreToUsdM(totalCapexINRCr).toFixed(0)}M USD aggregate green bond debt pipeline (at ₹{USD_INR_REF}/$).
-            </p>
-          </div>
-
-          {/* Card 2: Annual Fuel Savings */}
-          <div className="p-6 bg-white/[0.02] border border-white/10 space-y-2 tech-corner-accent">
-            <div className="flex items-center justify-between text-white/40">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider">ANNUAL FUEL SAVINGS</span>
-                <SourceButton evidenceId="TECH-001" />
-              </div>
-              <Award className="w-4 h-4 text-emerald-400" />
-            </div>
-            <div className="text-3xl font-mono font-black text-emerald-400">
-              ₹<AnimatedNumber value={totalAnnualSavingsINRCr} format={(n) => n.toLocaleString()} />{' '}
-              <span className="text-xs text-emerald-400/70 font-normal">Cr/yr</span>
-            </div>
-            <p className="text-xs text-white/60 font-mono">
-              {totalFuelSavedTonnes.toLocaleString()} tonnes unburned bunker fuel avoided annually.
-            </p>
-          </div>
-
-          {/* Card 3: Annual Debt Service Pool */}
-          <div className="p-6 bg-white/[0.02] border border-white/10 space-y-2 tech-corner-accent">
-            <div className="flex items-center justify-between text-white/40">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider">BANK AMORTIZATION POOL</span>
-                <SourceButton evidenceId="FIN-003" />
-              </div>
-              <Building2 className="w-4 h-4 text-[#FFB347]" />
-            </div>
-            <div className="text-3xl font-mono font-black text-[#FFB347]">
-              ₹<AnimatedNumber value={totalAnnualRepaymentINRCr} format={(n) => n.toLocaleString()} />{' '}
-              <span className="text-xs text-[#FFB347]/70 font-normal">Cr/yr</span>
-            </div>
-            <p className="text-xs text-white/60 font-mono">
-              Senior secured debt service with {baseResult.bankSharePercent}% savings distribution share.
-            </p>
-          </div>
-
-          {/* Card 4: Environmental CO2 Reduction */}
-          <div className="p-6 bg-white/[0.02] border border-white/10 space-y-2 tech-corner-accent">
-            <div className="flex items-center justify-between text-white/40">
-              <div className="flex items-center gap-1.5">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider">ANNUAL CO₂e AVOIDED</span>
-                <SourceButton evidenceId="EMISSIONS-001" />
-              </div>
-              <Leaf className="w-4 h-4 text-teal-400" />
-            </div>
-            <div className="text-3xl font-mono font-black text-teal-300">
-              <AnimatedNumber value={totalCO2eAvoidedTonnes} format={(n) => n.toLocaleString()} />{' '}
-              <span className="text-xs text-teal-400/70 font-normal">t/yr</span>
-            </div>
-            <p className="text-xs text-white/60 font-mono">
-              Equivalent to taking {Math.round(totalCO2eAvoidedTonnes / 4.6).toLocaleString()} passenger cars off roads.
-            </p>
-          </div>
-
-        </div>
-
       </div>
-    </section>
+
+      <div className="mt-4 grid gap-px rounded-xl overflow-hidden border border-line bg-line sm:grid-cols-2 xl:grid-cols-4">
+        {cards.map(c => (
+          <div key={c.label} className="calc-kpi !p-5">
+            <div className="flex items-center justify-between gap-2">
+              <span className="ui-label inline-flex items-center gap-1.5"><c.Icon className="w-3.5 h-3.5" aria-hidden /> {c.label}</span>
+              <SourceButton evidenceId={c.source} />
+            </div>
+            <div className={`ui-figure tone-${c.tone ?? 'default'} mt-2 text-[26px]`}>{c.value} <span className="ui-unit">{c.unit}</span></div>
+            <p className="mt-1.5 text-[13px] leading-snug text-fg-muted">{c.note}</p>
+          </div>
+        ))}
+      </div>
+      <Caveat className="mt-4">Totals multiply the calculator’s current vessel by the fleet size. A real portfolio would mix ship types, technologies and start dates, and pooling would need a structuring and rating process.</Caveat>
+    </SectionShell>
   );
 };

@@ -1,5 +1,6 @@
 import React from 'react';
 import { motion, useScroll, useSpring, useTransform } from 'motion/react';
+import { useProgressRange } from './useProgressRange';
 
 /**
  * Voyage progress: a thin gradient wake across the top of the page with a
@@ -9,7 +10,7 @@ export const ScrollProgress: React.FC = () => {
   const { scrollYProgress } = useScroll();
   const p = useSpring(scrollYProgress, { stiffness: 140, damping: 28, mass: 0.3 });
   const left = useTransform(p, v => `calc(${(v * 100).toFixed(3)}% - 30px)`);
-  const opacity = useTransform(p, [0, 0.01], [0, 1]);
+  const opacity = useProgressRange(p, [0, 0.01], [0, 1]);
 
   return (
     <>

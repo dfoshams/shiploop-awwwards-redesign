@@ -1,19 +1,14 @@
-import React, { useState } from 'react';
-import { 
-  ShieldCheck, 
-  Activity, 
-  Cpu, 
-  FileCheck, 
-  Hash, 
-  CheckCircle2, 
-  Radio, 
-  Info, 
-  ExternalLink,
-  Lock
-} from 'lucide-react';
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
+import { Activity, Cpu, FileCheck, Gauge, Ruler, ShieldCheck } from 'lucide-react';
+import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
 import { DEMO_DATA } from '../data/demoData';
 import { SimulationParams, SimulationResult } from '../types';
 import { SourceButton } from './SourceButton';
+import { ChartCard, Legend, WhenVisible } from './calculator/charts/ChartCard';
+import { TooltipBox } from './calculator/charts/ChartTooltip';
+import { CHART, axisLine, tickStyle } from './calculator/charts/theme';
+import { SectionShell, StageRail, StatusBadge, useAutoAdvance, EASE } from './ui/kit';
 
 interface VerificationLayerProps {
   params: SimulationParams;
@@ -23,274 +18,150 @@ interface VerificationLayerProps {
   isPaused?: boolean;
 }
 
-export const VerificationLayer: React.FC<VerificationLayerProps> = ({
-  params,
-  result,
-  isPresentationMode = false,
-  replayTrigger = 0,
-  isPaused = false,
-}) => {
-  const [activeTelemetryIndex, setActiveTelemetryIndex] = useState<number>(6);
-  const [showCertificateModal, setShowCertificateModal] = useState<boolean>(false);
+const PIPELINE = [
+  { key: 'data', label: 'Vessel data', sub: 'Torque & flow sensors', Icon: Cpu, who: 'Shipowner · sensor supplier', role: 'other',
+    body: 'Fuel-flow meters, shaft-torque sensors, GPS and weather feeds record how the ship actually runs, alongside the crew’s noon reports.',
+    output: 'Raw operating data' },
+  { key: 'measure', label: 'Measurement', sub: 'Normalised for weather', Icon: Activity, who: 'SHIPLOOP data platform (proposed)', role: 'shiploop', source: 'VERIFICATION-001',
+    body: 'Readings are cleaned and normalised for speed, draught, wind and sea state, so a calm week is not mistaken for a saving.',
+    output: 'Comparable daily performance' },
+  { key: 'baseline', label: 'Baseline', sub: 'Pre-retrofit reference', Icon: Ruler, who: 'Agreed by owner, lender and verifier', role: 'shared',
+    body: 'The fuel the ship would have burned without the retrofit — from pre-retrofit data, sea trials or a speed-power model — fixed in the contract before any money moves.',
+    output: 'Contracted reference curve' },
+  { key: 'actuals', label: 'Actuals', sub: 'Real voyage fuel burn', Icon: Gauge, who: 'SHIPLOOP data platform (proposed)', role: 'shiploop',
+    body: 'After the retrofit the same measurements continue. Savings = baseline − actual, voyage by voyage.',
+    output: 'Calculated savings' },
+  { key: 'audit', label: 'Independent verification', sub: 'Accredited third party', Icon: ShieldCheck, who: 'Independent verifier (e.g. a classification society)', role: 'other', source: 'VERIFICATION-002',
+    body: 'An accredited, independent verifier checks the data and the method and confirms the saving — the same kind of third-party check already required for ship emissions reporting.',
+    output: 'Verified-savings statement' },
+  { key: 'settle', label: 'Settlement', sub: 'Release to the lender', Icon: FileCheck, who: 'Escrow trustee / lender, under the financing contract', role: 'other',
+    body: 'Under the agreed contract, an escrow trustee releases the instalment to the lender once the verifier’s statement is accepted. SHIPLOOP does not hold or move the money.',
+    output: 'Instalment paid' },
+];
 
-  const telemetryData = DEMO_DATA.telemetrySample;
-  const currentHoveredPoint = telemetryData[activeTelemetryIndex] || telemetryData[0];
+/**
+ * Chapter 07 — proving the savings are real. SHIPLOOP's proposed role is the
+ * data workflow; certification belongs to independent verifiers and payment
+ * release to the lender / escrow under contract.
+ */
+export const VerificationLayer: React.FC<VerificationLayerProps> = ({ params, result, replayTrigger = 0 }) => {
+  const reduce = useReducedMotion();
+  const telemetry = DEMO_DATA.telemetrySample;
+  const [point, setPoint] = useState(telemetry.length - 1);
+  const [stage, setStage] = useState(0);
+  const auto = useAutoAdvance(PIPELINE.length, stage, setStage, 4000);
+  React.useEffect(() => { setPoint(telemetry.length - 1); setStage(0); }, [replayTrigger, telemetry.length]);
 
-  // Reset telemetry index on replay
-  React.useEffect(() => {
-    setActiveTelemetryIndex(0);
-  }, [replayTrigger]);
-
-  // Auto-cycle telemetry index in presentation mode
-  React.useEffect(() => {
-    if (!isPresentationMode || isPaused) return;
-    const interval = setInterval(() => {
-      setActiveTelemetryIndex((prev) => (prev + 1) % telemetryData.length);
-    }, 2500);
-    return () => clearInterval(interval);
-  }, [isPresentationMode, isPaused, telemetryData.length]);
+  const data = useMemo(() => telemetry.map(d => ({ ...d, gap: Number((d.baselineTonnes - d.postRetrofitTonnes).toFixed(2)) })), [telemetry]);
+  const cur = data[point] ?? data[0];
+  const meanSaving = data.reduce((s, d) => s + d.gap / d.baselineTonnes, 0) / data.length;
+  const s = PIPELINE[stage];
 
   return (
-    <section 
-      id="verification" 
-      className={`${
-        isPresentationMode 
-          ? 'w-full h-full flex flex-col justify-between py-4 sm:py-6 px-4 sm:px-8 max-w-7xl mx-auto overflow-y-auto lg:overflow-hidden select-text' 
-          : 'py-24 bg-[#060E1B] border-t border-white/10 relative'
-      }`}
+    <SectionShell
+      id="verification"
+      eyebrow={<><ShieldCheck className="w-3.5 h-3.5" aria-hidden /> Measurement &amp; verification</>}
+      title={<>Don’t finance the promise. <span className="is-accent">Finance the verified saving.</span></>}
+      lede="Lenders cannot underwrite unverified claims. SHIPLOOP proposes a continuous, sensor-based measurement baseline whose savings are checked by an independent, accredited verifier before any repayment is released."
     >
-      
-      <div className={`${isPresentationMode ? 'w-full' : 'max-w-7xl mx-auto px-4 sm:px-6 relative z-10'}`}>
-        
-        {/* Section Header */}
-        <div className={`max-w-3xl ${isPresentationMode ? 'mb-4' : 'mb-12'}`}>
-          <div className="inline-flex items-center gap-2 px-3 py-1 bg-white/5 border border-white/20 text-[#22D3EE] text-xs font-mono mb-2 tracking-widest uppercase">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#22D3EE]" />
-            <span>06 · TRUST & ORACLE LAYER</span>
+      {/* Pipeline */}
+      <div ref={auto.ref} {...auto.hoverProps} className="ui-card">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="ui-card-title">From sensor reading to repayment</h3>
+          <div className="flex flex-wrap items-center gap-2 text-[12px]">
+            <StatusBadge kind="proposed" label="SHIPLOOP role" />
+            <StatusBadge kind="confirmed" label="Independent party" />
           </div>
-          <h2 className={`${isPresentationMode ? 'text-2xl sm:text-4xl' : 'text-3xl sm:text-5xl'} font-black text-white font-mono tracking-tight leading-tight uppercase`}>
-            Don't finance the promise.{' '}
-            <span className="text-[#22D3EE] underline decoration-[#22D3EE]/40">
-              Finance the verified saving.
-            </span>
-          </h2>
-          <p className="text-white/60 font-mono mt-1 text-xs sm:text-sm tracking-wide">
-            Lenders cannot underwrite unverified marketing claims. SHIPLOOP deploys a continuous IoT measurement baseline audited by international classification societies to verify actual kilowatt-hour savings.
+        </div>
+        <div className="mt-5">
+          <StageRail stages={PIPELINE.map(p => ({ key: p.key, label: p.label, sub: p.sub }))} active={stage} onSelect={i => { auto.hold(); setStage(i); }} idPrefix="mv" ariaLabel="Measurement and verification steps" playing={auto.playing} />
+        </div>
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            key={s.key}
+            id="mv-panel"
+            role="tabpanel"
+            aria-labelledby={`mv-tab-${stage}`}
+            initial={reduce ? false : { opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduce ? undefined : { opacity: 0, y: -6 }}
+            transition={{ duration: 0.25, ease: EASE }}
+            className="mt-5 grid gap-4 md:grid-cols-[auto_minmax(0,1fr)_minmax(0,0.8fr)] items-start rounded-lg border border-line bg-ink-950/50 p-4"
+          >
+            <span className="inline-flex w-10 h-10 items-center justify-center rounded-lg border border-line-strong text-accent"><s.Icon className="w-5 h-5" aria-hidden /></span>
+            <div>
+              <div className="flex items-center gap-2">
+                <h4 className="font-display text-[16px] font-bold text-fg">{String(stage + 1).padStart(2, '0')} · {s.label}</h4>
+                {s.source && <SourceButton evidenceId={s.source} />}
+              </div>
+              <p className="mt-1 text-[14px] leading-relaxed text-fg-muted">{s.body}</p>
+            </div>
+            <dl className="grid gap-2 text-[13px]">
+              <div><dt className="ui-label">Who does it</dt><dd className="mt-0.5 flex items-center gap-2 text-fg">{s.who}</dd></div>
+              <div><dt className="ui-label">Output</dt><dd className="mt-0.5 text-fg">{s.output}</dd></div>
+              <div><dt className="sr-only">Role</dt><dd><StatusBadge kind={s.role === 'shiploop' ? 'proposed' : s.role === 'shared' ? 'potential' : 'confirmed'} label={s.role === 'shiploop' ? 'SHIPLOOP role (proposed)' : s.role === 'shared' ? 'Agreed jointly' : 'Not SHIPLOOP'} /></dd></div>
+            </dl>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+
+      <div className="mt-4 grid gap-4 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)]">
+        <ChartCard
+          title="Normalised fuel profile — before and after"
+          subtitle={<>Daily fuel burn, tonnes per day, normalised for weather (ISO 19030-style). Illustrative sample data for the base-case ship. <SourceButton evidenceId="VERIFICATION-001" /></>}
+          legend={<Legend items={[{ label: 'Baseline (expected without retrofit)', color: CHART.divDown, kind: 'line' }, { label: 'Measured after retrofit', color: CHART.slot3, kind: 'line' }]} />}
+          table={{ caption: 'Sample telemetry', columns: ['Voyage day', 'Baseline t/day', 'Actual t/day', 'Saving t/day', 'Wind kn'], rows: data.map(d => [`Day ${d.day}`, d.baselineTonnes.toFixed(1), d.postRetrofitTonnes.toFixed(1), d.gap.toFixed(1), d.windKnots]) }}
+          footer={<span>Inspected point: <strong className="text-fg font-medium">voyage day {cur.day}</strong> — baseline {cur.baselineTonnes} t/day, actual {cur.postRetrofitTonnes} t/day, saving {cur.gap.toFixed(1)} t/day ({((cur.gap / cur.baselineTonnes) * 100).toFixed(1)}%). Average across the sample: {(meanSaving * 100).toFixed(1)}%.</span>}
+        >
+          <div className="h-[250px]">
+            <WhenVisible>
+              <ResponsiveContainer width="100%" height="100%">
+                <ComposedChart data={data} margin={{ top: 8, right: 12, bottom: 0, left: 0 }} onMouseMove={st => { if (st && typeof st.activeTooltipIndex === 'number') setPoint(st.activeTooltipIndex); }}>
+                  <CartesianGrid vertical={false} stroke={CHART.grid} />
+                  <XAxis dataKey="day" tickFormatter={v => `D${v}`} tick={tickStyle} axisLine={axisLine} tickLine={false} />
+                  <YAxis domain={[28, 38]} allowDataOverflow tick={tickStyle} axisLine={false} tickLine={false} width={34} />
+                  <Tooltip cursor={{ stroke: CHART.axis }} content={({ active, payload, label }) => active && payload?.length ? (
+                    <TooltipBox title={`Voyage day ${label}`} rows={[
+                      { label: 'baseline t/day', value: String(payload[0].payload.baselineTonnes), color: CHART.divDown },
+                      { label: 'actual t/day', value: String(payload[0].payload.postRetrofitTonnes), color: CHART.slot3 },
+                      { label: 'saved t/day', value: String(payload[0].payload.gap) },
+                    ]} />
+                  ) : null} />
+                  <Area type="monotone" dataKey="postRetrofitTonnes" stackId="b" stroke="none" fill="transparent" isAnimationActive={false} />
+                  <Area type="monotone" dataKey="gap" stackId="b" stroke="none" fill={CHART.slot3} fillOpacity={0.12} isAnimationActive={!reduce} />
+                  <Line type="monotone" dataKey="baselineTonnes" stroke={CHART.divDown} strokeWidth={2} strokeDasharray="5 4" dot={false} isAnimationActive={!reduce} />
+                  <Line type="monotone" dataKey="postRetrofitTonnes" stroke={CHART.slot3} strokeWidth={2} dot={{ r: 2.5, fill: CHART.slot3 }} isAnimationActive={!reduce} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            </WhenVisible>
+          </div>
+        </ChartCard>
+
+        <div className="ui-card flex flex-col">
+          <div className="flex items-center justify-between gap-2">
+            <h3 className="ui-card-title">Verification record</h3>
+            <StatusBadge kind="illustrative" label="Illustrative sample" />
+          </div>
+          <dl className="mt-4 divide-y divide-line rounded-lg border border-line text-[13px]">
+            {[
+              ['Record ID', 'SL-VER-849201 (sample)'],
+              ['Asset', 'DEMO-001 · Panamax bulk carrier'],
+              ['Baseline consumption', `${params.annualFuelConsumption.toLocaleString('en-IN')} t / yr`],
+              ['Post-retrofit consumption', `${result.postRetrofitFuelConsumptionTonnes.toLocaleString('en-IN')} t / yr`],
+              ['Measured efficiency', `${params.efficiencyImprovementPercent.toFixed(1)}%`],
+              ['Savings value', `₹${result.grossAnnualSavingsINR.toFixed(2)} Cr / yr`],
+              ['Verifier', 'Accredited independent verifier — e.g. a classification society (no partnership implied)'],
+            ].map(([k, v]) => (
+              <div key={k} className="flex justify-between gap-4 px-3.5 py-2">
+                <dt className="text-fg-muted shrink-0">{k}</dt><dd className={`text-[13px] text-right text-fg ${k === 'Verifier' ? 'text-[12.5px] leading-snug max-w-[16rem]' : 'ui-figure'}`}>{v}</dd>
+              </div>
+            ))}
+          </dl>
+          <p className="mt-auto pt-4 text-[12.5px] leading-relaxed text-fg-muted">
+            In SHIPLOOP’s proposal, an escrow trustee releases each instalment to the lender once the independent verification statement is accepted under the financing contract. SHIPLOOP provides the data workflow; it does not certify savings, approve loans or move money.
           </p>
         </div>
-
-        {/* 6-Stage Ingestion Pipeline */}
-        <div className="mb-12 p-6 bg-white/[0.02] border border-white/10 backdrop-blur-md tech-corner-accent">
-          <div className="text-[11px] font-mono text-white/50 mb-4 uppercase tracking-widest flex items-center justify-between">
-            <span>DATA TELEMETRY & SETTLEMENT PIPELINE</span>
-            <span className="text-emerald-400 font-bold flex items-center gap-1">
-              <Radio className="w-3.5 h-3.5 text-emerald-400 animate-pulse" />
-              LIVE ORACLE INGESTION
-            </span>
-          </div>
-
-          <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
-            {[
-              { step: '01', name: 'VESSEL DATA', desc: 'Torque & flow sensors', icon: Cpu },
-              { step: '02', name: 'MEASUREMENT', desc: 'Normalized for weather', icon: Activity, evidenceId: 'VERIFICATION-001' },
-              { step: '03', name: 'BASELINE', desc: 'Pre-retrofit CFD curve', icon: Hash },
-              { step: '04', name: 'ACTUALS', desc: 'Real voyage fuel burn', icon: Activity },
-              { step: '05', name: 'CLASS AUDIT', desc: 'IRS / DNV / BV verify', icon: ShieldCheck, evidenceId: 'VERIFICATION-002' },
-              { step: '06', name: 'SETTLEMENT', desc: 'Escrow release to bank', icon: FileCheck },
-            ].map((p, idx) => {
-              const Icon = p.icon;
-              return (
-                <div key={p.name} className="p-3 bg-[#060E1B] border border-white/10 space-y-1">
-                  <div className="flex justify-between items-center text-[10px] font-mono text-white/40">
-                    <span>{p.step}</span>
-                    <div className="flex items-center gap-1">
-                      {p.evidenceId && <SourceButton evidenceId={p.evidenceId} />}
-                      <Icon className="w-3.5 h-3.5 text-[#22D3EE]" />
-                    </div>
-                  </div>
-                  <div className="text-xs font-mono font-bold text-white">{p.name}</div>
-                  <div className="text-[10px] text-white/50 font-mono leading-tight">{p.desc}</div>
-                </div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* 2-Column: Interactive Scientific Graph on Left, Certificate on Right */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          
-          {/* LEFT: Scientific Telemetry Baseline Graph (7 Cols) */}
-          <div className="lg:col-span-7 p-6 sm:p-8 bg-white/[0.02] border border-white/10 shadow-2xl space-y-6 tech-corner-accent">
-            
-            <div className="flex flex-wrap items-center justify-between gap-4 pb-3 border-b border-white/10 text-xs font-mono">
-              <div className="flex items-center gap-2">
-                <Activity className="w-4 h-4 text-emerald-400" />
-                <span className="font-bold text-white uppercase tracking-wider">ISO 19030 NORMALIZED SPEED-POWER PROFILE</span>
-                <SourceButton evidenceId="VERIFICATION-001" />
-              </div>
-              <div className="flex items-center gap-4 text-[11px]">
-                <span className="flex items-center gap-1 text-rose-400">
-                  <span className="w-2.5 h-2.5 bg-rose-500 inline-block" /> Baseline
-                </span>
-                <span className="flex items-center gap-1 text-emerald-400">
-                  <span className="w-2.5 h-2.5 bg-emerald-400 inline-block" /> Verified Post-Retrofit
-                </span>
-              </div>
-            </div>
-
-            {/* SVG Interactive Chart */}
-            <div className="relative h-64 w-full bg-[#060E1B] p-4 border border-white/10 flex items-end">
-              
-              {/* Background Grid Lines */}
-              <div className="absolute inset-4 flex flex-col justify-between pointer-events-none opacity-20">
-                <div className="border-b border-white/30 w-full" />
-                <div className="border-b border-white/30 w-full" />
-                <div className="border-b border-white/30 w-full" />
-                <div className="border-b border-white/30 w-full" />
-              </div>
-
-              {/* Data points and curves */}
-              <svg className="w-full h-full overflow-visible" viewBox="0 0 500 200" preserveAspectRatio="none">
-                <defs>
-                  <linearGradient id="savingZoneGrad" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="0%" stopColor="#10b981" stopOpacity="0.3" />
-                    <stop offset="100%" stopColor="#22D3EE" stopOpacity="0.05" />
-                  </linearGradient>
-                </defs>
-
-                {/* Shaded Verified Savings Polygon */}
-                <polygon
-                  points="20,40 60,35 120,42 180,28 240,36 300,43 360,38 420,24 480,41 480,95 420,80 360,93 300,97 240,92 180,82 120,95 60,91 20,94"
-                  fill="url(#savingZoneGrad)"
-                />
-
-                {/* Baseline Line (Red) */}
-                <polyline
-                  points="20,40 60,35 120,42 180,28 240,36 300,43 360,38 420,24 480,41"
-                  fill="none"
-                  stroke="#f43f5e"
-                  strokeWidth="2"
-                  strokeDasharray="4 2"
-                />
-
-                {/* Post-Retrofit Line (Green) */}
-                <polyline
-                  points="20,94 60,91 120,95 180,82 240,92 300,97 360,93 420,80 480,95"
-                  fill="none"
-                  stroke="#10b981"
-                  strokeWidth="2.5"
-                />
-
-                {/* Interactive Points */}
-                {telemetryData.map((d, i) => {
-                  const x = 20 + (i / (telemetryData.length - 1)) * 460;
-                  const baselineY = 40 + (35 - d.baselineTonnes) * 8;
-                  const postY = 90 + (30 - d.postRetrofitTonnes) * 8;
-                  const isHovered = activeTelemetryIndex === i;
-
-                  return (
-                    <g key={d.day} onMouseEnter={() => setActiveTelemetryIndex(i)} className="cursor-pointer">
-                      <circle cx={x} cy={baselineY} r={isHovered ? 5 : 3} fill="#f43f5e" />
-                      <circle cx={x} cy={postY} r={isHovered ? 6 : 4} fill="#10b981" />
-                      {isHovered && (
-                        <line x1={x} y1="10" x2={x} y2="190" stroke="#22D3EE" strokeWidth="1.5" strokeDasharray="3 3" />
-                      )}
-                    </g>
-                  );
-                })}
-              </svg>
-
-              {/* Axis labels */}
-              <div className="absolute -bottom-5 left-4 right-4 flex justify-between text-[10px] font-mono text-white/40">
-                <span>Day 1 (Drydock Exit)</span>
-                <span>Day 150 (Mid-Year)</span>
-                <span>Day 300 (Annual Audit)</span>
-              </div>
-            </div>
-
-            {/* Live Hover Telemetry Inspection Box */}
-            <div className="p-4 bg-[#060E1B] border border-[#22D3EE]/30 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
-              <div>
-                <span className="text-white/40">INSPECTED POINT:</span>{' '}
-                <span className="text-white font-bold">Voyage Day {currentHoveredPoint.day}</span>
-              </div>
-              <div>
-                <span className="text-rose-400 font-bold">Base: {currentHoveredPoint.baselineTonnes} t/day</span>
-                <span className="text-white/20 mx-2">|</span>
-                <span className="text-emerald-400 font-bold">Actual: {currentHoveredPoint.postRetrofitTonnes} t/day</span>
-              </div>
-              <div className="text-[#22D3EE] font-bold">
-                Delta: -{(currentHoveredPoint.baselineTonnes - currentHoveredPoint.postRetrofitTonnes).toFixed(1)} t/day (-{(((currentHoveredPoint.baselineTonnes - currentHoveredPoint.postRetrofitTonnes) / currentHoveredPoint.baselineTonnes) * 100).toFixed(1)}%)
-              </div>
-            </div>
-
-          </div>
-
-          {/* RIGHT: Institutional Digital Verification Record (5 Cols) */}
-          <div className="lg:col-span-5 p-7 bg-white/[0.02] border border-emerald-500/40 shadow-2xl space-y-6 tech-corner-accent">
-            
-            <div className="flex items-center justify-between pb-3 border-b border-white/10">
-              <div className="flex items-center gap-2 text-xs font-mono font-bold text-emerald-400 uppercase tracking-wider">
-                <Lock className="w-4 h-4 text-emerald-400" />
-                <span>CRYPTOGRAPHIC VERIFICATION RECORD</span>
-              </div>
-              <span className="text-[10px] font-mono px-2 py-0.5 bg-emerald-950 text-emerald-300 border border-emerald-800">
-                AUDITED
-              </span>
-            </div>
-
-            {/* Institutional Certificate Card */}
-            <div className="p-5 bg-[#060E1B] border border-white/10 font-mono space-y-3.5 text-xs">
-              <div className="flex justify-between items-center text-white/50 border-b border-white/10 pb-2">
-                <span>CERTIFICATE ID:</span>
-                <span className="text-[#22D3EE] font-bold">SL-VER-849201</span>
-              </div>
-
-              <div className="flex justify-between items-center text-white/50">
-                <span>TARGET ASSET:</span>
-                <span className="text-white font-bold">DEMO-001 (Panamax Bulk)</span>
-              </div>
-
-              <div className="flex justify-between items-center text-white/50">
-                <span>BASELINE CONSUMPTION:</span>
-                <span className="text-rose-400">{params.annualFuelConsumption.toLocaleString()} tonnes/yr</span>
-              </div>
-
-              <div className="flex justify-between items-center text-white/50">
-                <span>POST-RETROFIT AUDIT:</span>
-                <span className="text-emerald-300">{result.postRetrofitFuelConsumptionTonnes.toLocaleString()} tonnes/yr</span>
-              </div>
-
-              <div className="flex justify-between items-center text-white/50">
-                <span>MEASURED EFFICIENCY:</span>
-                <span className="text-emerald-400 font-bold">+{params.efficiencyImprovementPercent.toFixed(1)}% Verified</span>
-              </div>
-
-              <div className="flex justify-between items-center text-white/50">
-                <span>MONETARY SETTLEMENT:</span>
-                <span className="text-white font-bold">₹{result.grossAnnualSavingsINR.toFixed(2)} Cr Released</span>
-              </div>
-
-              <div className="pt-2 border-t border-white/10 text-[10px] text-white/40 break-all">
-                <span>ORACLE PROOF HASH:</span>
-                <p className="text-white/60 font-mono mt-0.5">0x8f7b2c91a4e5d6f3910c281e594d7b1a03f49c81</p>
-              </div>
-
-              <div className="pt-2 flex items-center justify-between text-[10px] text-white/50 border-t border-white/10">
-                <span>AUDITING CLASSIFIER:</span>
-                <span className="text-[#22D3EE]">IRClass / DNV Maritime (Demo)</span>
-              </div>
-            </div>
-
-            <div className="text-xs text-white/50 font-mono leading-relaxed">
-              * Smart contract or escrow trustee automatically triggers loan installment transfer to the financing bank once verification certificate is validated by Class authority.
-            </div>
-
-          </div>
-
-        </div>
-
       </div>
-    </section>
+    </SectionShell>
   );
 };

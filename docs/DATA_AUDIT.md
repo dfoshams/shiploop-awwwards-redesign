@@ -59,3 +59,22 @@ Changing these would change the site's calculated numbers, so they were left exa
 | EU ETS allowance price | €75 / t | ~€86–90 / t | EU ETS savings rise ~15–20% |
 | CO₂ factor for VLSFO | 3.114 (IMO factor for HFO) | 3.114 or 3.151 (LFO) depending on fuel classification | ±1% on CO₂ figures |
 | CII before/after rule | D→C (<12%), D→B (12–18%), E→A (≥18%) | Real CII depends on ship type, size and year | Illustrative only — labelled as such |
+
+## v3 update (November 2026)
+
+Text-only corrections made while redesigning the chapters after the calculator. No model,
+formula or default input changed (full model regression is byte-identical to v2).
+
+| Where | Was | Now | Why |
+|---|---|---|---|
+| Interest Incentivisation Fund (INDIA-IIF) | “up to 3% interest incentive” (row above) | Purpose only; rate not stated; retrofit eligibility **not confirmed** | The 3% figure could not be traced to a primary source in this pass. Supersedes the row in section 1. |
+| India chapter — lender defence | “>2.5× DSCR standard”, “Target >1.5×” | Coverage shown with the site’s bands (≥1.35 optimal, ≥1.05 moderate, ≥0.85 vulnerable) | No source for either threshold. |
+| India chapter — senior debt card | “100% non-recourse financing” | Removed; financing terms described as case-by-case | Not a confirmed product; recourse terms are negotiated. |
+| Bareboat charter ledger | “non-recourse” | Equity = CAPEX × (100 − LTV)%, no recourse claim | Same reason. |
+| Ecosystem chapter | “2.5–4× coverage” | Removed | Unsupported. |
+| Risk lab | “Threshold 1.15× min” | Coverage band text | Threshold had no source. |
+| Verification chapter | Hash-style certificate ID; named verifier implied as partner | Illustrative record, no hash; “e.g. DNV, BV — no partnership implied” | Avoid implying a real certificate or partnership. |
+| Loop engine — verify / repay | SHIPLOOP issuing verification and moving money | Independent verifier issues the statement; escrow trustee / lender releases payments; SHIPLOOP calculates | SHIPLOOP is not a verifier, bank or certifier. |
+| FEET facts | — | Added FEET-009 (capital providers) and FEET-010 (first projects); lease, unsecured, nominal-fee transfer per Riviera | Sourced additions. |
+| Evidence library | 31 records | 48 records grouped by theme, each with “what it supports” | New Indian, FEET and academic sources; see `docs/INDIA_FINANCE_RESEARCH.md`. |
+| Closing | QR code page | Closing animation with no figures | Requested; QR libraries removed. |
