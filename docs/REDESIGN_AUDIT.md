@@ -97,3 +97,24 @@ React 19, Vite 6, Tailwind v4, motion 12 (scroll-linked animation, springs, layo
 3. **Lazy chapter mounting** shifts the page height while chapters mount. Stage keyframes are measured from the live DOM and re-measured on resize and layout changes.
 4. **Tests use element ids** (`slider-*`, `btn-preset-*`, `calc-*`, chapter ids). Kept wherever the component survives.
 5. **Font subsets** cover Latin plus listed symbols. New copy avoids characters outside the subset.
+
+## 7. Decisions made during the build that need approval
+
+| # | Decision | Why |
+|---|---|---|
+| D1 | The 12-scene auto-playing film (and its optional audio) is retired. Its narrative now plays under the visitor's scroll in chapters 01–04 (`src/data/storyContent.ts`). | One continuous experience; the film duplicated the story. |
+| D2 | The finale shows the visitor's own **modelled** scenario: fuel saved, CO₂ avoided, fuel cost saved and 10-year owner benefit. v3's ending showed no figures. Each figure is labelled "modelled … not measured" and "reduced, not eliminated". | The brief asks that "the financial value of the retrofit becomes visible". |
+| D3 | Hero copy follows the brief: "A smarter way to evaluate…", with CTAs "Explore SHIPLOOP" and "Explore the financial model". v3's line "Evaluate maritime retrofit opportunities through transparent performance modelling and financial analysis." was replaced. | Brief wording. |
+| D4 | The India pathway grew from five stages to eight by splitting the v3 stages. Every item, question and limit is kept. | Brief sequence. |
+| D5 | The FEET chapter's six-stage party diagram became an eight-stage FEET-versus-SHIPLOOP journey. All FEET facts, titles, flows and caveats are kept; stages with no public FEET information say so. | Brief sequence; clear benchmark/proposal split. |
+| D6 | The calculator inputs are grouped as Steps 1–3 with Step 4 Live results. "Financing assumptions" was renamed "Financial structure". Field ids, ranges, defaults and handlers are unchanged. | Brief structure. |
+| D7 | Superseded components (`CinematicIntro`, `HeroGate`, `HowItWorks`, `TheProblem`, `TheInsight`, `ClosingSequence`, `AhaAndFinalCTA`, `feet/FeetFlow`) are no longer rendered. They are kept in the tree because the unused `src/presentation` folder still imports some of them. | Avoid deleting pre-existing code. |
+| D8 | The 3D exhaust is shown visibly lighter after the retrofit, but never gone. The scene is illustrative; the modelled reduction is 7.5% fuel. | Visual storytelling; captioned in the finale. |
+
+## 8. Verification summary (this build)
+
+- Financial model: `src/logic`, `src/types` and `demoData.ts` are byte-identical to v3. A 3,888-case regression gives identical output.
+- Calculator: 12 input scenarios × 5 output groups (live summary, assumptions, financing comparison, scenarios, inputs) are identical to the v3 build (60 / 60).
+- Calculator interaction suite: 21 / 21. Component interaction suite (FEET, India, charter, risk, scale, closing, reduced motion): 63 / 63, no console errors.
+- Navigation (menu, acts, keyboard, dock) passes. No horizontal overflow at 1440, 1280, 1024, 820 and 390 px.
+- Content: 368 of 437 v3 sentences appear verbatim. Every other one was reworded (listed above), shows only once a tab is opened, or was a retired hero or film line.
