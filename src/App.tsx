@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef, useCallback, startTransition } from 'react';
+import { useReducedMotion } from 'motion/react';
 import { Navbar } from './components/Navbar';
-import { CinematicIntro } from './components/CinematicIntro';
 import { SourceDrawer } from './components/SourceDrawer';
 import { DEMO_DATA } from './data/demoData';
 import { SimulationParams } from './types';
@@ -11,8 +11,14 @@ import { StoryProvider, useStory } from './context/StoryContext';
 import { CHAPTERS } from './data/storyGuide';
 import { ChapterIntro } from './components/ux/ChapterIntro';
 import { Reveal } from './components/ux/Reveal';
-import { HowItWorks } from './components/ux/HowItWorks';
 import { ScrollProgress } from './components/ux/ScrollProgress';
+import { VesselStage } from './stage/VesselStage';
+import { Opening } from './story/Opening';
+import { ProblemChapter } from './story/ProblemChapter';
+import { VesselChapter } from './story/VesselChapter';
+import { RetrofitChapter } from './story/RetrofitChapter';
+import { MechanismChapter } from './story/MechanismChapter';
+import { EngineStage, Handoff } from './story/Handoff';
 import { ChapterDock } from './components/ux/ChapterDock';
 import { GlossaryDrawer } from './components/ux/GlossaryDrawer';
 import { isInteractiveTarget, otherDialogOpen } from './components/ux/keyboard';
@@ -21,18 +27,19 @@ const SECTION_IDS = CHAPTERS.map(c => c.id);
 const TOTAL = Number(CHAPTERS[CHAPTERS.length - 1].num); // last chapter number (00 = welcome)
 
 /* ── Progressive rendering ────────────────────────────────────────────
-   The welcome screen and the 60-second explainer render immediately.
-   Every later chapter lives in one separately-loaded chunk (src/sections.ts)
-   and mounts one chapter per frame-separated task, so the first screen appears and
-   responds faster. Jumping to a chapter that isn't mounted yet mounts
-   everything at once and then scrolls — no content is ever skipped. */
+   The story chapters (opening → mechanism) render immediately: they are light
+   and define the vessel stage's scroll timeline. Every later chapter lives in
+   one separately-loaded chunk (src/sections.ts) and mounts one chapter per
+   frame-separated task, so the first screen appears and responds faster.
+   Jumping to a chapter that isn't mounted yet mounts everything at once and
+   then scrolls — no content is ever skipped. */
 type Sections = typeof import('./sections');
 let sectionsPromise: Promise<Sections> | null = null;
 const loadSections = () => (sectionsPromise ??= import('./sections'));
 
 const LAZY_CHAPTERS = [
-  'problem', 'insight', 'engine', 'simulator', 'waterfall', 'charter', 'verification',
-  'feet', 'risk', 'india', 'ecosystem', 'scale', 'aha-cta', 'closing',
+  'engine', 'simulator', 'waterfall', 'charter', 'feet', 'india', 'ecosystem', 'scale',
+  'verification', 'risk', 'sources', 'closing',
 ];
 
 /** Runs `fn` in a fresh task after the next frame, so each chapter mounts as
@@ -60,6 +67,7 @@ function MainAppContent() {
   const [isPresentationMode, setIsPresentationMode] = useState<boolean>(false);
   const { openSource } = useEvidence();
   const { openGlossary } = useStory();
+  const reduceMotion = !!useReducedMotion();
 
   // Live real-time financial simulation calculations
   const result = calculateSimulation(params);
@@ -95,9 +103,6 @@ function MainAppContent() {
     if (!warm || !sections || mountedCount >= LAZY_CHAPTERS.length) return;
     return nextSlot(() => startTransition(() => setMountedCount(n => Math.min(LAZY_CHAPTERS.length, n + 1))));
   }, [warm, sections, mountedCount]);
-
-  // The explainer starts a full screen below the fold (a same-height placeholder holds its place)
-  const explainerReady = warm;
 
   // The report lives in the chapters chunk; load it first if needed
   const openReport = useCallback(() => {
@@ -235,8 +240,8 @@ function MainAppContent() {
   }, []);
 
   return (
-    <div className={`min-h-screen bg-ink-950 text-fg selection:bg-accent/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
-      <div className="fixed inset-0 tech-grid-bg opacity-[0.12] pointer-events-none z-0" />
+    <div className={`min-h-screen text-fg selection:bg-accent/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
+      <VesselStage reduced={reduceMotion} />
       <ScrollProgress />
 
       {isPresentationMode && (
@@ -263,78 +268,79 @@ function MainAppContent() {
       )}
 
       <main className="relative z-10">
-        {/* 00 · Welcome + animated film */}
-        <div id="intro">
-          <CinematicIntro
-            onExplore={() => scrollToSection('how-it-works')}
-            onGoToSimulator={() => scrollToSection('simulator')}
-          />
-        </div>
-
-        {/* ★ · The whole idea in 60 seconds (scroll-driven). Same-height placeholder until
-            the first paint is done, so nothing below it moves when it appears. */}
-        {explainerReady
-          ? <HowItWorks />
-          : <section id="how-it-works" aria-label="How SHIPLOOP works in six steps" style={{ height: '500vh' }} />}
+        {/* Act I · the voyage — rendered at once; each chapter drives the vessel stage */}
+        <Opening params={params} result={result} onExplore={() => scrollToSection('problem')} onModel={() => scrollToSection('simulator')} />
+        <ProblemChapter params={params} />
+        <VesselChapter params={params} presetId={presetId} />
+        <RetrofitChapter params={params} result={result} />
+        <MechanismChapter params={params} result={result} />
 
         {sections && (
           <>
-            {isMounted('problem') && <Chapter id="problem"><sections.TheProblem /></Chapter>}
-            {isMounted('insight') && <Chapter id="insight"><sections.TheInsight /></Chapter>}
-            {isMounted('engine') && <Chapter id="engine"><sections.LoopEngine /></Chapter>}
-            {isMounted('simulator') && (
-              <Chapter id="simulator">
-                <sections.VesselSimulator
-                  params={params}
-                  onParamsChange={setParams}
-                  result={result}
-                  options={analysisOptions}
-                  onOptionsChange={setAnalysisOptions}
-                  presetId={presetId}
-                  onPresetChange={setPresetId}
-                  onOpenReport={openReport}
-                />
-              </Chapter>
+            {isMounted('engine') && (
+              <>
+                <EngineStage><sections.LoopEngine /></EngineStage>
+                <Handoff params={params} />
+              </>
             )}
-            {isMounted('waterfall') && (
-              <Chapter id="waterfall">
-                <sections.FinancialWaterfall params={params} onParamsChange={setParams} result={result} />
-              </Chapter>
-            )}
-            {isMounted('charter') && (
-              <Chapter id="charter">
-                <sections.CharterSimulator params={params} onParamsChange={setParams} result={result} />
-              </Chapter>
-            )}
-            {isMounted('verification') && (
-              <Chapter id="verification">
-                <sections.VerificationLayer params={params} result={result} />
-              </Chapter>
-            )}
-            {isMounted('feet') && <Chapter id="feet"><sections.FeetBenchmark /></Chapter>}
-            {isMounted('risk') && <Chapter id="risk"><sections.RiskLab params={params} /></Chapter>}
-            {isMounted('india') && <Chapter id="india"><sections.GlobalAndIndia params={params} result={result} /></Chapter>}
-            {isMounted('ecosystem') && <Chapter id="ecosystem"><sections.EcosystemAndBusiness /></Chapter>}
-            {isMounted('scale') && (
-              <Chapter id="scale">
-                <sections.ScaleSimulator baseParams={params} baseResult={result} />
-              </Chapter>
-            )}
-            {isMounted('aha-cta') && (
-              <Chapter id="aha-cta">
-                <sections.AhaAndFinalCTA
-                  onGoToSimulator={() => scrollToSection('simulator')}
-                  onGoToEngine={() => scrollToSection('engine')}
-                  onRestart={() => scrollToSection('intro')}
-                  onOpenSources={() => openSource()}
-                />
-              </Chapter>
-            )}
+
+            {/* Act II–IV · the model, financing and trust — opaque surfaces over a paused stage */}
+            <div className="surface">
+              <div className="surface-edge" aria-hidden>
+                <svg viewBox="0 0 1440 96" preserveAspectRatio="none">
+                  <path d="M0 64 C 180 30 300 30 480 56 S 820 92 1000 60 S 1300 22 1440 48 L1440 96 L0 96 Z" fill="#060e1b" />
+                  <path d="M0 64 C 180 30 300 30 480 56 S 820 92 1000 60 S 1300 22 1440 48" fill="none" stroke="rgb(34 211 238 / 0.35)" strokeWidth="1.2" vectorEffect="non-scaling-stroke" />
+                </svg>
+              </div>
+              {isMounted('simulator') && (
+                <Chapter id="simulator">
+                  <sections.VesselSimulator
+                    params={params}
+                    onParamsChange={setParams}
+                    result={result}
+                    options={analysisOptions}
+                    onOptionsChange={setAnalysisOptions}
+                    presetId={presetId}
+                    onPresetChange={setPresetId}
+                    onOpenReport={openReport}
+                  />
+                </Chapter>
+              )}
+              {isMounted('waterfall') && (
+                <Chapter id="waterfall">
+                  <sections.FinancialWaterfall params={params} onParamsChange={setParams} result={result} />
+                </Chapter>
+              )}
+              {isMounted('charter') && (
+                <Chapter id="charter">
+                  <sections.CharterSimulator params={params} onParamsChange={setParams} result={result} />
+                </Chapter>
+              )}
+              {isMounted('feet') && <Chapter id="feet"><sections.FeetBenchmark /></Chapter>}
+              {isMounted('india') && <Chapter id="india"><sections.GlobalAndIndia params={params} result={result} /></Chapter>}
+              {isMounted('ecosystem') && <Chapter id="ecosystem"><sections.EcosystemAndBusiness /></Chapter>}
+              {isMounted('scale') && (
+                <Chapter id="scale">
+                  <sections.ScaleSimulator baseParams={params} baseResult={result} />
+                </Chapter>
+              )}
+              {isMounted('verification') && (
+                <Chapter id="verification">
+                  <sections.VerificationLayer params={params} result={result} />
+                </Chapter>
+              )}
+              {isMounted('risk') && <Chapter id="risk"><sections.RiskLab params={params} /></Chapter>}
+              {isMounted('sources') && <Chapter id="sources"><sections.EvidenceLibrary /></Chapter>}
+            </div>
+
+            {/* Act V · the vessel returns at dawn */}
             {isMounted('closing') && (
-              <sections.ClosingSequence
+              <sections.ClosingVoyage
+                params={params}
+                result={result}
                 onRestart={() => scrollToSection('intro')}
                 onGoToSimulator={() => scrollToSection('simulator')}
-                onOpenSources={() => openSource()}
+                onOpenSources={() => scrollToSection('sources')}
               />
             )}
           </>
@@ -346,7 +352,7 @@ function MainAppContent() {
       {reportOpen && sections && (
         <sections.RetrofitReport params={params} options={analysisOptions} presetId={presetId} onClose={closeReport} />
       )}
-      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'closing' || activeSection === 'how-it-works' || (narrow && activeSection === 'simulator')} />
+      <ChapterDock activeSection={activeSection} onNavigate={scrollToSection} hidden={isPresentationMode || activeSection === 'closing' || (narrow && activeSection === 'simulator')} />
 
       {allMounted && (
         <footer className="relative z-10 border-t border-line bg-ink-950 py-10 px-4 sm:px-8 text-[13px] font-sans text-fg-muted">
@@ -368,7 +374,7 @@ function MainAppContent() {
             <nav aria-label="Footer — product" className="space-y-2">
               <div className="text-[12px] font-semibold text-fg">Product</div>
               <ul className="space-y-1.5">
-                <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-fg transition-colors">Overview</button></li>
+                <li><button onClick={() => scrollToSection('how-it-works')} className="hover:text-fg transition-colors">How it works</button></li>
                 <li><button onClick={() => scrollToSection('simulator')} className="hover:text-fg transition-colors">Retrofit calculator</button></li>
                 <li><button onClick={() => scrollToSection('calc-scenarios')} className="hover:text-fg transition-colors">Scenarios</button></li>
                 <li><button onClick={openReport} className="hover:text-fg transition-colors">Printable report</button></li>
@@ -377,7 +383,8 @@ function MainAppContent() {
             <nav aria-label="Footer — evidence" className="space-y-2">
               <div className="text-[12px] font-semibold text-fg">Evidence &amp; help</div>
               <ul className="space-y-1.5">
-                <li><button onClick={() => openSource()} className="hover:text-fg transition-colors">Sources &amp; references</button></li>
+                <li><button onClick={() => scrollToSection('sources')} className="hover:text-fg transition-colors">Evidence library</button></li>
+                <li><button onClick={() => openSource()} className="hover:text-fg transition-colors">Sources drawer</button></li>
                 <li><button onClick={() => openGlossary()} className="hover:text-fg transition-colors">Glossary <kbd className="kbd ml-1">G</kbd></button></li>
                 <li><button onClick={() => scrollToSection('calc-assumptions')} className="hover:text-fg transition-colors">Assumptions</button></li>
                 <li>
