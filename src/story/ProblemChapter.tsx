@@ -49,7 +49,7 @@ export const ProblemChapter: React.FC<{ params: SimulationParams }> = ({ params 
           </div>
         </Beat>
 
-        <StageLabel anchor="funnel" className="stage-label-warn" opacity={labelOpacity}>
+        <StageLabel anchor="funnel" className="stage-label-warn" opacity={labelOpacity} mobile>
           <span className="stage-label-k">Exhaust</span>
           <span className="stage-label-v">≈ {fmt(perDay)} t fuel / day</span>
         </StageLabel>
@@ -59,7 +59,7 @@ export const ProblemChapter: React.FC<{ params: SimulationParams }> = ({ params 
           <p className="story-body mt-5 text-[1.1rem]">{VOYAGE_LINES.mileBody}</p>
         </Beat>
 
-        <Beat p={p} from={0.6} to={1} className="beat-wide">
+        <Beat p={p} from={0.6} to={1} className="beat-wide" interactive>
           <div className="max-w-2xl">
             <Kicker num="01">Why ships are not upgrading</Kicker>
             <h2 className="display-md mt-4">The technology works — the money to buy it does not reach the ship.</h2>

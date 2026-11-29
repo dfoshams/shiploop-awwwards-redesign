@@ -3,7 +3,7 @@ import { Globe2 } from 'lucide-react';
 import { SimulationParams, SimulationResult } from '../types';
 import { DEMO_DATA } from '../data/demoData';
 import { BankabilityPathway } from './india/BankabilityPathway';
-import { FinancingPathways } from './india/FinancingPathways';
+import { ChannelMatrix, FinancingPathways } from './india/FinancingPathways';
 import { DeploymentJourney } from './india/DeploymentJourney';
 import { LenderProtections, PolicyContext, PortClusters, RolesMatrix } from './india/IndiaContext';
 import { SourceButton } from './SourceButton';
@@ -47,7 +47,8 @@ export const GlobalAndIndia: React.FC<GlobalAndIndiaProps> = ({ params }) => {
       }
     >
       <BankabilityPathway params={p} onExplorePathway={explore} />
-      <div className="mt-6"><FinancingPathways active={pathway} onSelect={setPathway} /></div>
+      <div id="india-pathways-wrap" className="mt-6"><FinancingPathways active={pathway} onSelect={setPathway} /></div>
+      <ChannelMatrix active={pathway} onSelect={explore} />
 
       <div className="mt-14">
         <SubHeading eyebrow="Policy context" title="The policy environment a lender would see" lede="Direction-setting documents and new public funds. Policy creates context; it does not by itself make a retrofit eligible for any fund." />

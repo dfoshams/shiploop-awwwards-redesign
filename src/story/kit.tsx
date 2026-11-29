@@ -46,11 +46,14 @@ export const Beat: React.FC<{
   else { input.push(to - fade, to); op.push(1, 0); y.push(0, -22); }
   const opacity = useProgressRange(p, input, op);
   const ty = useProgressRange(p, input, y);
-  const visibility = useTransform(opacity, v => (v < 0.02 ? 'hidden' : 'visible'));
+  // Text stays in the accessibility tree at every scroll position (screen readers
+  // read the whole story); only a visible beat takes pointer input, and a beat
+  // whose control has keyboard focus shows itself (see .beat:focus-within).
+  const pointerEvents = useTransform(opacity, v => (interactive && v > 0.5 ? 'auto' : 'none'));
   return (
     <motion.div
       className={`beat ${className ?? ''}`}
-      style={{ opacity, y: reduce ? 0 : ty, visibility: interactive ? visibility : undefined, pointerEvents: interactive ? undefined : 'none' }}
+      style={{ opacity, y: reduce ? 0 : ty, pointerEvents }}
       aria-label={label}
     >
       {children}

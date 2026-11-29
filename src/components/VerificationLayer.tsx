@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { MeasurementNetwork } from './verification/MeasurementNetwork';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { Activity, Cpu, FileCheck, Gauge, Ruler, ShieldCheck } from 'lucide-react';
 import { Area, CartesianGrid, ComposedChart, Line, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
@@ -64,8 +65,11 @@ export const VerificationLayer: React.FC<VerificationLayerProps> = ({ params, re
       title={<>Don’t finance the promise. <span className="is-accent">Finance the verified saving.</span></>}
       lede="Lenders cannot underwrite unverified claims. SHIPLOOP proposes a continuous, sensor-based measurement baseline whose savings are checked by an independent, accredited verifier before any repayment is released."
     >
+      {/* Conditions → baseline → verifier, and the four levels of a saving */}
+      <MeasurementNetwork />
+
       {/* Pipeline */}
-      <div ref={auto.ref} {...auto.hoverProps} className="ui-card">
+      <div ref={auto.ref} {...auto.hoverProps} className="ui-card mt-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="ui-card-title">From sensor reading to repayment</h3>
           <div className="flex flex-wrap items-center gap-2 text-[12px]">

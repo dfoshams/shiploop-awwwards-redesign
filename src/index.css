@@ -141,6 +141,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 7.5rem; /* focused fields and anchors clear the nav and the calculator's step bar */
   color-scheme: dark;
   background-color: #060E1B;
 }

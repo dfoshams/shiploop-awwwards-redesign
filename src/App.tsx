@@ -19,6 +19,7 @@ import { VesselChapter } from './story/VesselChapter';
 import { RetrofitChapter } from './story/RetrofitChapter';
 import { MechanismChapter } from './story/MechanismChapter';
 import { EngineStage, Handoff } from './story/Handoff';
+import { CursorRing } from './story/CursorRing';
 import { ChapterDock } from './components/ux/ChapterDock';
 import { GlossaryDrawer } from './components/ux/GlossaryDrawer';
 import { isInteractiveTarget, otherDialogOpen } from './components/ux/keyboard';
@@ -242,6 +243,7 @@ function MainAppContent() {
   return (
     <div className={`min-h-screen text-fg selection:bg-accent/30 antialiased font-sans relative ${isPresentationMode ? 'presentation-mode-active' : ''}`}>
       <VesselStage reduced={reduceMotion} />
+      <CursorRing reduced={reduceMotion} />
       <ScrollProgress />
 
       {isPresentationMode && (

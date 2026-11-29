@@ -17,6 +17,14 @@ const FRAMES: StageFrame[] = [
   { at: 1, state: { ringStep: 6 } },
 ];
 
+/** Phones: the ring sits in the top half, above the step panel. */
+const FRAMES_NARROW: StageFrame[] = [
+  { at: 0, state: { cam: [0, 760, 520], target: [0, 0, 175], fov: 40, mood: 1.1, ring: 1, ringStep: 0, rotors: 1, spin: 1, wind: 0, smoke: 0.7, drift: 0.3 } },
+  { at: A, state: { ringStep: 0.02 } },
+  { at: B, state: { ringStep: 6 } },
+  { at: 1, state: { ringStep: 6 } },
+];
+
 const stepAt = (v: number) => Math.min(5, Math.max(0, Math.floor(((v - A) / (B - A)) * 6)));
 
 /** 04 · How pay-as-you-save works — the loop drawn on the sea around the ship. */
@@ -24,7 +32,8 @@ export const MechanismChapter: React.FC<{ params: SimulationParams; result: Simu
   const ref = useRef<HTMLElement>(null);
   const reduce = useReducedMotion();
   const p = usePinProgress(ref);
-  useStageFrames(ref, 'how-it-works', FRAMES);
+  const narrow = typeof window !== 'undefined' && window.matchMedia('(max-width: 639px)').matches;
+  useStageFrames(ref, 'how-it-works', narrow ? FRAMES_NARROW : FRAMES);
   const steps = loopSteps(params, result);
   const [active, setActive] = useState(0);
   useMotionValueEvent(p, 'change', v => { const s = stepAt(v); setActive(a => (a === s ? a : s)); });

@@ -42,7 +42,7 @@ export const RetrofitChapter: React.FC<{ params: SimulationParams; result: Simul
           <p className="story-body mt-5">{TECHNOLOGIES.list}</p>
         </Beat>
 
-        <Beat p={p} from={0.18} to={0.58} className="beat-left">
+        <Beat p={p} from={0.18} to={0.58} className="beat-left" interactive>
           <p className="story-tag"><span className="story-dot" />Base case · {PANAMAX_MODEL.rotorCount}</p>
           <h2 className="display-lg mt-4">Four Flettner rotor sails.</h2>
           <p className="story-body mt-5">{TECHNOLOGIES.rotorBody}</p>

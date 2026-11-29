@@ -2,6 +2,7 @@ import React from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import { FINANCING_PATHWAYS } from '../../data/indiaFinance';
 import { SourceButton } from '../SourceButton';
+import { ELIGIBILITY_TONE, MATURITY_TONE, taxonOf } from '../../data/indiaTaxonomy';
 import { StatusBadge, EASE } from '../ui/kit';
 
 /**
@@ -50,6 +51,7 @@ export const FinancingPathways: React.FC<{ active: string; onSelect: (key: strin
                   <div className="flex items-center gap-1.5">{ins.sourceId && <SourceButton evidenceId={ins.sourceId} />}</div>
                 </div>
                 <div className="mt-2"><StatusBadge kind={ins.kind} label={ins.kindLabel} /></div>
+                <TaxonTags name={ins.name} />
                 <dl className="mt-3 grid gap-x-4 gap-y-2 text-[13px] sm:grid-cols-[9.5rem_minmax(0,1fr)]">
                   <dt className="text-fg-subtle">Institution</dt><dd className="text-fg">{ins.institution}</dd>
                   <dt className="text-fg-subtle">Status</dt><dd className="text-fg">{ins.status}</dd>
@@ -65,8 +67,47 @@ export const FinancingPathways: React.FC<{ active: string; onSelect: (key: strin
         </motion.div>
       </AnimatePresence>
       <p className="mt-5 border-t border-line pt-3 text-[12.5px] text-fg-muted">
-        No directly applicable, confirmed public scheme for retrofitting existing merchant ships was identified in this research (Nov 2026). The realistic route today is a bank or maritime-NBFC loan supported by verified savings data, with public programmes to be tested for eligibility.
+        <span className="sr-only">Summary: </span>No directly applicable, confirmed public scheme for retrofitting existing merchant ships was identified in this research (Nov 2026). The realistic route today is a bank or maritime-NBFC loan supported by verified savings data, with public programmes to be tested for eligibility.
       </p>
     </div>
   );
 };
+
+const TaxonTags: React.FC<{ name: string }> = ({ name }) => {
+  const t = taxonOf(name);
+  return (
+    <div className="mt-2 flex flex-wrap gap-1.5" aria-label="How to read this channel">
+      <span className="ui-badge is-illustrative">{t.form}</span>
+      <span className={`ui-badge ${MATURITY_TONE[t.maturity]}`}>{t.maturity}</span>
+      <span className={`ui-badge ${ELIGIBILITY_TONE[t.eligibility]}`}>{t.eligibility}</span>
+    </div>
+  );
+};
+
+/** Every channel at a glance: form, maturity and retrofit eligibility. Rows open their pathway. */
+export const ChannelMatrix: React.FC<{ onSelect: (key: string) => void; active: string }> = ({ onSelect, active }) => (
+  <div className="ui-card mt-6 overflow-x-auto">
+    <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <h4 className="ui-card-title">Every channel at a glance</h4>
+      <span className="text-[12.5px] text-fg-muted">Select a row to open its pathway above</span>
+    </div>
+    <table className="channel-table mt-3">
+      <thead><tr><th scope="col">Channel</th><th scope="col">Form</th><th scope="col">Maturity</th><th scope="col">Retrofit eligibility</th></tr></thead>
+      <tbody>
+        {FINANCING_PATHWAYS.flatMap(pw => pw.instruments.map(ins => ({ pw, ins }))).map(({ pw, ins }) => {
+          const t = taxonOf(ins.name);
+          return (
+            <tr key={ins.name} className={pw.key === active ? 'is-active' : ''}>
+              <th scope="row"><button type="button" onClick={() => onSelect(pw.key)}>{ins.name}</button><span>{pw.label}</span></th>
+              <td>{t.form}</td>
+              <td><span className={`ui-badge ${MATURITY_TONE[t.maturity]}`}>{t.maturity}</span></td>
+              <td><span className={`ui-badge ${ELIGIBILITY_TONE[t.eligibility]}`}>{t.eligibility}</span></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+    <p className="mt-3 text-[12.5px] text-fg-muted">SHIPLOOP does not automatically qualify for any fund, subsidy or programme, and has no partnership or approval from any institution listed.</p>
+  </div>
+);
+

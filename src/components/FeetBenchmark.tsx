@@ -1,6 +1,6 @@
 import React from 'react';
 import { Award } from 'lucide-react';
-import { FeetFlow } from './feet/FeetFlow';
+import { FeetJourney } from './feet/FeetJourney';
 import { FeetFacts } from './feet/FeetFacts';
 import { FeetEvidence } from './feet/FeetEvidence';
 import { FeetVsShiploop } from './feet/FeetVsShiploop';
@@ -25,7 +25,7 @@ export const FeetBenchmark: React.FC<FeetBenchmarkProps> = () => (
     lede="FEET — the Fund for Energy Efficiency Technologies, set up by the Global Centre for Maritime Decarbonisation and AIM Horizon Investments — shows that future fuel savings can finance today’s retrofit. So what does SHIPLOOP add? An India-focused deployment layer, a live screening model and a banking workflow."
   >
     <FeetFacts />
-    <div className="mt-10"><FeetFlow /></div>
+    <div className="mt-10"><FeetJourney /></div>
     <div className="mt-12">
       <SubHeading eyebrow="Evidence" title="Proof that savings can be measured — and how far adoption has to go" />
       <div className="mt-5"><FeetEvidence /></div>

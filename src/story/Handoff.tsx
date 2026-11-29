@@ -45,7 +45,7 @@ export const Handoff: React.FC<{ params: SimulationParams }> = ({ params }) => {
   ], [params]);
 
   const scatter = narrow
-    ? [[22, 30], [76, 24], [80, 46], [20, 52], [52, 40]]
+    ? [[24, 60], [74, 56], [78, 70], [22, 74], [50, 66]]
     : [[16, 30], [80, 22], [86, 56], [22, 64], [60, 74]];
   const row = narrow
     ? chips.map((_, i) => [i < 3 ? 18 + i * 32 : 34 + (i - 3) * 32, i < 3 ? 76 : 86])

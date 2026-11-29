@@ -36,6 +36,39 @@ interface VesselSimulatorProps {
   isPaused?: boolean;
 }
 
+const STEPS = [
+  { id: 'calc-step-vessel', n: 1, label: 'Vessel profile' },
+  { id: 'calc-step-retrofit', n: 2, label: 'Retrofit configuration' },
+  { id: 'calc-step-finance', n: 3, label: 'Financial structure' },
+  { id: 'calc-results', n: 4, label: 'Live results' },
+];
+
+/** Which step is in view: the last step whose top has passed 45% of the screen. */
+function useActiveStep() {
+  const [active, setActive] = useState(1);
+  React.useEffect(() => {
+    let raf = 0;
+    const measure = () => {
+      raf = 0;
+      const line = window.innerHeight * 0.45;
+      let a = 1;
+      for (const s of STEPS.slice(0, 3)) {
+        const el = document.getElementById(s.id);
+        if (el && el.getBoundingClientRect().top <= line) a = s.n;
+      }
+      const analysis = document.getElementById('calc-analysis');
+      if (analysis && analysis.getBoundingClientRect().top <= line) a = 4;
+      setActive(prev => (prev === a ? prev : a));
+    };
+    const on = () => { if (!raf) raf = requestAnimationFrame(measure); };
+    measure();
+    window.addEventListener('scroll', on, { passive: true });
+    window.addEventListener('resize', on);
+    return () => { cancelAnimationFrame(raf); window.removeEventListener('scroll', on); window.removeEventListener('resize', on); };
+  }, []);
+  return active;
+}
+
 const JUMPS = [
   { id: 'calc-inputs', label: 'Inputs' },
   { id: 'calc-results', label: 'Results' },
@@ -94,8 +127,17 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
 
   const jump = (id: string) => {
     const el = document.getElementById(id);
-    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 76, behavior: reduce ? 'auto' : 'smooth' });
+    if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 128, behavior: reduce ? 'auto' : 'smooth' });
   };
+  const activeStep = useActiveStep();
+  const preset = DEMO_DATA.vesselPresets.find(p => p.id === presetId);
+  const spec = [
+    { k: 'Annual fuel', v: `${params.annualFuelConsumption.toLocaleString('en-IN')} t` },
+    { k: 'Fuel price', v: `₹${params.fuelPricePerTonneINR.toLocaleString('en-IN')} / t` },
+    { k: 'Days at sea', v: `${params.operatingDays}` },
+    { k: 'Retrofit CAPEX', v: `₹${params.retrofitCostINR} Cr` },
+    { k: 'Fuel saving', v: `${params.efficiencyImprovementPercent}%` },
+  ];
 
   return (
     <section id="simulator" className="calc-root py-16 sm:py-20 border-t border-line relative">
@@ -105,7 +147,7 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
         <header className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
           <div>
             <div className="inline-flex items-center gap-2 text-[12px] font-medium text-accent">
-              <Sliders className="w-3.5 h-3.5" aria-hidden /> Retrofit calculator
+              <Sliders className="w-3.5 h-3.5" aria-hidden /> Retrofit calculator · the same model that drives the story
             </div>
             <h2 className="mt-2 text-3xl sm:text-[2.6rem] font-bold text-fg tracking-tight leading-[1.08]">Evaluate a retrofit, end to end</h2>
             <p className="mt-2 max-w-2xl text-[15px] text-fg-muted leading-relaxed">
@@ -119,8 +161,35 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
           </nav>
         </header>
 
-        {/* Split screen: inputs | live summary */}
-        <div className="mt-8 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 items-start">
+        {/* The vessel's figures, carried over from the story — live */}
+        <div className="calc-spec mt-7" aria-label="Your vessel">
+          <div className="calc-spec-head">
+            <span className="calc-step-kicker">Your vessel</span>
+            <span className="text-[12.5px] text-fg">{preset ? `${preset.name} · ${preset.dwt.toLocaleString('en-IN')} DWT` : 'Custom vessel'}</span>
+          </div>
+          <dl className="calc-spec-row">
+            {spec.map(c => <div key={c.k}><dt>{c.k}</dt><dd>{c.v}</dd></div>)}
+          </dl>
+          <div className="calc-legend" aria-label="Kinds of value">
+            <span className="calc-tag is-input">Your assumptions</span>
+            <span className="calc-tag is-calc">Calculated by the model</span>
+            <span className="calc-tag is-verified">Externally verified — none yet; a prototype has no measured data</span>
+          </div>
+        </div>
+
+        {/* Steps 1–4 */}
+        <nav className="calc-rail" aria-label="Calculator steps">
+          {STEPS.map(st => (
+            <button key={st.id} type="button" aria-current={activeStep === st.n ? 'step' : undefined}
+              onClick={() => jump(st.n === 4 && window.innerWidth >= 1024 ? 'calc-analysis' : st.id)}
+              className={`calc-rail-step ${activeStep === st.n ? 'is-active' : activeStep > st.n ? 'is-done' : ''}`}>
+              <span className="font-mono">{String(st.n).padStart(2, '0')}</span>{st.label}
+            </button>
+          ))}
+        </nav>
+
+        {/* Split screen: steps 1–3 | step 4 live results */}
+        <div className="mt-6 grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,6fr)] gap-6 items-start">
           <div id="calc-inputs" className="calc-panel">
             <CalculatorInputs
               params={params}
@@ -131,7 +200,14 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
               onPreset={applyPreset}
             />
           </div>
-          <div id="calc-results" className="lg:sticky lg:top-20">
+          <div id="calc-results" className="lg:sticky lg:top-[7.5rem]">
+            <div className="calc-step-head calc-step-head-results">
+              <span className="calc-step-num" aria-hidden>04</span>
+              <div>
+                <div className="flex flex-wrap items-center gap-2"><span className="calc-step-kicker">Step 4</span><span className="calc-tag is-calc">Calculated by the model</span></div>
+                <h3 className="calc-step-title">Live results</h3>
+              </div>
+            </div>
             <LiveSummary
               analysis={analysis}
               screening={screening}
@@ -143,9 +219,9 @@ export const VesselSimulator: React.FC<VesselSimulatorProps> = ({
         </div>
 
         {/* Detailed analysis */}
-        <div id="calc-analysis" className="mt-14">
+        <div id="calc-analysis" className="mt-14 scroll-mt-32">
           <div className="flex flex-wrap items-baseline justify-between gap-3 mb-4">
-            <h3 className="text-xl sm:text-2xl font-bold text-fg tracking-tight">Analysis</h3>
+            <h3 className="text-xl sm:text-2xl font-bold text-fg tracking-tight">Explore the results</h3>
             <span className="text-[12.5px] text-fg-muted">Every chart is drawn from the inputs above · switch any chart to a table</span>
           </div>
           <CumulativeCashChart analysis={analysis} height={280} />

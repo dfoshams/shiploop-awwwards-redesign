@@ -24,6 +24,7 @@ export interface StageScene {
   resize(w: number, h: number): void;
   frame(state: StageState, dt: number, o: FrameOptions): void;
   project(name: string): { x: number; y: number; ok: boolean };
+  setPixelRatio(r: number): void;
   dispose(): void;
 }
 
@@ -369,5 +370,7 @@ export function createScene(canvas: HTMLCanvasElement, q: Quality): StageScene {
     renderer.dispose();
   };
 
-  return { canvas, resize, frame, project, dispose };
+  const setPixelRatio = (r: number) => { renderer.setPixelRatio(r); resize(width, height); smokeUniforms.uScale.value = height * r * 0.9; };
+
+  return { canvas, resize, frame, project, setPixelRatio, dispose };
 }

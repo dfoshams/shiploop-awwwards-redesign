@@ -69,7 +69,7 @@ export const BankabilityPathway: React.FC<{ params: SimulationParams; onExploreP
       <div className="flex flex-wrap items-start justify-between gap-3">
         <div className="max-w-2xl">
           <h3 className="ui-subtitle">From a retrofit idea to a financing decision</h3>
-          <p className="mt-1 text-[13.5px] text-fg-muted">Five stages a project would pass through in India. Figures update from the model for the vessel you pick.</p>
+          <p className="mt-1 text-[13.5px] text-fg-muted">Eight steps a project would pass through in India, from the vessel owner to repayment. Figures update from the model for the vessel you pick.</p>
         </div>
         <div className="flex w-full sm:w-auto items-center gap-2">
           <label className="text-[12.5px] text-fg-muted shrink-0" htmlFor="india-profile">Vessel</label>
@@ -111,7 +111,7 @@ export const BankabilityPathway: React.FC<{ params: SimulationParams; onExploreP
                 className="rounded-lg border border-line bg-ink-950/50 p-3.5">
                 <div className="flex items-start justify-between gap-2">
                   <span className="text-[14px] font-semibold text-fg">{it.label}</span>
-                  {stage === 3 && (
+                  {s.key === 'pathways' && (
                     <button type="button" onClick={() => onExplorePathway(FINANCING_PATHWAYS[i]?.key)} className="shrink-0 inline-flex items-center gap-1 text-[12px] text-accent hover:underline">
                       Explore <ArrowRight className="w-3 h-3" aria-hidden />
                     </button>

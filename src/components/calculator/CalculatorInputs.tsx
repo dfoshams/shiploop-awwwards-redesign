@@ -20,14 +20,20 @@ const CHARTER_OPTIONS = [
   { value: 'COA', label: 'Contract of affreightment — owner buys fuel' },
 ];
 
-const Section: React.FC<{ letter: string; title: string; description: string; children: React.ReactNode }> = ({ letter, title, description, children }) => (
-  <fieldset className="calc-section">
-    <legend className="sr-only">{title}</legend>
-    <div className="flex items-baseline gap-2.5 mb-1">
-      <span className="calc-step" aria-hidden>{letter}</span>
-      <h3 className="text-[15px] font-semibold text-fg font-display tracking-[-0.01em]">{title}</h3>
+const Section: React.FC<{ id: string; step: number; title: string; description: string; children: React.ReactNode }> = ({ id, step, title, description, children }) => (
+  <fieldset id={id} className="calc-section calc-step-card" data-step={step}>
+    <legend className="sr-only">Step {step}: {title}</legend>
+    <div className="calc-step-head">
+      <span className="calc-step-num" aria-hidden>{String(step).padStart(2, '0')}</span>
+      <div className="min-w-0">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="calc-step-kicker">Step {step}</span>
+          <span className="calc-tag is-input">Your assumptions</span>
+        </div>
+        <h3 className="calc-step-title">{title}</h3>
+        <p className="text-[12.5px] text-fg-muted">{description}</p>
+      </div>
     </div>
-    <p className="text-[12.5px] text-fg-muted mb-4">{description}</p>
     <div className="space-y-4">{children}</div>
   </fieldset>
 );
@@ -55,8 +61,8 @@ export const CalculatorInputs: React.FC<{
         Required inputs are pre-filled from the selected vessel type. Inputs marked <span className="calc-optional">Optional</span> start at values that reproduce the core SHIPLOOP model exactly.
       </p>
 
-      {/* A — Vessel profile */}
-      <Section letter="A" title="Vessel profile" description="The ship, how much fuel it burns, and who buys that fuel.">
+      {/* Step 1 — Vessel profile */}
+      <Section id="calc-step-vessel" step={1} title="Vessel profile" description="The ship, how much fuel it burns, and who buys that fuel.">
         <div>
           <div className="flex items-center gap-1.5 text-[13px] font-medium text-fg mb-2" id="vessel-type-label">
             Vessel type
@@ -121,8 +127,8 @@ export const CalculatorInputs: React.FC<{
         </AnimatePresence>
       </Section>
 
-      {/* B — Retrofit configuration */}
-      <Section letter="B" title="Retrofit configuration" description={preset ? preset.description : 'The equipment, what it costs and what it saves.'}>
+      {/* Step 2 — Retrofit configuration */}
+      <Section id="calc-step-retrofit" step={2} title="Retrofit configuration" description={preset ? preset.description : 'The equipment, what it costs and what it saves.'}>
         <Field id="calc-capex" sliderId="slider-retrofit-cost" label="Installation cost (CAPEX)" prefix="₹" unit="Cr"
           value={params.retrofitCostINR} min={2} max={50} step={0.5}
           onChange={v => set({ retrofitCostINR: v })} sourceId="FIN-001"
@@ -146,8 +152,8 @@ export const CalculatorInputs: React.FC<{
           info="Retrofits are normally fitted during a scheduled drydock, so the default is 0. Extra off-hire days lose fuel savings for those days in year 1. Lost charter revenue is not modelled." />
       </Section>
 
-      {/* C — Financing assumptions */}
-      <Section letter="C" title="Financing assumptions" description="How the retrofit is funded and repaid, and the horizon for the analysis.">
+      {/* Step 3 — Financial structure */}
+      <Section id="calc-step-finance" step={3} title="Financial structure" description="How the retrofit is funded and repaid, and the horizon for the analysis.">
         <div className="calc-field">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-fg">

@@ -36,7 +36,8 @@ export interface PathwayStage {
   limits: string;
 }
 
-export const BANKABILITY_STAGES: PathwayStage[] = [
+/** The five v3 stages, kept verbatim; the eight-step pathway below is built from them. */
+export const BANKABILITY_FIVE: PathwayStage[] = [
   {
     key: 'profile', label: 'Vessel & project profile', title: 'Describe the ship and the retrofit',
     intro: 'A lender’s first question is simply: which ship, which technology, at what cost, and how much fuel could it save?',
@@ -114,6 +115,61 @@ export const BANKABILITY_STAGES: PathwayStage[] = [
 ];
 
 /* ── Financing pathways explorer ──────────────────────────────────────── */
+const five = (key: string) => BANKABILITY_FIVE.find(st => st.key === key)!;
+const pick = (key: string, labels: string[]) => five(key).items.filter(i => labels.includes(i.label));
+
+/**
+ * Eight-step India bankability pathway (immersive redesign): vessel owner →
+ * retrofit proposal → technical & economic assessment → project bankability →
+ * potential financing channels → implementation → savings verification →
+ * repayment. Every item, question and limit comes from the five v3 stages.
+ */
+export const BANKABILITY_STAGES: PathwayStage[] = [
+  {
+    key: 'owner', label: 'Vessel owner', title: 'Start with the ship and its owner',
+    intro: five('profile').intro,
+    items: pick('profile', ['Vessel information', 'Operating profile']),
+    output: 'A vessel and operating profile built from real records.',
+    lenderAsks: five('profile').lenderAsks,
+    limits: five('profile').limits,
+  },
+  {
+    key: 'proposal', label: 'Retrofit proposal', title: 'Describe the retrofit',
+    intro: 'Which technology, from which supplier, at what cost — and what saving is expected on this ship.',
+    items: pick('profile', ['Retrofit proposal', 'Estimated capital expenditure', 'Expected savings', 'Project assumptions']),
+    output: five('profile').output,
+    lenderAsks: 'Is the quotation firm, and are the assumptions stated up front?',
+    limits: five('profile').limits,
+  },
+  { ...five('validation'), key: 'assessment', label: 'Technical & economic assessment' },
+  { ...five('bankability'), key: 'bankability', label: 'Project bankability' },
+  { ...five('pathways'), key: 'pathways', label: 'Potential financing channels' },
+  {
+    key: 'implementation', label: 'Implementation', title: 'Install the retrofit',
+    intro: five('implementation').intro,
+    items: pick('implementation', ['Retrofit installation']),
+    output: 'The equipment fitted and commissioned, and the baseline period agreed.',
+    lenderAsks: 'Was it installed on time, and is the baseline agreed before the saving is counted?',
+    limits: five('implementation').limits,
+  },
+  {
+    key: 'verification', label: 'Savings verification', title: 'Measure and verify the saving',
+    intro: 'Savings are only bankable once they are measured against the agreed baseline and checked independently.',
+    items: pick('implementation', ['Operational data collection', 'Performance monitoring', 'Independent verification where required']),
+    output: 'Verified savings statements.',
+    lenderAsks: five('implementation').lenderAsks,
+    limits: five('implementation').limits,
+  },
+  {
+    key: 'repayment', label: 'Repayment', title: 'Savings flow to repayment',
+    intro: 'Under the financing contract, verified savings fund the scheduled instalments; after full repayment the owner keeps them.',
+    items: pick('implementation', ['Performance-linked repayment where agreed']),
+    output: 'Repayments on schedule.',
+    lenderAsks: 'What happens in a bad year — which reserve or extension carries a shortfall?',
+    limits: five('implementation').limits,
+  },
+];
+
 export interface Instrument {
   name: string;
   institution: string;

@@ -55,6 +55,8 @@ export default defineConfig(() => {
             if (/node_modules\/(react|react-dom|scheduler)\//.test(id)) return 'react';
             if (/node_modules\/(motion|framer-motion|motion-dom|motion-utils)\//.test(id)) return 'motion';
             if (id.includes('node_modules/lucide-react/')) return 'icons';
+            // three.js only loads with the vessel stage, after the first paint
+            if (id.includes('node_modules/three/')) return 'three';
             return 'vendor';
           },
         },

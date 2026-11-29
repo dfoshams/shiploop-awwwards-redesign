@@ -38,7 +38,7 @@ export const VesselChapter: React.FC<{ params: SimulationParams; presetId: strin
     <section ref={ref} id="vessel" aria-label="The vessel and its fuel bill" className="story-pin h-[300vh] max-sm:h-[240vh]">
       <div className="story-sticky">
         <div className="scene-scrim scene-scrim-left" aria-hidden />
-        <Beat p={p} from={0} to={1} className="beat-left beat-left-tall">
+        <Beat p={p} from={0} to={1} className="beat-left beat-left-tall" interactive>
           <Kicker num="02">The vessel</Kicker>
           <h2 className="display-lg mt-5">{isBase ? 'A 75,000 DWT Panamax bulk carrier.' : `${preset.name}.`}</h2>
           <p className="story-body mt-4">

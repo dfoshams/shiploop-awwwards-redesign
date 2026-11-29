@@ -33,10 +33,22 @@ function labelRoot() {
   return el;
 }
 
+/**
+ * WebGL2 with a hardware GPU. Software rasterisers (SwiftShader, llvmpipe…)
+ * would block the main thread for hundreds of milliseconds a frame, so they get
+ * the static stage instead. `?gl=force` overrides this for testing.
+ */
 function supportsWebGL() {
   try {
+    if (new URLSearchParams(location.search).get('gl') === 'off') return false;
     const c = document.createElement('canvas');
-    return !!(c.getContext('webgl2'));
+    const gl = c.getContext('webgl2');
+    if (!gl) return false;
+    if (new URLSearchParams(location.search).get('gl') === 'force') return true;
+    const info = gl.getExtension('WEBGL_debug_renderer_info');
+    const renderer = info ? String(gl.getParameter(info.UNMASKED_RENDERER_WEBGL)) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext();
+    return !/swiftshader|llvmpipe|softpipe|software|basic render/i.test(renderer);
   } catch { return false; }
 }
 
@@ -111,6 +123,8 @@ export const VesselStage: React.FC<{ reduced: boolean }> = ({ reduced }) => {
     let prev: StageState | null = null;
     let needsSnap = true;
     let visibleFrames = 0;
+    let slowFrames = 0;
+    let downgraded = false;
     const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
     const finePointer = window.matchMedia('(pointer: fine)').matches;
 
@@ -145,7 +159,15 @@ export const VesselStage: React.FC<{ reduced: boolean }> = ({ reduced }) => {
       pointer.x += (pointer.tx - pointer.x) * Math.min(1, dt * 2.5);
       pointer.y += (pointer.ty - pointer.y) * Math.min(1, dt * 2.5);
       const parallax = Math.max(0, 1 - window.scrollY / Math.max(1, window.innerHeight));
+      const t0 = performance.now();
       scene.frame(s, dt, { time, pointer: { x: pointer.x * parallax, y: pointer.y * parallax }, snap: needsSnap || reduced, frozen: reduced });
+      // Adaptive quality: a sustained slow GPU first drops resolution, then falls back to the static stage
+      if (!reduced && visibleFrames >= 3) {
+        const cost = performance.now() - t0;
+        slowFrames = cost > 34 ? slowFrames + 1 : Math.max(0, slowFrames - 1);
+        if (slowFrames > 24 && !downgraded) { downgraded = true; slowFrames = 0; scene.setPixelRatio(1); }
+        else if (slowFrames > 24 && downgraded) { setStatus('fallback'); return; }
+      }
       needsSnap = false;
       prev = s;
       // place the labels pinned to the vessel
@@ -212,7 +234,7 @@ export const VesselStage: React.FC<{ reduced: boolean }> = ({ reduced }) => {
 };
 
 /** A label pinned to a point on the vessel. Decorative: the same figure is in the page text. */
-export const StageLabel: React.FC<{ anchor: Parameters<typeof anchors.add>[1]; className?: string; children: React.ReactNode; opacity?: MotionValue<number> | number; below?: boolean }> = ({ anchor, className, children, opacity = 1, below }) => {
+export const StageLabel: React.FC<{ anchor: Parameters<typeof anchors.add>[1]; className?: string; children: React.ReactNode; opacity?: MotionValue<number> | number; below?: boolean; mobile?: boolean }> = ({ anchor, className, children, opacity = 1, below, mobile }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [root, setRoot] = useState<HTMLElement | null>(null);
   useEffect(() => { setRoot(labelRoot()); }, []);
@@ -222,7 +244,7 @@ export const StageLabel: React.FC<{ anchor: Parameters<typeof anchors.add>[1]; c
   }, [anchor, root]);
   if (!root) return null;
   return createPortal(
-    <div ref={ref} className="stage-label-pos" data-off="1">
+    <div ref={ref} className={`stage-label-pos ${mobile ? '' : 'is-desktop-only'}`} data-off="1">
       <motion.div className={`stage-label ${below ? 'stage-label-below' : ''} ${className ?? ''}`} style={{ opacity }}>{children}</motion.div>
     </div>,
     root,
