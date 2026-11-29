@@ -58,7 +58,7 @@ export const Opening: React.FC<{ params: SimulationParams; result: SimulationRes
               </span>
             ))}
           </h1>
-          <motion.p {...rise(0.55)} className="hero-lede">
+          <motion.p className="hero-lede">
             A smarter way to evaluate maritime efficiency retrofits, model their financial value and connect verified savings with financing.
           </motion.p>
           <motion.div {...rise(0.68)} className="mt-7 flex flex-wrap items-center gap-3">
@@ -77,7 +77,7 @@ export const Opening: React.FC<{ params: SimulationParams; result: SimulationRes
         </motion.div>
 
         <motion.div style={{ opacity: statsOpacity }} className="hero-stats">
-          <motion.dl {...rise(0.95)} className="hero-stats-row">
+          <dl className="hero-stats-row">
             <div>
               <dt>Fuel cost saved per year</dt>
               <dd><AnimatedNumber value={result.grossAnnualSavingsINR} format={v => `₹${v.toFixed(2)} Cr`} /></dd>
@@ -90,7 +90,7 @@ export const Opening: React.FC<{ params: SimulationParams; result: SimulationRes
               <dt>Simple payback</dt>
               <dd><AnimatedNumber value={result.retrofitPaybackYears} format={v => `${v.toFixed(1)} yrs`} /></dd>
             </div>
-          </motion.dl>
+          </dl>
           <p className="hero-stats-note">
             {base ? 'Base case: Panamax bulk carrier, 75,000 DWT, four Flettner rotors · expected scenario' : 'Your scenario from the calculator'} · modelled, not measured
           </p>

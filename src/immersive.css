@@ -441,3 +441,9 @@
 .cursor-ring[data-on='1'] { opacity: 1; }
 @media (pointer: coarse) { .cursor-ring { display: none; } }
 .stage-canvas[data-status='fallback'] { display: none; }
+.plain-words { margin-top: 1rem; max-width: 34rem; padding-left: 0.8rem; border-left: 1px solid rgb(34 211 238 / 0.45); font-size: 13px; line-height: 1.55; color: var(--color-fg-muted); }
+.plain-words-k { display: block; margin-bottom: 0.15rem; font-size: 10.5px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--color-accent); }
+@media (max-width: 639px) { .plain-words { font-size: 12px; margin-top: 0.7rem; } }
+
+/* The loop engine now sits over the stage: lift its faintest labels to WCAG AA */
+#engine .text-white\/40, #engine .text-white\/30 { color: rgb(255 255 255 / 0.64); }

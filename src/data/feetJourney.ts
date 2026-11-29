@@ -14,14 +14,14 @@ const flow = (key: string) => FEET_FLOW.find(f => f.key === key)!;
 export interface JourneyStage {
   key: string;
   label: string;
-  feet: { what: string; confirmed: string; note?: string; evidenceId?: string };
+  feet: { title?: string; what: string; moves?: string; confirmed: string; note?: string; evidenceId?: string };
   shiploop: { what: string; who: string; info: string; evidence: string; risks: string; contribution: string };
 }
 
 export const FEET_JOURNEY: JourneyStage[] = [
   {
     key: 'identify', label: 'Retrofit identification',
-    feet: { what: flow('opportunity').body, confirmed: flow('opportunity').confirmed, evidenceId: flow('opportunity').evidenceId },
+    feet: { title: flow('opportunity').title, moves: flow('opportunity').moves, what: flow('opportunity').body, confirmed: flow('opportunity').confirmed, evidenceId: flow('opportunity').evidenceId },
     shiploop: {
       what: 'A candidate ship and technology are screened against the vessel’s operating profile.',
       who: 'Shipowner · technology provider',
@@ -45,7 +45,7 @@ export const FEET_JOURNEY: JourneyStage[] = [
   },
   {
     key: 'finance', label: 'Upfront financing',
-    feet: { what: flow('financing').body, confirmed: flow('financing').confirmed, evidenceId: flow('financing').evidenceId },
+    feet: { title: flow('financing').title, moves: flow('financing').moves, what: flow('financing').body, confirmed: flow('financing').confirmed, evidenceId: flow('financing').evidenceId },
     shiploop: {
       what: 'A lender funds the retrofit cost; repayment is scheduled from the verified savings.',
       who: 'Lender · shipowner',
@@ -57,7 +57,7 @@ export const FEET_JOURNEY: JourneyStage[] = [
   },
   {
     key: 'install', label: 'Retrofit implementation',
-    feet: { what: flow('install').body, confirmed: flow('install').confirmed, note: flow('install').note, evidenceId: flow('install').evidenceId },
+    feet: { title: flow('install').title, moves: flow('install').moves, what: flow('install').body, confirmed: flow('install').confirmed, note: flow('install').note, evidenceId: flow('install').evidenceId },
     shiploop: {
       what: 'The equipment is fitted at a scheduled drydock and commissioned; the baseline period is agreed.',
       who: 'Technology provider · shipyard · class society',
@@ -69,7 +69,7 @@ export const FEET_JOURNEY: JourneyStage[] = [
   },
   {
     key: 'measure', label: 'Fuel-saving measurement',
-    feet: { what: flow('operate').body, confirmed: flow('operate').confirmed, evidenceId: flow('operate').evidenceId },
+    feet: { title: flow('operate').title, moves: flow('operate').moves, what: flow('operate').body, confirmed: flow('operate').confirmed, evidenceId: flow('operate').evidenceId },
     shiploop: {
       what: 'Fuel use is measured on board and compared with the agreed baseline, normalised for operating conditions.',
       who: 'Shipowner · sensor supplier',
@@ -81,7 +81,7 @@ export const FEET_JOURNEY: JourneyStage[] = [
   },
   {
     key: 'verify', label: 'Independent verification',
-    feet: { what: flow('verify').body, confirmed: flow('verify').confirmed, evidenceId: flow('verify').evidenceId },
+    feet: { title: flow('verify').title, moves: flow('verify').moves, what: flow('verify').body, confirmed: flow('verify').confirmed, evidenceId: flow('verify').evidenceId },
     shiploop: {
       what: 'An accredited independent verifier checks the calculated savings before they count towards repayment.',
       who: 'Independent verifier · lender · shipowner',
@@ -93,7 +93,7 @@ export const FEET_JOURNEY: JourneyStage[] = [
   },
   {
     key: 'repay', label: 'Pay-as-you-save repayment',
-    feet: { what: flow('repay').body, confirmed: flow('repay').confirmed, note: flow('repay').note, evidenceId: flow('repay').evidenceId },
+    feet: { title: flow('repay').title, moves: flow('repay').moves, what: flow('repay').body, confirmed: flow('repay').confirmed, note: flow('repay').note, evidenceId: flow('repay').evidenceId },
     shiploop: {
       what: 'Verified savings fund scheduled instalments over the base loan term until 100% of principal is repaid.',
       who: 'Lender / escrow trustee · shipowner',
@@ -116,3 +116,6 @@ export const FEET_JOURNEY: JourneyStage[] = [
     },
   },
 ];
+
+/** FEET's own summary of the relationship (from the v3 FEET flow). */
+export const FEET_RELATIONSHIP = 'The relationship in one line: FEET finances the retrofit upfront → the ship saves fuel → independently verified savings determine the performance part of the shipowner’s payments, which repay FEET. FEET is a fund of the Global Centre for Maritime Decarbonisation and AIM Horizon Investments — not a SHIPLOOP scheme — and individual agreements can differ.';

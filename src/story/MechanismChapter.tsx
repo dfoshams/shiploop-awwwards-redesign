@@ -5,7 +5,8 @@ import type { StageFrame, AnchorName } from '../stage/director';
 import { StageLabel } from '../stage/VesselStage';
 import { loopSteps } from '../data/storyContent';
 import { Term } from '../components/ux/Term';
-import { Kicker, usePinProgress, useStageFrames, EASE_OUT } from './kit';
+import { Kicker, PlainWords, usePinProgress, useStageFrames, EASE_OUT } from './kit';
+import { MERGED_LINES } from '../data/storyGuide';
 import { useProgressRange } from '../components/ux/useProgressRange';
 
 const A = 0.06, B = 0.94; // the loop lights up between these points of the scroll
@@ -72,7 +73,8 @@ export const MechanismChapter: React.FC<{ params: SimulationParams; result: Simu
               </motion.div>
             </AnimatePresence>
           </div>
-          <p className="mt-5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-fg-muted">
+          <PlainWords id="how-it-works" extra={MERGED_LINES.engine} className="mt-4" />
+          <p className="mt-3 flex flex-wrap items-center gap-x-2 gap-y-1 text-[12.5px] text-fg-muted">
             Key ideas: <Term k="retrofit" /> <Term k="verification" /> <Term k="pay-as-you-save" />
           </p>
         </motion.div>

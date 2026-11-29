@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import { FEET_JOURNEY } from '../../data/feetJourney';
+import { FEET_JOURNEY, FEET_RELATIONSHIP } from '../../data/feetJourney';
 import { SourceButton } from '../SourceButton';
 import { StatusBadge, EASE } from '../ui/kit';
 
@@ -80,7 +80,9 @@ export const FeetJourney: React.FC = () => {
                 <span className="journey-col-k">FEET benchmark · real-world</span>
                 {st.feet.evidenceId && <SourceButton evidenceId={st.feet.evidenceId} />}
               </div>
+              {st.feet.title && <p className="mt-2 font-display text-[15.5px] font-semibold text-fg">{st.feet.title}</p>}
               <p className="mt-2 text-[14.5px] leading-relaxed text-fg">{st.feet.what}</p>
+              {st.feet.moves && <p className="mt-2 text-[13px] text-fg-muted"><span className="text-fg-subtle">What moves: </span>{st.feet.moves}</p>}
               <p className="mt-3 text-[13px] leading-relaxed text-fg-muted"><span className="text-positive font-semibold">Public sources confirm: </span>{st.feet.confirmed}</p>
               {st.feet.note && <p className="mt-2 text-[12.5px] text-warning">{st.feet.note}</p>}
             </section>
@@ -98,6 +100,7 @@ export const FeetJourney: React.FC = () => {
           </div>
         </motion.div>
       </AnimatePresence>
+      <p className="mt-5 max-w-4xl text-[13px] leading-relaxed text-fg-muted">{FEET_RELATIONSHIP}</p>
     </div>
   );
 };

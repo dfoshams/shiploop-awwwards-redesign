@@ -6,7 +6,7 @@ import type { StageFrame } from '../stage/director';
 import { StageLabel } from '../stage/VesselStage';
 import { GAP, TECHNOLOGIES, VOYAGE_LINES, insightSteps } from '../data/storyContent';
 import { SourceButton } from '../components/SourceButton';
-import { Beat, Kicker, SceneMeter, usePinProgress, useStageFrames } from './kit';
+import { Beat, Kicker, PlainWords, SceneMeter, usePinProgress, useStageFrames } from './kit';
 import { useProgressRange } from '../components/ux/useProgressRange';
 
 const FRAMES: StageFrame[] = [
@@ -40,6 +40,7 @@ export const RetrofitChapter: React.FC<{ params: SimulationParams; result: Simul
           <h2 className="display-lg mt-5">{VOYAGE_LINES.question}</h2>
           <p className="display-md mt-4 text-accent">{VOYAGE_LINES.answer}</p>
           <p className="story-body mt-5">{TECHNOLOGIES.list}</p>
+          <PlainWords id="retrofit" />
         </Beat>
 
         <Beat p={p} from={0.18} to={0.58} className="beat-left" interactive>

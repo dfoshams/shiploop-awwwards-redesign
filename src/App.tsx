@@ -270,12 +270,25 @@ function MainAppContent() {
       )}
 
       <main className="relative z-10">
-        {/* Act I · the voyage — rendered at once; each chapter drives the vessel stage */}
+        {/* Act I · the voyage — the opening renders at once; the next chapters mount
+            once the first paint is done (same-height placeholders hold their place,
+            so nothing moves). Each chapter drives the vessel stage. */}
         <Opening params={params} result={result} onExplore={() => scrollToSection('problem')} onModel={() => scrollToSection('simulator')} />
-        <ProblemChapter params={params} />
-        <VesselChapter params={params} presetId={presetId} />
-        <RetrofitChapter params={params} result={result} />
-        <MechanismChapter params={params} result={result} />
+        {warm ? (
+          <>
+            <ProblemChapter params={params} />
+            <VesselChapter params={params} presetId={presetId} />
+            <RetrofitChapter params={params} result={result} />
+            <MechanismChapter params={params} result={result} />
+          </>
+        ) : (
+          <>
+            <section id="problem" aria-label="The maritime problem" className="story-pin h-[400vh] max-sm:h-[330vh]" />
+            <section id="vessel" aria-label="The vessel and its fuel bill" className="story-pin h-[300vh] max-sm:h-[240vh]" />
+            <section id="retrofit" aria-label="The retrofit and the money gap" className="story-pin h-[440vh] max-sm:h-[360vh]" />
+            <section id="how-it-works" aria-label="How pay-as-you-save works in six steps" className="story-pin h-[560vh] max-sm:h-[440vh]" />
+          </>
+        )}
 
         {sections && (
           <>
@@ -368,6 +381,7 @@ function MainAppContent() {
                 <span className="font-display text-fg font-bold tracking-[0.02em]">SHIP<span className="text-accent">LOOP</span></span>
                 <span className="text-[11px] font-medium px-1.5 py-[1px] rounded border border-warning/40 text-warning">Prototype</span>
               </div>
+              <p className="text-[12px] tracking-[0.08em] uppercase text-fg-subtle">Maritime energy × finance × verified savings</p>
               <p className="max-w-md text-[12.5px] leading-relaxed">
                 An interactive concept. Figures are modelled from public research and illustrative assumptions — not live vessel data
                 or a financial offer. Tap the eye icon beside any claim, or open Sources, to see where it comes from.

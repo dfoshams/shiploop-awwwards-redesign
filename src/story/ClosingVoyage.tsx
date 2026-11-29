@@ -16,7 +16,7 @@ const FRAMES: StageFrame[] = [
   { at: 0.05, state: { opacity: 1 } },
   { at: 0.2, state: { cam: [215, 30, 205], smoke: 0.8 } },
   { at: 0.34, state: { ring: 0.85, cam: [150, 70, 220], target: [0, 12, 0] } },
-  { at: 0.52, state: { glow: 1, smoke: 0.55, mood: 2, cam: [118, 28, 150], target: [8, 18, 0] } },
+  { at: 0.52, state: { glow: 1, smoke: 0.55, mood: 2, cam: [165, 36, 215], target: [-10, 16, 0] } },
   { at: 0.72, state: { ring: 0, cam: [250, 34, 260] } },
   { at: 1, state: { cam: [520, 150, 610], target: [0, 10, 0], glow: 0.7, fov: 34 } },
 ];

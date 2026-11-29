@@ -5,7 +5,7 @@ import { DEMO_DATA } from '../data/demoData';
 import type { StageFrame, AnchorName } from '../stage/director';
 import { StageLabel } from '../stage/VesselStage';
 import { SourceButton } from '../components/SourceButton';
-import { Beat, Kicker, usePinProgress, useStageFrames } from './kit';
+import { Beat, Kicker, PlainWords, usePinProgress, useStageFrames } from './kit';
 import { useProgressRange } from '../components/ux/useProgressRange';
 
 const FRAMES: StageFrame[] = [
@@ -52,6 +52,7 @@ export const VesselChapter: React.FC<{ params: SimulationParams; presetId: strin
           <p className="mt-6 text-[12.5px] leading-relaxed text-fg-subtle max-w-md">
             Movement costs money. These are the calculator’s live inputs — change them in the model and the ship shows the new values.
           </p>
+          <PlainWords id="vessel" />
         </Beat>
         {rows.map((r, i) => <VesselLabel key={r.k} r={r} p={p} i={i} />)}
       </div>

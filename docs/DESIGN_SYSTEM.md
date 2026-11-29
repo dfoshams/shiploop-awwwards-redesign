@@ -164,3 +164,47 @@ for any scroll-progress transform whose start and end values differ.
 v3 adds five interactive chapters (FEET flow, bankability pathway, financing pathways,
 deployment phases, closing sequence), which costs a little main-thread time on a throttled
 mobile profile.
+
+## Immersive layer (Awwwards redesign, November 2026)
+
+The site is one continuous voyage. See `docs/EXPERIENCE_ARCHITECTURE.md` for the journey and
+`docs/REDESIGN_AUDIT.md` for what was preserved and what needs approval.
+
+### Vessel stage — `src/stage/`
+
+| File | Role |
+|---|---|
+| `director.ts` | Chapters register keyframes (`cam`, `target`, `fov`, `mood`, `rotors`, `spin`, `smoke`, `ring`, `ringStep`, `wind`, `opacity`, `glow`…) against their own scroll range (`pin` = progress through a sticky chapter, `pass` = enter → exit). The director measures them from the live DOM and blends neighbours with smoothstep. Reduced motion cuts between keyframes instead. Also holds the anchor registry for labels pinned to the ship. |
+| `VesselStage.tsx` | Fixed canvas + CSS atmosphere + SVG fallback. Loads `scene/createScene` after first paint (idle callback). Stops rendering while hidden, in background tabs, and when nothing changes under reduced motion. Software renderers (SwiftShader, llvmpipe) and sustained slow frames drop to DPR 1, then to the static stage. `?gl=force` / `?gl=off` override for testing. `StageLabel` portals a label to a point on the ship. |
+| `scene/vessel.ts` | Procedural 225 m Panamax bulk carrier: lofted hull with boot-top, sheer and forecastle, seven peaked hatch covers, accommodation with window bands, raked funnel, four 24 m × 4 m Flettner rotors on the centreline (they scale up from the deck), navigation lights, boot-line glow strip. |
+| `scene/shaders.ts` | Sky (three-stop gradient, sun, clouds, stars), ocean (four Gerstner waves, distance-faded ripples, Fresnel sky reflection, sun glitter, Kelvin-style wake, hull-side and bow foam, horizon fog), stateless exhaust particles, loop ring, wind streamlines. |
+| `scene/createScene.ts` | Renderer (ACES, sRGB), moods (0 dusk → 1 blue hour → 2 dawn), CPU wave sampling for heave/pitch/roll, damped camera, portrait reframing, pointer parallax, projection for labels. |
+
+Quality tiers: phones and low-memory devices get DPR ≤ 1.25, a 150² ocean, 46 exhaust particles and no wind lines; desktops DPR ≤ 1.75, 300², 110 particles, wind lines. three.js is its own lazy chunk (≈121 KB gzip).
+
+### Story chapters — `src/story/`
+
+Pinned scenes (`.story-pin` > `.story-sticky`) whose **beats** (`kit.tsx · Beat`) fade and rise over a progress range. Text always stays in the accessibility tree; only a visible beat takes pointer input; a beat whose control has keyboard focus shows itself. Narrative copy lives in `src/data/storyContent.ts`; every figure is computed from the live model.
+
+| Chapter | Pinned height (desktop / phone) |
+|---|---|
+| Opening | 190vh / 165vh |
+| Problem | 400vh / 330vh |
+| Vessel | 300vh / 240vh |
+| Retrofit | 440vh / 360vh |
+| Mechanism | 560vh / 440vh |
+| Hand-off | 210vh / 180vh |
+| Finale | 620vh / 520vh |
+
+Micro-interactions: magnetic primary CTAs and a cursor ring in the story chapters only (fine pointers, motion allowed); masked word and line reveals; spring-tweened figures (`AnimatedNumber`).
+
+### Measured (production build, Lighthouse 12.6, this environment)
+
+| | Mobile | Desktop |
+|---|---|---|
+| Performance | 89–90 | 100 |
+| Accessibility · best practices · SEO | 100 · 100 · 100 | 100 · 100 · 100 |
+| FCP / LCP | 2.3 s / 3.0 s | 0.5 s / 0.6 s |
+| TBT · CLS | 150–210 ms · 0 | 0 ms · 0 |
+
+The headless browser renders WebGL in software, so Lighthouse measured the static-stage path; the 3D chunk loads only after the first paint on hardware GPUs.

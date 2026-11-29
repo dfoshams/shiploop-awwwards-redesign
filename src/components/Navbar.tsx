@@ -55,7 +55,13 @@ export const Navbar: React.FC<NavbarProps> = ({
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = ''; };
   }, [menuOpen]);
 
-  const goChapter = (id: string) => { setMenuOpen(false); onNavigate(id); };
+  const goChapter = (id: string) => {
+    if (!menuOpen) { onNavigate(id); return; }
+    // unlock page scrolling first, then jump once the menu has started to close
+    document.body.style.overflow = '';
+    setMenuOpen(false);
+    requestAnimationFrame(() => requestAnimationFrame(() => onNavigate(id)));
+  };
 
   return (
     <>

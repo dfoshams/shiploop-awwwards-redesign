@@ -2,6 +2,7 @@ import React, { useLayoutEffect, useRef } from 'react';
 import { motion, MotionValue, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { director, type Mode, type StageFrame } from '../stage/director';
 import { useProgressRange } from '../components/ux/useProgressRange';
+import { CHAPTER_BY_ID } from '../data/storyGuide';
 
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 
@@ -121,5 +122,16 @@ export const Pinned: React.FC<{ id: string; heightClass: string; label: string; 
     <section ref={ref as React.RefObject<HTMLElement>} id={id} aria-label={label} className={`story-pin ${heightClass}`}>
       <div className="story-sticky">{children(p)}</div>
     </section>
+  );
+};
+
+/** The chapter's plain-English "why it matters" line (from the story guide). */
+export const PlainWords: React.FC<{ id: string; extra?: string; className?: string }> = ({ id, extra, className }) => {
+  const ch = CHAPTER_BY_ID[id];
+  if (!ch?.why) return null;
+  return (
+    <p className={`plain-words ${className ?? ''}`}>
+      <span className="plain-words-k">In plain words</span> {ch.why}{extra ? ` ${extra}` : ''}
+    </p>
   );
 };

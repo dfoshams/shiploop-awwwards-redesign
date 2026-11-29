@@ -5,7 +5,7 @@ import type { StageFrame } from '../stage/director';
 import { StageLabel } from '../stage/VesselStage';
 import { BARRIERS, STATUS_QUO, VOYAGE_LINES } from '../data/storyContent';
 import { SourceButton } from '../components/SourceButton';
-import { Beat, Kicker, SceneMeter, usePinProgress, useStageFrames } from './kit';
+import { Beat, Kicker, PlainWords, SceneMeter, usePinProgress, useStageFrames } from './kit';
 import { useProgressRange } from '../components/ux/useProgressRange';
 
 const FRAMES: StageFrame[] = [
@@ -37,6 +37,7 @@ export const ProblemChapter: React.FC<{ params: SimulationParams }> = ({ params 
           <Kicker num="01">The maritime problem</Kicker>
           <h2 className="display-lg mt-5">{VOYAGE_LINES.movement}</h2>
           <p className="story-body mt-5">{VOYAGE_LINES.telemetry} {VOYAGE_LINES.telemetryBody}</p>
+          <PlainWords id="problem" />
         </Beat>
 
         <Beat p={p} from={0.2} to={0.45} className="beat-left">
@@ -62,7 +63,10 @@ export const ProblemChapter: React.FC<{ params: SimulationParams }> = ({ params 
         <Beat p={p} from={0.6} to={1} className="beat-wide" interactive>
           <div className="max-w-2xl">
             <Kicker num="01">Why ships are not upgrading</Kicker>
-            <h2 className="display-md mt-4">The technology works — the money to buy it does not reach the ship.</h2>
+            <h2 className="display-md mt-4">Shipping has a green capital bottleneck.</h2>
+            <p className="story-body mt-3 !max-w-2xl">
+              The engineering solutions already exist. Rotor sails, air lubrication and high-efficiency hydrodynamics are proven <SourceButton evidenceId="TECH-001" />. The failure is how maritime retrofits are underwritten and financed.
+            </p>
           </div>
           <div className="barrier-grid mt-7">
             {BARRIERS.map((b, i) => (

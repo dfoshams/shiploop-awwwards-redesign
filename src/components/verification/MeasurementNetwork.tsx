@@ -40,7 +40,7 @@ export const MeasurementNetwork: React.FC = () => {
           <h3 className="ui-subtitle">Why operating conditions matter</h3>
           <p className="mt-1 text-[13.5px] text-fg-muted">A raw before-and-after fuel comparison can mislead. Each condition below changes fuel use on its own, so it must be accounted for before a saving is credited to the retrofit. Select one.</p>
         </div>
-        <StatusBadge kind="proposed" label="Proposed method · no live sensor integration in this prototype" />
+        <StatusBadge kind="proposed" label="Proposed method · no live sensor integration in this prototype" className="!whitespace-normal !h-auto !py-1 max-w-full" />
       </div>
 
       <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] items-center">
